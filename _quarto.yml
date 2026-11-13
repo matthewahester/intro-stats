@@ -43,7 +43,10 @@ website:
   navbar:
     pinned: true
     background: dark
-    logo: assets/figures/intro-stats-icon.png
+    # The 128 px copy of the course mark, written by tools/make_navbar_logo.py
+    # in the hub repo. The 1254 px master beside it is the source, not a web
+    # asset: named here, it sent 1.2 MB with every first page view.
+    logo: assets/figures/intro-stats-icon-128.png
     logo-alt: "Intro to Statistics crystal mark"
     left:
       - href: index.qmd
