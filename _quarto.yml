@@ -83,7 +83,7 @@ website:
           - href: notes/week05-association.qmd
             text: "5 — Association"
           - href: notes/week06-confounding.qmd
-            text: "6 — Confounding & multivariable thinking"
+            text: "6 — Confounders, mediators, colliders"
           - href: notes/week07-synthesis-midterm.qmd
             text: "7 — First-half synthesis"
           - href: notes/week08-simple-regression.qmd

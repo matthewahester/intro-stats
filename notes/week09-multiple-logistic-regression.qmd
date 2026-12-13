@@ -1,6 +1,6 @@
 ---
-title: "Week 9 — Multiple and logistic regression, by interpretation"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 9 (Oct 19–23, 2026)"
+title: "Week 9 — Multiple and logistic regression interpretation"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 9 (Mar 15–19, 2027)"
 format:
   html:
     toc: true
@@ -12,15 +12,15 @@ format:
 
 A hypothetical health survey of 24 adults finds that people who drink more coffee tend to have higher systolic blood pressure: the fitted line rises about 2.5 mmHg for every extra daily cup. Before you tell anyone to cut back, write down one other way that heavy and light coffee drinkers might differ that could produce the same pattern.
 
-Keep your idea in mind. In [Week 8](week08-simple-regression.qmd) you fit a line with one explanatory variable and read its slope. In [Week 6](week06-confounding.qmd) you saw how a third variable can create or hide an association. This week puts the two together: regression models with several explanatory variables, and a second kind of regression for outcomes that are simply yes or no.
+Keep your idea in mind. In [Unit 8](week08-simple-regression.qmd) you fit a line with one explanatory variable and read its slope. In [Unit 6](week06-confounding.qmd) you saw how a third variable can create or hide an association. This unit puts the two together: regression models with several explanatory variables, and a second kind of regression for outcomes that are simply yes or no.
 
 ## Why adjusted comparisons fill the health news
 
-Reports of health and policy research are full of phrases such as "after adjusting for age and income" or "the odds were 40% lower." Those phrases come from the two models covered this week. Multiple regression compares people who are alike on the other variables included in the model, which is how an observational study tries to compare like with like. Logistic regression does the same for a yes-or-no outcome, such as whether a patient returns to the hospital, and reports results as odds ratios. Reading these results well means knowing what an adjusted estimate compares, what adjustment cannot fix, and why an odds ratio is not the same thing as "times as likely."
+Reports of health and policy research are full of phrases such as "after adjusting for age and income" or "the odds were 40% lower." Those phrases come from the two models in this unit. Multiple regression compares people who are alike on the other variables included in the model, which is how an observational study tries to compare like with like. Logistic regression does the same for a yes-or-no outcome, such as whether a patient returns to the hospital, and reports results as odds ratios. Reading these results well means knowing what an adjusted estimate compares, what adjustment cannot fix, and why an odds ratio is not the same thing as "times as likely."
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - read a multiple regression output table and interpret each slope as a comparison that holds the other explanatory variables in the model fixed;
 - explain, using confounding, why an adjusted slope can differ sharply from the unadjusted slope;
@@ -32,7 +32,7 @@ By the end of this week you can:
 
 ## Words to know this week
 
-| Term | Meaning this week |
+| Term | Meaning in this unit |
 |---|---|
 | Multiple regression | A linear model for a quantitative response with two or more explanatory variables |
 | Adjusted slope | A coefficient in a multiple regression: the predicted change in the response for a one-unit increase in that variable, holding the other explanatory variables in the model fixed |
@@ -54,7 +54,7 @@ A multiple regression model predicts a quantitative response from two or more ex
 
 $$\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + \cdots + b_k x_k$$
 
-Each coefficient answers a narrower question than a simple regression slope does. The slope $b_1$ is the predicted change in the response when $x_1$ goes up by one unit **and every other explanatory variable in the model stays the same**. That phrase, "holding the other variables constant," is the central idea of the first half of this week.
+Each coefficient answers a narrower question than a simple regression slope does. The slope $b_1$ is the predicted change in the response when $x_1$ goes up by one unit **and every other explanatory variable in the model stays the same**. That phrase, "holding the other variables constant," is the central idea of the first half of this unit.
 
 ### Reading a multiple regression output table
 
@@ -78,7 +78,7 @@ Return to the warm-up. Here is illustrative output from two models fit to the sa
 Read an output table one row and one column at a time.
 
 - The **Estimate** column holds the coefficients. Model B's fitted equation is $\hat{y} = 118.0 + 0.8 \times \text{coffee} + 9.0 \times \text{smoker}$. The intercept, 118.0, is the predicted blood pressure for a nonsmoker who drinks no coffee.
-- The **Standard error** column estimates how much each coefficient would vary from sample to sample. Software usually adds a test statistic and a p-value for each row; [Week 11](week11-simulation-based-inference.qmd) and [Week 12](week12-classical-hypothesis-testing.qmd) explain the ideas behind those. For now, notice that the adjusted coffee slope (0.8) is barely larger than its standard error (0.7), so a sample this small leaves real doubt about whether the adjusted slope in the wider population differs from zero.
+- The **Standard error** column estimates how much each coefficient would vary from sample to sample. Software usually adds a test statistic and a p-value for each row; [Unit 11](week11-simulation-based-inference.qmd) and [Unit 12](week12-classical-hypothesis-testing.qmd) explain the ideas behind those. For now, notice that the adjusted coffee slope (0.8) is barely larger than its standard error (0.7), so a sample this small leaves real doubt about whether the adjusted slope in the wider population differs from zero.
 - $R^2$ is the fraction of the variation in the response that the whole model accounts for. Adding smoking raised it from 0.48 to 0.67.
 
 To predict, substitute values. A nonsmoker who drinks 2 cups a day: $118.0 + 0.8(2) + 9.0(0) = 119.6$ mmHg. A smoker who drinks 2 cups a day: $118.0 + 0.8(2) + 9.0(1) = 128.6$ mmHg.
@@ -91,11 +91,13 @@ Model A says each extra cup goes with 2.5 mmHg higher blood pressure. Model B sa
 
 The gray dashed line is Model A. The two solid lines are Model B, one for smokers and one for nonsmokers, each with slope 0.8. Within each group blood pressure climbs only gently with coffee, yet the dashed line climbs steeply because it runs from the nonsmoker cloud at the lower left to the smoker cloud at the upper right.
 
-This is the confounding story from [Week 6](week06-confounding.qmd) written as regression output. Smoking is associated with both the explanatory variable (coffee) and the response (blood pressure), so leaving it out loads part of the smoking difference onto the coffee slope. The unadjusted slope answers the question "how does blood pressure differ between people who drink different amounts of coffee?" The adjusted slope answers "how does it differ between people who drink different amounts of coffee **and have the same smoking status**?" Both describe the data correctly; they answer different questions. Adjustment does not always shrink a slope, either: depending on how the variables are related, an adjusted slope can be larger than the unadjusted one or even change sign.
+This is the confounding story from [Unit 6](week06-confounding.qmd) written as regression output. Smoking is associated with both the explanatory variable (coffee) and the response (blood pressure), and it is not a result of drinking coffee, so it is a confounder: leaving it out loads part of the smoking difference onto the coffee slope. The unadjusted slope answers the question "how does blood pressure differ between people who drink different amounts of coffee?" The adjusted slope answers "how does it differ between people who drink different amounts of coffee **and have the same smoking status**?" Both describe the data correctly; they answer different questions. Adjustment does not always shrink a slope, either: depending on how the variables are related, an adjusted slope can be larger than the unadjusted one or even change sign.
 
 ::: {.callout-warning}
 **"Holding constant" describes the model, not the study.** Nobody in the survey was held at a fixed smoking status. The adjusted slope compares people who happen to share the values of the other variables in the model, and it can adjust only for variables that were measured and included. An unmeasured confounder, such as salt intake or stress, can still distort an adjusted slope. Adjustment shortens the list of alternative explanations; it does not turn an observational study into an experiment.
 :::
+
+**Which variables belong in the model?** The output cannot tell you. Software holds fixed whatever it is given, and it prints an adjusted slope whether the added variable is a confounder, a mediator or a collider. The rule from [Unit 6](week06-confounding.qmd) still decides: adjust for confounders, leave a mediator out when you want the whole effect, and leave colliders out. So when a report says "adjusted for", ask for what, and where each of those variables sits in the causal diagram.
 
 ### An indicator variable is a group difference
 
@@ -134,7 +136,7 @@ In the same hypothetical data, urban counties average 62 thousand dollars in med
 
 ![Parallel fitted lines for hypothetical urban and rural counties: the rural coefficient is the vertical gap](../assets/figures/week-09/county-life-expectancy-parallel-lines.svg){fig-alt="Two parallel lines of predicted life expectancy against median income for hypothetical counties, slope 0.10 years per 1,000 dollars, rural 1.2 years below urban. Diamonds mark group averages: urban 76.6, rural 74.1, a raw gap of 2.5 years."}
 
-**Conclusion.** In these hypothetical counties, rural life expectancy averages 2.5 years lower than urban, and about half of that gap (1.3 years) goes along with lower rural incomes. Comparing rural and urban counties with the same median income, the predicted gap is 1.2 years. This is an association among counties, not a measured effect of where a person lives: other differences, such as distance to a hospital, are not in the model, and a county pattern need not hold for every resident.
+**Conclusion.** In these hypothetical counties, rural life expectancy averages 2.5 years lower than urban, and about half of that gap (1.3 years) goes along with lower rural incomes. Comparing rural and urban counties with the same median income, the predicted gap is 1.2 years. This is an association among counties, not a measured effect of where a person lives: other differences, such as distance to a hospital, are not in the model, and a county pattern need not hold for every resident. Which gap to quote depends on the question, and a causal diagram ([Unit 6](week06-confounding.qmd)) helps. If being rural is one reason a county's incomes are lower, income is a mediator, not a confounder: the 2.5-year gap is then the whole difference between rural and urban counties, and 1.2 years is the part not tied to income.
 
 ## Logistic regression for yes-or-no outcomes
 
@@ -174,7 +176,7 @@ Two groups can be compared on either scale. Suppose a hypothetical clinic sends 
 - **Odds** of missing: $60/440 = 0.136$ with a reminder and $100/400 = 0.25$ without.
 - **Odds ratio**: $(60/440)/(100/400) = (60 \times 400)/(440 \times 100) = 24{,}000/44{,}000 = 0.545$, about 0.55. The odds of missing were about 45% lower with a reminder.
 
-Both ratios point the same way, but they are different numbers, and the odds ratio is further from 1. You will use risks and risk ratios again in [Week 10](week10-probability-risk-diagnosis.qmd) and two-way tables in [Week 13](week13-categorical-outcomes.qmd).
+Both ratios point the same way, but they are different numbers, and the odds ratio is further from 1. You will use risks and risk ratios again in [Unit 10](week10-probability-risk-diagnosis.qmd) and two-way tables in [Unit 13](week13-categorical-outcomes.qmd).
 
 ### The logistic model and its S-shaped curve
 
@@ -274,10 +276,11 @@ A local headline reads: "Training more than doubles your chances of finding a jo
 ## Practice (ungraded)
 
 1. Hypothetical output for resting heart rate (beats per minute) has intercept 74.0, a coefficient of $-1.5$ for weekly hours of exercise, and a coefficient of 4.0 for a smoker indicator (1 = smoker). Write one sentence interpreting $-1.5$ that says what is held constant. Then predict the resting heart rate of a nonsmoker and of a smoker who each exercise 4 hours a week. *What to look for:* your two predictions should differ by exactly the smoker coefficient.
-2. In a hypothetical study of city neighborhoods, the unadjusted slope for predicting childhood asthma visits from the number of street trees is clearly negative, but after adjusting for median household income it is close to zero. Describe a confounding path that could explain the change. *What to look for:* a variable related to both the trees and the asthma visits.
+2. In a hypothetical study of city neighborhoods, the unadjusted slope for predicting childhood asthma visits from the number of street trees is clearly negative, but after adjusting for median household income it is close to zero. Describe a confounding path that could explain the change. *What to look for:* a common cause of the trees and the asthma visits.
 3. Convert a probability of 0.30 to odds and to log odds. Then convert odds of 4 to a probability. *What to look for:* odds below 1 go with probabilities below 0.5, and negative log odds go with odds below 1.
 4. In hypothetical crash records, a logistic model for serious injury (1 = yes) that adjusts for vehicle speed gives a coefficient of $-0.92$ for a seat-belt indicator (1 = wearing a seat belt, 0 = not). Compute $e^{-0.92}$ and write a sentence, using the word "odds," that names what is held constant.
 5. Two hypothetical studies each report an adjusted odds ratio of 1.5. One studies a rare birth defect (about 1 in 1,000 births); the other studies an outcome that affects about 40% of the comparison group. For which study is "about 1.5 times as likely" a fair plain-language summary, and why? *What to look for:* the figure comparing odds ratios with risk ratios.
+6. In a hypothetical toxicity experiment, groups of water fleas are kept for two days in water holding different concentrations of a pesticide, and each flea is recorded as dead or alive. The fitted logistic model is log odds of death $= -4.0 + 0.8 \times \text{concentration}$, with the concentration in milligrams per liter. Find the predicted probability of death at 3 and at 6 milligrams per liter. At what concentration is the predicted probability 0.5? Then compute $e^{0.8}$ and say in a sentence what it means. *What to look for:* the probability is 0.5 where the log odds are 0; toxicologists call that concentration the LC50.
 
 ## Read further on multiple and logistic regression
 
@@ -287,8 +290,8 @@ A local headline reads: "Training more than doubles your chances of finding a jo
 
 ## Where this goes next
 
-[Week 10: Probability as risk and diagnosis](week10-probability-risk-diagnosis.qmd) builds on the risks and risk ratios from this week and adds base rates and diagnostic testing. [Week 11](week11-simulation-based-inference.qmd) and [Week 12](week12-classical-hypothesis-testing.qmd) explain what standard errors and p-values mean; the same reading (how many standard errors an estimate lies from zero) applies to each row of regression output. [Week 13](week13-categorical-outcomes.qmd) returns to two-way tables.
+[Unit 10: Probability as risk and diagnosis](week10-probability-risk-diagnosis.qmd) builds on the risks and risk ratios from this unit and adds base rates and diagnostic testing. [Unit 11](week11-simulation-based-inference.qmd) and [Unit 12](week12-classical-hypothesis-testing.qmd) explain what standard errors and p-values mean; the same reading (how many standard errors an estimate lies from zero) applies to each row of regression output. [Unit 13](week13-categorical-outcomes.qmd) returns to two-way tables.
 
-- Previous: [Week 8: Simple regression](week08-simple-regression.qmd)
-- Next: [Week 10: Probability as risk and diagnosis](week10-probability-risk-diagnosis.qmd)
+- Previous: [Unit 8: Simple regression](week08-simple-regression.qmd)
+- Next: [Unit 10: Probability as risk and diagnosis](week10-probability-risk-diagnosis.qmd)
 - [All lesson notes](index.qmd) and the [course schedule](../schedule.qmd)

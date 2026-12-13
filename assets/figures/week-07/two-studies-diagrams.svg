@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Causal diagrams for the two studies in this unit: a walking program adults chose, and a randomized sodium trial</title>
+  <desc id="desc">Two causal diagrams. Walking program: age group, and balance, strength and health, each point into both joining and falling. Sodium trial: only a random split points into diet; age, weight and salt habits affect the response.</desc>
+  <rect x="0" y="0" width="800" height="400" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <rect x="14" y="14" width="380" height="372" fill="none" stroke="#d8d6d0" stroke-width="1.2" rx="8"/>
+  <text x="204" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#1c1b19" font-weight="700">Worked example 1: walking program</text>
+  <text x="204" y="61" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935">adults chose whether to join</text>
+  <rect x="134" y="80" width="140" height="48" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="204" y="100" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Age group</text>
+  <text x="204" y="118" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">recorded</text>
+  <rect x="116" y="286" width="176" height="64" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="204" y="305.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Balance, strength,</text>
+  <text x="204" y="322.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">health</text>
+  <text x="204" y="340.5" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">not recorded</text>
+  <rect x="24" y="184" width="124" height="52" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="86" y="206" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Joined the</text>
+  <text x="86" y="223" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">program</text>
+  <rect x="260" y="184" width="124" height="52" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="322" y="206" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Fell within</text>
+  <text x="322" y="223" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">12 months</text>
+  <line x1="172.83" y1="132" x2="127.58" y2="172.65" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="119.4,180 123.9,168.56 131.25,176.74" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="235.17" y1="132" x2="280.42" y2="172.65" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="288.6,180 276.75,176.74 284.1,168.56" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="164.67" y1="282" x2="126.89" y2="247.43" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="118.78,240 130.61,243.37 123.18,251.48" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="243.33" y1="282" x2="281.11" y2="247.43" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="289.22,240 284.82,251.48 277.39,243.37" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="152" y1="210" x2="245" y2="210" stroke="#1c1b19" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <polygon points="256,210 245,215.5 245,204.5" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <text x="204" y="228" font-family="Inter, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#1c1b19" font-weight="700">?</text>
+  <rect x="406" y="14" width="380" height="372" fill="none" stroke="#d8d6d0" stroke-width="1.2" rx="8"/>
+  <text x="596" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#1c1b19" font-weight="700">Worked example 2: sodium trial</text>
+  <text x="596" y="61" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935">a random split decided the diet</text>
+  <rect x="425" y="88" width="150" height="48" fill="#f1f0ec" stroke="#3a3935" stroke-width="1.8" rx="6"/>
+  <text x="500" y="108" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Random split</text>
+  <text x="500" y="126" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">random assignment</text>
+  <rect x="612" y="80" width="164" height="64" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="694" y="99.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Age, weight,</text>
+  <text x="694" y="116.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">salt habits</text>
+  <text x="694" y="134.5" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">balanced by chance</text>
+  <rect x="425" y="224" width="150" height="52" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="500" y="246" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Reduced-sodium</text>
+  <text x="500" y="263" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">or usual diet</text>
+  <rect x="619" y="224" width="150" height="52" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="694" y="246" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Change in</text>
+  <text x="694" y="263" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">blood pressure</text>
+  <line x1="500" y1="140" x2="500" y2="209" stroke="#1c1b19" stroke-width="2.2"/>
+  <polygon points="500,220 494.5,209 505.5,209" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <line x1="694" y1="148" x2="694" y2="209" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="694,220 688.5,209 699.5,209" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="579" y1="250" x2="604" y2="250" stroke="#1c1b19" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <polygon points="615,250 604,255.5 604,244.5" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <text x="597" y="268" font-family="Inter, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#1c1b19" font-weight="700">?</text>
+  <text x="596" y="326" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">No arrow points into diet except the random</text>
+  <text x="596" y="342" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">split, so only chance is left to check.</text>
+</svg>

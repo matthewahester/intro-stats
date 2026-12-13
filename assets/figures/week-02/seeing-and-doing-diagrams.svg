@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Seeing and doing: the breakfast question as a survey and as a randomized experiment</title>
+  <desc id="desc">Two causal diagrams for breakfast and body weight. In a survey, exercise and routine point into both breakfast and weight. In an experiment, a random number sets breakfast, so no arrow from exercise points into it.</desc>
+  <rect x="0" y="0" width="800" height="400" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <rect x="14" y="14" width="380" height="372" fill="none" stroke="#d8d6d0" stroke-width="1.2" rx="8"/>
+  <text x="204" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#1c1b19" font-weight="700">Seeing: a survey</text>
+  <text x="204" y="61" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935">people choose whether to eat breakfast</text>
+  <rect x="116" y="102" width="176" height="52" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="204" y="124" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Exercise and routine</text>
+  <text x="204" y="142" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">common cause</text>
+  <rect x="25" y="266" width="150" height="52" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="100" y="288" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Eats breakfast</text>
+  <text x="100" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">explanatory variable</text>
+  <rect x="238" y="266" width="140" height="52" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="308" y="288" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Body weight</text>
+  <text x="308" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">response variable</text>
+  <line x1="184.98" y1="158" x2="124.92" y2="252.71" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="119.02,262 120.27,249.76 129.56,255.66" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="223.02" y1="158" x2="283.08" y2="252.71" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="288.98,262 278.44,255.66 287.73,249.76" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="179" y1="292" x2="223" y2="292" stroke="#1c1b19" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <polygon points="234,292 223,297.5 223,286.5" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <text x="206.5" y="310" font-family="Inter, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#1c1b19" font-weight="700">?</text>
+  <text x="204" y="352" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">Two routes connect breakfast and weight,</text>
+  <text x="204" y="368" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">and the survey shows them blended.</text>
+  <rect x="406" y="14" width="380" height="372" fill="none" stroke="#d8d6d0" stroke-width="1.2" rx="8"/>
+  <text x="596" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#1c1b19" font-weight="700">Doing: an experiment</text>
+  <text x="596" y="61" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935">a random number decides who eats breakfast</text>
+  <rect x="421" y="102" width="150" height="52" fill="#f1f0ec" stroke="#3a3935" stroke-width="1.8" rx="6"/>
+  <text x="496" y="124" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Random number</text>
+  <text x="496" y="142" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">random assignment</text>
+  <rect x="610" y="102" width="168" height="52" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="694" y="124" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Exercise and routine</text>
+  <text x="694" y="142" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">still varies</text>
+  <rect x="416" y="266" width="160" height="52" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="496" y="288" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Breakfast or none</text>
+  <text x="496" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">explanatory variable</text>
+  <rect x="634" y="266" width="140" height="52" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="704" y="288" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Body weight</text>
+  <text x="704" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">response variable</text>
+  <line x1="496" y1="158" x2="496" y2="251" stroke="#1c1b19" stroke-width="2.2"/>
+  <polygon points="496,262 490.5,251 501.5,251" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <line x1="695.83" y1="158" x2="701.5" y2="251.02" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="702.17,262 696.01,251.36 706.99,250.69" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="657.78" y1="158" x2="540.69" y2="254.98" stroke="#8a8780" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <polygon points="532.22,262 537.18,250.75 544.2,259.22" fill="#8a8780" stroke="none" stroke-width="1"/>
+  <line x1="586" y1="201" x2="604" y2="219" stroke="#8a4a2b" stroke-width="3"/>
+  <line x1="586" y1="219" x2="604" y2="201" stroke="#8a4a2b" stroke-width="3"/>
+  <text x="610" y="214" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#8a4a2b" font-weight="600">no arrow</text>
+  <line x1="580" y1="292" x2="619" y2="292" stroke="#1c1b19" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <polygon points="630,292 619,297.5 619,286.5" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <text x="605" y="310" font-family="Inter, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#1c1b19" font-weight="700">?</text>
+  <text x="596" y="352" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">Nothing about a person points into the</text>
+  <text x="596" y="368" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">treatment, so only its own effect is left.</text>
+</svg>

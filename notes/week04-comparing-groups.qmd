@@ -1,6 +1,6 @@
 ---
 title: "Week 4 — Comparing groups"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 4 (Sep 14–18, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 4 (Feb 8–12, 2027)"
 format:
   html:
     toc: true
@@ -14,7 +14,7 @@ A hypothetical community clinic puts up a poster: "Patients in our spring walkin
 
 Most good questions come down to *compared with what?* Did patients outside the program also lose weight this spring? Were the walkers different to begin with? Did everyone lose about 3 pounds, or did a few lose a lot while most lost nothing? One average for one group cannot settle these. You need a second group, compared fairly and completely.
 
-[Week 3](week03-one-variable-summaries.qmd) described one variable at a time. This week puts distributions side by side: a quantitative response across groups, a categorical response across groups, and two ways to express a difference in risk.
+[Unit 3](week03-one-variable-summaries.qmd) described one variable at a time. This unit puts distributions side by side: a quantitative response across groups, a categorical response across groups, and two ways to express a difference in risk.
 
 ## Why comparisons carry the evidence
 
@@ -24,18 +24,19 @@ Most claims in health, science and public policy are comparisons, even when not 
 2. How big is the difference, and in what units: minutes, centimeters, percentage points, or a ratio?
 3. Is the comparison group a fair one, alike in the other ways that matter?
 
-This week's graphs and numbers handle the first two questions; the third links back to study design in [Week 2](week02-study-design.qmd) and ahead to confounding in [Week 6](week06-confounding.qmd).
+This unit's graphs and numbers handle the first two questions. The third is a question about cause: it uses the causal diagram from [Unit 2](week02-study-design.qmd) and looks ahead to [Unit 6](week06-confounding.qmd).
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - name the explanatory variable, the response variable and the comparison in a claim about groups;
 - compare groups in side-by-side box plots and stacked dot plots: center, spread, overlap and unusual values;
 - compute and interpret differences in means and medians, with units and a direction;
 - build a two-way table, compute conditional proportions, and read a segmented bar chart;
 - compute and interpret a risk difference and a relative risk, and explain why a report needs both;
-- explain how the comparison group, and the direction of a comparison, change what the numbers say.
+- explain how the comparison group, and the direction of a comparison, change what the numbers say;
+- say what a difference between groups would mean as an effect, and use a causal diagram to list what else could produce it.
 
 ## Words to know this week
 
@@ -55,10 +56,11 @@ By the end of this week you can:
 | Risk difference | One group's risk minus the comparison group's risk, often in percentage points. |
 | Relative risk | One group's risk divided by the comparison group's risk (also called the risk ratio). |
 | Comparison group | The baseline group for a comparison, also called the reference group. |
+| Effect | The difference in the response that changing the explanatory variable would produce in the same cases. |
 
 ## Comparing a quantitative response across groups
 
-For a quantitative response, compare the groups on the features from Week 3 (shape, center, spread and unusual values) plus one new feature: **overlap**, how much of the groups' values fall in the same range.
+For a quantitative response, compare the groups on the features from Unit 3 (shape, center, spread and unusual values) plus one new feature: **overlap**, how much of the groups' values fall in the same range.
 
 ### Side-by-side displays put the groups on one scale
 
@@ -135,7 +137,7 @@ The tall plant's squared deviation, $8^2 = 64$, is more than half of the fertili
 
 **Step 5: describe the overlap.** Five of the 10 fertilized seedlings (14, 16, 17, 18 and 18 cm) are no taller than the tallest water seedling (18 cm). No water seedling reached the fertilizer median of 18.5 cm, and only one fertilized seedling (14 cm) fell below the water median of 14.5 cm.
 
-**Conclusion in context.** In this hypothetical experiment, fertilized seedlings were typically about 4 cm taller after three weeks than seedlings given water (medians 18.5 and 14.5 cm; means 19.0 and 14.5 cm), but the groups overlap: half of the fertilized seedlings were no taller than the tallest water seedling. Random assignment makes the fertilizer a plausible explanation, although with only 10 plants per group, part of the gap could come from which seedlings landed in which group ([Week 11](week11-simulation-based-inference.qmd) shows how to check).
+**Conclusion in context.** In this hypothetical experiment, fertilized seedlings were typically about 4 cm taller after three weeks than seedlings given water (medians 18.5 and 14.5 cm; means 19.0 and 14.5 cm), but the groups overlap: half of the fertilized seedlings were no taller than the tallest water seedling. Random assignment makes the fertilizer a plausible explanation, although with only 10 plants per group, part of the gap could come from which seedlings landed in which group ([Unit 11](week11-simulation-based-inference.qmd) shows how to check).
 
 ## Comparing a categorical response across groups
 
@@ -172,7 +174,7 @@ A **segmented bar chart** draws conditional proportions. Each group gets one bar
 
 The "Good" segment is 15 percentage points longer for non-users (50% versus 35%), and the "Poor" segment is 10 percentage points longer for screen users (25% versus 15%). If sleep quality were unrelated to screen use in these data, the top two bars would be divided in the same places. They are not, so the two variables are associated in this sample.
 
-A survey like this cannot show that screens cause poor sleep: people who already sleep badly may reach for a phone when they cannot fall asleep, and stress could affect both. [Week 5](week05-association.qmd) and [Week 6](week06-confounding.qmd) return to associations like this one.
+A survey like this cannot show that screens cause poor sleep: people who already sleep badly may reach for a phone when they cannot fall asleep, and stress could affect both. [Unit 5](week05-association.qmd) and [Unit 6](week06-confounding.qmd) return to associations like this one.
 
 ## Absolute and relative differences
 
@@ -202,8 +204,18 @@ For the common outcome, 200 versus 100 cases per 1,000 people is a risk differen
 Every difference and every ratio is measured against something, and that something shapes the number.
 
 - **Direction.** A relative risk of 0.5 for a new treatment compared with a standard one is the same finding as a relative risk of 2.0 for the standard treatment compared with the new one. Say which group is on top of the fraction, or first in the subtraction.
-- **Fairness.** The comparison group should resemble the group of interest in every way that matters except the explanatory variable. Random assignment ([Week 2](week02-study-design.qmd)) is the most reliable way to get that.
+- **Fairness.** The comparison group should resemble the group of interest in every way that matters except the explanatory variable. Random assignment ([Unit 2](week02-study-design.qmd)) is the most reliable way to get that.
 - **Existence.** A before-and-after comparison with no comparison group is weak evidence, because many things change over time. The warm-up's walking program needs similar patients who did not join, followed over the same spring.
+
+### From a difference to an effect
+
+A difference between two groups is a description. An **effect** is more: the difference in the response that changing the explanatory variable would produce *in the same cases*. The fertilizer's effect on a seedling is the gap between how tall it grows with fertilizer and how tall it would have grown with water. Nobody can see both, because each seedling gets one treatment. So an effect is always estimated from different cases, and that comparison stands in for the one we cannot make.
+
+It stands in well only if the two groups would have had the same outcomes had they been treated alike. Then the comparison group shows what would have happened to the treated group without the treatment. The causal diagram from [Unit 2](week02-study-design.qmd) is the check. Draw the explanatory variable, the response, and whatever decided which group each case is in, then ask: does anything that decided the groups also affect the response?
+
+![Causal diagrams for the two worked examples: seedlings assigned by a random draw, dressings chosen by surgeons](../assets/figures/week-04/difference-or-effect-diagrams.svg){fig-alt="Two causal diagrams. Seedlings: a random draw sets fertilizer or water, and nothing that set the groups affects height. Wound dressings: patient health and length of operation point into both the dressing and infection."}
+
+For the seedlings in Worked example 1, a random draw decided the groups, and a random draw affects nothing else, so apart from chance the gap of about 4 cm estimates the fertilizer's effect. For the wound dressings in Worked example 2, which follows, the surgeons decided, and what a surgeon knows about a patient can affect both the choice of dressing and the risk of infection. There the gap is a difference, and how much of it is an effect stays open.
 
 ## Worked example 2: infection risk with two wound dressings
 
@@ -237,7 +249,7 @@ $$\frac{\hat{p}_{\text{new}}}{\hat{p}_{\text{std}}} = \frac{0.06}{0.12} = 0.50$$
 
 Patients with the new dressing had half the infection risk of patients with the standard dressing, a 50% relative reduction ($1 - 0.50 = 0.50$). Reversing the direction, $0.12 / 0.06 = 2.0$: the standard dressing's risk was twice the new dressing's. Both statements describe the same table.
 
-**Step 6: check the comparison group.** The surgeons, not a random process, chose the dressing. If they tended to give the new dressing to healthier patients, or to use it after shorter operations, part of the gap could come from those differences rather than from the dressing.
+**Step 6: check the comparison group.** The surgeons, not a random process, chose the dressing. If they tended to give the new dressing to healthier patients, or to use it after shorter operations, part of the gap could come from those differences rather than from the dressing. In the diagram, patient health has an arrow into the dressing and an arrow into infection. When the reason a treatment was chosen also affects the outcome, clinical researchers call it **confounding by indication**.
 
 **Conclusion in context.** In these hypothetical hospital records, the infection risk was 6% with the new dressing and 12% with the standard one: a risk difference of 6 percentage points (60 fewer infections per 1,000 patients) and a relative risk of 0.5. Because surgeons, not chance, chose the dressing, this is an association; a randomized trial would be needed before crediting the new dressing with the whole difference.
 
@@ -265,7 +277,7 @@ $$\text{vaccinated: } \frac{45}{9{,}000} = 0.005 \qquad \text{unvaccinated: } \f
 
 That is 5 hospitalizations per 1,000 vaccinated adults versus 30 per 1,000 unvaccinated adults, a relative risk of $0.005 / 0.03 \approx 0.17$: a vaccinated adult's risk was about one-sixth of an unvaccinated adult's. The 60% is large mainly because 90% of the town is vaccinated, and a big enough group can supply most of the cases even when its risk is much lower. A fuller analysis would also ask whether the groups differ in age or health, but the count comparison misleads either way.
 
-**The fix.** Compare rates, not counts: divide each group's count by that group's size, and check that the denominator is the explanatory group. Base rates return in [Week 10](week10-probability-risk-diagnosis.qmd), where they shape what a positive diagnostic test means.
+**The fix.** Compare rates, not counts: divide each group's count by that group's size, and check that the denominator is the explanatory group. Base rates return in [Unit 10](week10-probability-risk-diagnosis.qmd), where they shape what a positive diagnostic test means.
 
 ## Practice for this week (ungraded)
 
@@ -275,6 +287,7 @@ That is 5 hospitalizations per 1,000 vaccinated adults versus 30 per 1,000 unvac
 4. A headline says a hypothetical food additive "raises the risk of a rare condition by 50%." If the risk without the additive is 2 in 10,000, what is the risk with it, and what is the risk difference per 10,000 people?
 5. A report gives a relative risk of 0.8 for group A compared with group B. What is the relative risk for group B compared with group A? Do the two numbers describe different findings?
 6. A hypothetical city reports 40 bicycle injuries on Main Street and 10 on Oak Street last year and concludes that Main Street is four times as dangerous. What information is missing?
+7. A hypothetical gym reports that members who use its sauna have lower blood pressure than members who do not. What would the sauna's effect on blood pressure mean? Draw a causal diagram with one thing that could affect both sauna use and blood pressure, and say what the difference between the two groups can and cannot show.
 
 ## Read further on comparing groups
 
@@ -285,8 +298,8 @@ That is 5 hospitalizations per 1,000 vaccinated adults versus 30 per 1,000 unvac
 
 ## Where this goes next
 
-[Week 5: Association](week05-association.qmd) asks how two variables vary together, and [Week 6](week06-confounding.qmd) asks what happens when a third variable, such as patient health in the dressing example, lies behind a comparison. Later, [Week 11](week11-simulation-based-inference.qmd) asks whether a gap between groups is larger than chance alone would produce, and [Week 13](week13-categorical-outcomes.qmd) returns to proportions and two-way tables.
+[Unit 5: Association](week05-association.qmd) asks how two variables vary together, and [Unit 6](week06-confounding.qmd) asks what happens when a third variable, such as patient health in the dressing example, lies behind a comparison. Later, [Unit 11](week11-simulation-based-inference.qmd) asks whether a gap between groups is larger than chance alone would produce, and [Unit 13](week13-categorical-outcomes.qmd) returns to proportions and two-way tables.
 
-- Previous: [Week 3: One-variable summaries](week03-one-variable-summaries.qmd)
-- Next: [Week 5: Association](week05-association.qmd)
-- [All weekly notes](index.qmd) and the [course schedule](../schedule.qmd)
+- Previous: [Unit 3: One-variable summaries](week03-one-variable-summaries.qmd)
+- Next: [Unit 5: Association](week05-association.qmd)
+- [All unit notes](index.qmd) and the [course schedule](../schedule.qmd)

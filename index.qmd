@@ -1,9 +1,9 @@
 ---
 pagetitle: "Intro to Statistics"
 description: |
-  Public-facing course notes for Intro to Statistics — concepts and
-  interpretation-focused examples for reasoning about data, evidence,
-  models, and uncertainty.
+  Public-facing course notes for MATH 21003 (Intro to Statistics) at UA Little
+  Rock — Spring 2027 notes, causal diagrams, and interpretation-focused examples
+  for reasoning about data, evidence, models, and uncertainty.
 toc: false
 page-layout: full
 ---
@@ -12,21 +12,42 @@ page-layout: full
 
 # Intro to Statistics {.course-landing-title}
 
-This site collects public-facing notes for **Intro to Statistics** — the
-concepts and interpretation-focused examples behind reasoning with
-**data, evidence, models, and uncertainty**. Curated by
-[Matt Hester](https://matthewhester.com).
+This site is the public learning home for **MATH 21003 — Introduction to
+Statistical Methods (Spring 2027)** at UA Little Rock, taught by
+[Matt Hester](https://matthewhester.com). It collects the weekly notes, worked
+examples, and course guidance behind reasoning with **data, evidence, causal
+diagrams, models, and uncertainty**.
 
-It is a **reading and review layer**, not a raw course archive. Anything
-section-specific lives in the learning management system; this site is
-what stays public.
+From Week 2 on, the first half of the course uses simple causal diagrams to ask
+what a comparison can and cannot tell us about cause — including how to tell a
+confounder from a mediator and a collider — before moving into regression,
+probability and diagnosis, simulation-based inference, classical testing,
+categorical outcomes, and meta-analysis.
+
+This site stays public and requires no login. **Blackboard Ultra** holds the
+official per-section syllabi, homework and project materials, due dates, grades,
+and online submissions.
+
+## Spring 2027 sections (Jan 19 – May 11, 2027)
+
+All three sections meet in person in **ETAS 409**.
+
+| Section | Meetings | Room | Midterm | Final Exam |
+|---|---|---|---|---|
+| 01 | Mon/Wed/Fri 9:00–9:50 AM | ETAS 409 | Fri, Mar 5 | Fri, May 7, 8:00–10:00 AM |
+| 02 | Tue/Thu 9:25–10:40 AM | ETAS 409 | Thu, Mar 4 | Tue, May 11, 8:00–10:00 AM |
+| 03 | Tue/Thu 12:15–1:30 PM | ETAS 409 | Thu, Mar 4 | Tue, May 11, 10:30 AM–12:30 PM |
+
+- **Office hours:** Mon/Wed/Fri, 11:00 AM–1:00 PM in the Math Assistance Center
+  (MAC), Ottenheimer Library 1st floor (other times by appointment).
+- **Contact:** [mhester@ualr.edu](mailto:mhester@ualr.edu).
 
 ## Where to start
 
-- [Syllabus](syllabus.qmd) — what the course is about and how to use
-  this site
-- [Schedule](schedule.qmd) — week-by-week topic map with links to the
-  weekly notes
-- [Notes](notes/index.qmd) — weekly notes and conceptual write-ups
-- [Resources](resources/index.qmd) — readings, tools, and links
-  (IMS, ISLBS, and StatKey / simulation support)
+- [Syllabus](syllabus.qmd) — Spring 2027 course overview, rhythm, grading
+  structure, tools, and policies
+- [Schedule](schedule.qmd) — Spring 2027 dated week-by-week plan with links to
+  all 15 weekly notes
+- [Notes](notes/index.qmd) — the 15 weekly lesson pages (main course readings)
+- [Resources](resources/index.qmd) — open textbooks and tools (OpenIntro IMS,
+  ISLBS, and StatKey)

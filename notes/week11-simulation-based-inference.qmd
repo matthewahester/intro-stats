@@ -1,6 +1,6 @@
 ---
 title: "Week 11 — Simulation-based inference"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 11 (Nov 2–6, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 11 (Apr 5–9, 2027)"
 format:
   html:
     toc: true
@@ -14,17 +14,17 @@ In an illustrative sleep experiment, 20 volunteers were split at random into two
 
 Before reading on, write down your first thoughts on this question: **if putting the phone away made no difference at all, could the random split alone have produced a gap of 6.1 minutes?** What would you need to know to decide?
 
-You know from [Week 2](week02-study-design.qmd) that random assignment makes groups comparable, and from [Week 4](week04-comparing-groups.qmd) how to describe a difference between groups. This week asks whether a difference is larger than chance usually produces, and how precisely one sample pins down a population value, using only repeated random shuffling and resampling.
+You know from [Unit 2](week02-study-design.qmd) that random assignment makes groups comparable, and from [Unit 4](week04-comparing-groups.qmd) how to describe a difference between groups. This unit asks whether a difference is larger than chance usually produces, and how precisely one sample pins down a population value, using only repeated random shuffling and resampling.
 
 ## Why chance explanations need checking
 
 Every study that compares groups finds some difference, even when the treatment does nothing, because no two groups are exactly alike. A health department weighing a sleep tip, a seed supplier testing a new seed coating, and a consumer group checking a nutrition label all face the same question: is this pattern a real signal, or the kind of wobble chance produces all the time?
 
-Simulation answers by building the "chance alone" world directly: re-run the random part of the study many times and look at what it produces. The ideas you meet here (null hypotheses, p-values, standard errors, confidence intervals) are the same ones behind the formulas in [Week 12](week12-classical-hypothesis-testing.qmd).
+Simulation answers by building the "chance alone" world directly: re-run the random part of the study many times and look at what it produces. The ideas you meet here (null hypotheses, p-values, standard errors, confidence intervals) are the same ones behind the formulas in [Unit 12](week12-classical-hypothesis-testing.qmd).
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - explain sampling variability: why a statistic changes from sample to sample while the parameter stays fixed;
 - state null and alternative hypotheses for a comparison of two groups;
@@ -36,7 +36,7 @@ By the end of this week you can:
 
 ## Words to know this week
 
-| Term | Meaning this week |
+| Term | Meaning in this unit |
 |---|---|
 | Parameter | A number describing a whole population or process, such as $\mu$ or $p$. Usually unknown. |
 | Statistic | A number computed from a sample, such as $\bar{x}$ or $\hat{p}$. It changes from sample to sample. |
@@ -77,7 +77,7 @@ Chance enters a study in two ways.
 - **Random sampling** makes a statistic vary because each sample holds different people. The question is how far the statistic might be from the parameter; the bootstrap addresses this.
 - **Random assignment** makes a difference between groups vary because each random split puts different people in each group. The question is whether an observed difference is bigger than the split alone would produce; the randomization test addresses this.
 
-Both tools repeat the chance process many times and look at the pattern of results. In practice the tools are used more widely: a bootstrap interval can also estimate a difference between randomly assigned groups, as in the seed-coating example later on this page. In StatKey (see Read further), **Sampling Distributions > Proportion** lets you do what the dot plot did: set a population proportion and sample size, then generate samples.
+Both tools repeat the chance process many times and look at the pattern of results. In practice the tools are used more widely: a bootstrap interval can also estimate a difference between randomly assigned groups, as in the seed-coating example later in this unit. In StatKey (see Read further), **Sampling Distributions > Proportion** lets you do what the dot plot did: set a population proportion and sample size, then generate samples.
 
 ## The logic of a randomization test
 
@@ -108,7 +108,7 @@ Mark the observed difference on the null distribution and count the shuffles at 
 
 $$\text{p-value} \approx \frac{\text{number of shuffles at least as extreme as the observed statistic}}{\text{total number of shuffles}}$$
 
-A small p-value means a difference at least as large as the one observed would be rare if $H_0$ were true, so the data give evidence against $H_0$; the smaller the p-value, the stronger the evidence. A large p-value means such differences are common under chance alone. That does not show $H_0$ is true, only that the data are consistent with it. Studies often compare the p-value with a significance level $\alpha$ chosen in advance, commonly $\alpha = 0.05$; Week 12 develops that rule and its risks.
+A small p-value means a difference at least as large as the one observed would be rare if $H_0$ were true, so the data give evidence against $H_0$; the smaller the p-value, the stronger the evidence. A large p-value means such differences are common under chance alone. That does not show $H_0$ is true, only that the data are consistent with it. Studies often compare the p-value with a significance level $\alpha$ chosen in advance, commonly $\alpha = 0.05$; Unit 12 develops that rule and its risks.
 
 ### One tail or two tails
 
@@ -246,7 +246,7 @@ $$\text{p-value} \approx \frac{60 + 44}{1000} = \frac{104}{1000} = 0.104$$
 
 It is tempting to read the phone experiment's p-value of 0.016 as "a 1.6% chance that the habit has no effect", or "a 98.4% chance that it works". That is not what a p-value measures.
 
-The p-value was computed by *assuming* $H_0$. It describes the data, given no effect: if there were no effect, a difference of 6.1 minutes or more would turn up about 1.6% of the time. It is not the chance that the hypothesis is true. Reversing it is the same mistake as confusing the chance of a positive test among people with a disease with the chance of disease among people who test positive, from [Week 10](week10-probability-risk-diagnosis.qmd). Whether "no effect" is likely also depends on things the p-value never uses, such as what other studies found.
+The p-value was computed by *assuming* $H_0$. It describes the data, given no effect: if there were no effect, a difference of 6.1 minutes or more would turn up about 1.6% of the time. It is not the chance that the hypothesis is true. Reversing it is the same mistake as confusing the chance of a positive test among people with a disease with the chance of disease among people who test positive, from [Unit 10](week10-probability-risk-diagnosis.qmd). Whether "no effect" is likely also depends on things the p-value never uses, such as what other studies found.
 
 Two related misreadings:
 
@@ -270,6 +270,6 @@ Two related misreadings:
 
 ## Where this goes next
 
-- Previous: [Week 10: Probability as risk and diagnosis](week10-probability-risk-diagnosis.qmd).
-- Next: [Week 12: Classical hypothesis testing](week12-classical-hypothesis-testing.qmd), where mathematical models replace the shuffled and resampled distributions and significance levels and decision errors get fuller treatment. The logic stays the same: assume $H_0$, ask how surprising the data are, and interpret with care.
-- See [all weekly notes](index.qmd) and the [course schedule](../schedule.qmd).
+- Previous: [Unit 10: Probability as risk and diagnosis](week10-probability-risk-diagnosis.qmd).
+- Next: [Unit 12: Classical hypothesis testing](week12-classical-hypothesis-testing.qmd), where mathematical models replace the shuffled and resampled distributions and significance levels and decision errors get fuller treatment. The logic stays the same: assume $H_0$, ask how surprising the data are, and interpret with care.
+- See [all unit notes](index.qmd) and the [course schedule](../schedule.qmd).

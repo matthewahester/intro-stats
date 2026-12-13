@@ -1,6 +1,6 @@
 ---
 title: "Week 7 — First-half synthesis"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 7 (Oct 5–9, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 7 (Mar 1–5, 2027)"
 format:
   html:
     toc: true
@@ -14,11 +14,11 @@ Here is a made-up headline: "Adults who drink green tea every day have fewer hea
 
 ## Why this week matters: one study, every tool
 
-Weeks 1 to 6 each gave you one tool: naming cases and variables, judging how data were produced, summarizing, comparing groups, describing association, and thinking about confounding. A real claim, such as a diet story in the news, needs all of them, in order. This week adds no new methods; it reads two illustrative studies from question to conclusion.
+Units 1 to 6 each gave you one tool: naming cases and variables, judging how data were produced, summarizing, comparing groups, describing association, and thinking about confounding. A real claim, such as a diet story in the news, needs all of them, in order. This unit adds no new methods; it reads two illustrative studies from question to conclusion, drawing the causal diagram for each.
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - name a study's question, unit of observation, explanatory variable and response variable;
 - tell an observational study from a randomized experiment, and say whether the cases were randomly sampled;
@@ -36,7 +36,7 @@ By the end of this week you can:
 | Observational study | Researchers record variables as they occur, without assigning the explanatory variable. |
 | Randomized experiment | Researchers use chance to assign cases to treatment groups. |
 | Random sample | Cases chosen from a population by chance, so the sample tends to resemble the population. |
-| Confounding variable | A variable associated with both the explanatory and the response variable, which can create, hide or distort an association. |
+| Confounding variable | A variable associated with both the explanatory and the response variable, and not itself a result of the explanatory variable, which can create, hide or distort an association. |
 | Unadjusted comparison | A comparison of groups that ignores other variables. |
 | Adjusted comparison | A comparison made within levels of another variable, taking that variable's influence out of the gap. |
 | Scope of inference | What a design lets you conclude: whether results extend to a population, and whether a gap shows cause and effect. |
@@ -51,12 +51,12 @@ The same six steps take you from a claim to a responsible conclusion. Steps 1 to
 
 | Step | Questions to ask | Where you learned it |
 |---|---|---|
-| 1. Question | What is claimed, and about whom? | [Week 1](week01-data-evidence.qmd) |
-| 2. Data production | Were the cases randomly sampled? Was the explanatory variable assigned by chance? | [Week 2](week02-study-design.qmd) |
-| 3. Variables | What is one case? Which variable is explanatory and which is the response? Is each categorical or quantitative? | [Week 1](week01-data-evidence.qmd) |
-| 4. Summaries and comparison | What does a graph show? What are the center and spread, or percentages, in each group? How big is the difference, in the response's units? | [Week 3](week03-one-variable-summaries.qmd), [Week 4](week04-comparing-groups.qmd) |
-| 5. Association and confounders | How strong is the association? What else differs between the groups? Does the gap survive an adjusted comparison? | [Week 5](week05-association.qmd), [Week 6](week06-confounding.qmd) |
-| 6. Conclusion | Cause and effect, or association only? For these cases, or for a wider population? | [Week 2](week02-study-design.qmd) |
+| 1. Question | What is claimed, and about whom? | [Unit 1](week01-data-evidence.qmd) |
+| 2. Data production | Were the cases randomly sampled? Was the explanatory variable assigned by chance? | [Unit 2](week02-study-design.qmd) |
+| 3. Variables | What is one case? Which variable is explanatory and which is the response? Is each categorical or quantitative? | [Unit 1](week01-data-evidence.qmd) |
+| 4. Summaries and comparison | What does a graph show? What are the center and spread, or percentages, in each group? How big is the difference, in the response's units? | [Unit 3](week03-one-variable-summaries.qmd), [Unit 4](week04-comparing-groups.qmd) |
+| 5. Association and confounders | How strong is the association? In the causal diagram, what else has an arrow into both variables? Does the gap survive an adjusted comparison? | [Unit 5](week05-association.qmd), [Unit 6](week06-confounding.qmd) |
+| 6. Conclusion | Cause and effect, or association only? For these cases, or for a wider population? | [Unit 2](week02-study-design.qmd) |
 
 For the green-tea headline in the warm-up: did people choose to drink tea, or was it assigned (step 2)? Who was studied, and does the claim reach beyond them (steps 1 and 6)? What else do daily tea drinkers do differently, such as diet or exercise (step 5)?
 
@@ -69,11 +69,11 @@ Step 2 limits step 6. Random sampling decides whether results extend to a popula
 | **Cases randomly sampled** | Cause and effect, for the population | Association only, for the population |
 | **Cases not randomly sampled** | Cause and effect, for these cases | Association only, for these cases |
 
-Random assignment tends to make the groups alike in every other variable, measured or not, so a gap too large for the random split alone points to the treatment.
-
 ### How comparison, association and confounding fit together
 
-A comparison between groups ([Week 4](week04-comparing-groups.qmd)) is an association between a categorical explanatory variable and the response ([Week 5](week05-association.qmd)). In an observational study the groups form themselves and often differ in other ways; a difference that also affects the response confounds the comparison. An adjusted comparison ([Week 6](week06-confounding.qmd)) can remove confounding only by the measured variables it adjusts for.
+A comparison between groups ([Unit 4](week04-comparing-groups.qmd)) is an association between a categorical explanatory variable and the response ([Unit 5](week05-association.qmd)). In an observational study the groups form themselves and often differ in other ways; a difference that also affects the response confounds the comparison. An adjusted comparison ([Unit 6](week06-confounding.qmd)) can remove confounding only by the measured variables it adjusts for. Adjust for confounders, not colliders, and not mediators when you want the whole effect.
+
+![Causal diagrams for the two studies in this unit: a walking program adults chose, and a randomized sodium trial](../assets/figures/week-07/two-studies-diagrams.svg){fig-alt="Two causal diagrams. Walking program: age group, and balance, strength and health, each point into both joining and falling. Sodium trial: only a random split points into diet; age, weight and salt habits affect the response."}
 
 ## Worked example 1: a walking program and falls in older adults
 
@@ -94,7 +94,7 @@ A comparison between groups ([Week 4](week04-comparing-groups.qmd)) is an associ
 
 The unadjusted comparison uses the all-ages rows: $70/400 = 0.175$, so 17.5% of joiners fell, and $148/600 \approx 0.247$, so 24.7% of non-joiners fell. Joiners fell less often, by a gap of $24.7 - 17.5 = 7.2$ percentage points.
 
-**Step 5: association and a possible confounder.** Age is a strong candidate. Among joiners, $300/400 = 0.75$, or 75%, were aged 65 to 74, against $200/600 \approx 0.33$, or 33%, of non-joiners. Age is also related to falling. Combining both program groups, $(45 + 36)/(300 + 200) = 81/500 = 0.162$, or 16.2%, of the younger adults fell, compared with $(25 + 112)/(100 + 400) = 137/500 = 0.274$, or 27.4%, of the older adults. Because age is associated with both variables, it can confound the comparison. Within each age group the gap is 3.0 percentage points (15.0% against 18.0%, and 25.0% against 28.0%), less than half of the unadjusted 7.2.
+**Step 5: association and a possible confounder.** Age is a strong candidate. Among joiners, $300/400 = 0.75$, or 75%, were aged 65 to 74, against $200/600 \approx 0.33$, or 33%, of non-joiners. Age is also related to falling. Combining both program groups, $(45 + 36)/(300 + 200) = 81/500 = 0.162$, or 16.2%, of the younger adults fell, compared with $(25 + 112)/(100 + 400) = 137/500 = 0.274$, or 27.4%, of the older adults. Age is associated with both variables and was fixed before anyone joined, so in the diagram it has an arrow into both: a confounder. Within each age group the gap is 3.0 percentage points (15.0% against 18.0%, and 25.0% against 28.0%), less than half of the unadjusted 7.2.
 
 ![Percent of older adults who fell, by walking program and age group (hypothetical)](../assets/figures/week-07/walking-program-fall-rates.svg){fig-alt="Bar chart. All ages: 17.5% of joiners fell vs 24.7% of non-joiners, a 7.2 percentage point gap. Ages 65 to 74: 15.0% vs 18.0%. Ages 75 and older: 25.0% vs 28.0%. Within each age group the gap is 3.0 percentage points."}
 
@@ -113,7 +113,7 @@ The unadjusted comparison uses the all-ages rows: $70/400 = 0.175$, so 17.5% of 
 
 ![Change in systolic blood pressure for 24 volunteers, by diet group (hypothetical)](../assets/figures/week-07/sodium-trial-dot-plot.svg){fig-alt="Dot plot of blood pressure change. Reduced sodium: −12 to 2 mm Hg, mean −5.0, 10 of 12 had a drop. Usual diet: −6 to 6, mean 0.0, 5 of 12 had a drop. The groups overlap, but the reduced-sodium dots sit farther left."}
 
-Both groups look roughly symmetric with no outliers, so the mean and standard deviation are sensible summaries ([Week 3](week03-one-variable-summaries.qmd)).
+Both groups look roughly symmetric with no outliers, so the mean and standard deviation are sensible summaries ([Unit 3](week03-one-variable-summaries.qmd)).
 
 ```
 Group            n    mean   median    SD    min   max
@@ -125,7 +125,7 @@ By hand: the reduced-sodium values add to $-60$, so $\bar{x} = -60/12 = -5.0$; t
 
 The difference in means, reduced sodium minus usual diet, is $-5.0 - 0.0 = -5.0$ mm Hg. The groups overlap, but 10 of the 12 reduced-sodium volunteers ended with lower blood pressure, against 5 of the 12 on the usual diet, and the gap between the means is larger than either group's standard deviation.
 
-**Step 5: other explanations.** Random assignment tends to balance age, weight, salt habits and everything else, measured or not, so confounding is not the worry it was in Worked example 1. The nurses did not know who was on which diet, so that knowledge could not nudge their readings. The remaining worry is chance: even a diet with no effect would produce some gap between two randomly formed groups of 12. [Week 11](week11-simulation-based-inference.qmd) shows how to check whether a 5 mm Hg gap would be surprising from the random split alone.
+**Step 5: other explanations.** In this study's diagram only the random split has an arrow into diet. Random assignment tends to balance age, weight, salt habits and everything else, measured or not, so confounding is not the worry it was in Worked example 1. The nurses did not know who was on which diet, so that knowledge could not nudge their readings. The remaining worry is chance: even a diet with no effect would produce some gap between two randomly formed groups of 12. [Unit 11](week11-simulation-based-inference.qmd) shows how to check whether a 5 mm Hg gap would be surprising from the random split alone.
 
 **Step 6: conclusion in context.** If that check shows the gap is too large for chance alone, the design supports a cause-and-effect conclusion: for these volunteers, the reduced-sodium plan lowered systolic blood pressure about 5 mm Hg more, on average, than the usual diet over six weeks. Because the volunteers were not randomly sampled, extending this to all adults with mildly high blood pressure depends on how closely they resemble these volunteers.
 
@@ -156,4 +156,4 @@ The two applications chapters of *Introduction to Modern Statistics* (IMS) below
 
 ## Where the course goes next
 
-This week closes the first half. If adjusted comparisons still feel unfamiliar, revisit [Week 6: Confounding and multivariable thinking](week06-confounding.qmd). Next, [Week 8: Simple regression](week08-simple-regression.qmd) turns the association in step 5 into a fitted line $\hat{y} = b_0 + b_1 x$. The [notes overview](index.qmd) lists every week, and the [course schedule](../schedule.qmd) shows where this week sits in the term.
+This unit closes the first half. If adjusted comparisons still feel unfamiliar, revisit [Unit 6: Confounders, mediators, and colliders](week06-confounding.qmd). Next, [Unit 8: Simple regression](week08-simple-regression.qmd) turns the association in step 5 into a fitted line $\hat{y} = b_0 + b_1 x$. The [notes overview](index.qmd) lists every unit, and the [course schedule](../schedule.qmd) shows where this unit sits in the term.

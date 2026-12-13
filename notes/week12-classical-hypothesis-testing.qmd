@@ -1,6 +1,6 @@
 ---
 title: "Week 12 — Classical hypothesis testing"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 12 (Nov 9–13, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 12 (Apr 12–16, 2027)"
 format:
   html:
     toc: true
@@ -17,33 +17,36 @@ Before calculating anything, write down your first reaction to two questions:
 1. Does 58 out of 100 make you doubt the city's figure of 50%?
 2. Would you feel differently if 580 of 1,000 surveyed adults met the guideline, the same 58%?
 
-In [Week 11](week11-simulation-based-inference.qmd) you would have settled this by simulation. This week replaces the simulated samples with a smooth curve; by the end of the section on p-values you will have a precise reply to each question, and the two replies differ.
+In [Unit 11](week11-simulation-based-inference.qmd) you would have settled this by simulation. This unit replaces the simulated samples with a smooth curve; by the end of the section on p-values you will have a precise reply to each question, and the two replies differ.
 
 ## Why a formula can stand in for the simulation
 
-Reports of medical trials, health surveys and policy evaluations rarely show a simulation. They show sentences such as "attendance rose by 10 percentage points (95% confidence interval 2 to 18; p = 0.02)." This week shows what each of those numbers says and when a writer leans on it too hard. The formulas need only a calculator and a table, and they show why larger samples give sharper evidence, but they hold only under conditions you must check.
+Reports of medical trials, health surveys and policy evaluations rarely show a simulation. They show sentences such as "attendance rose by 10 percentage points (95% confidence interval 2 to 18; p = 0.02)." This unit shows what each of those numbers says and when a writer leans on it too hard. The formulas need only a calculator and a table, and they show why larger samples give sharper evidence, but they hold only under conditions you must check.
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - state null and alternative hypotheses in words and in symbols before looking at the data;
 - check the conditions for a normal model and compute a standard error;
 - compute a $z$ test statistic, find its p-value with a table or StatKey, and interpret it in context;
 - build a 95% confidence interval as estimate $\pm$ 1.96 SE and explain what "95% confident" means;
 - explain why a two-sided test and a confidence interval tell a consistent story;
+- recognize the tests that research articles report by name (two-sample and paired t tests, analysis of variance, the test of a slope) as the same reasoning with a different statistic;
 - describe Type I errors, Type II errors and power in plain words;
 - separate statistical significance from practical importance, and explain why a p-value is not proof.
 
 ## Words to know this week
 
-| Term | Meaning this week |
+| Term | Meaning in this unit |
 |---|---|
 | Null hypothesis $H_0$ | The skeptical claim of no change or no difference. It names one value for the parameter, such as $p = 0.50$. |
 | Alternative hypothesis $H_A$ | What the investigator suspects instead, such as $p \ne 0.50$, chosen before seeing the data. |
 | Null value $p_0$ | The value of the population proportion named in $H_0$. |
 | Standard error (SE) | The standard deviation of a statistic across repeated samples: its typical sample-to-sample variation. |
 | Test statistic $z$ | How many standard errors the observed statistic lies from the null value. |
+| Test statistic $T$ | The same distance for a mean or a difference of means, compared with a t distribution in place of the normal curve. |
+| Paired data | Two measurements on the same case, or on matched cases, analyzed through their differences. |
 | p-value | Assuming $H_0$ is true, the probability of a test statistic at least as extreme as the one observed. |
 | Significance level $\alpha$ | A cutoff for calling a p-value small, chosen in advance; often 0.05. |
 | Confidence interval | A range of plausible parameter values, from a method with a known long-run capture rate. |
@@ -54,7 +57,7 @@ By the end of this week you can:
 
 ## From simulation to a mathematical model
 
-In Week 11 the null distribution was a dot plot of simulated statistics, and it was roughly bell-shaped. The normal model is the smooth curve that describes that shape; once you know its center and spread, you can find tail areas without simulating.
+In Unit 11 the null distribution was a dot plot of simulated statistics, and it was roughly bell-shaped. The normal model is the smooth curve that describes that shape; once you know its center and spread, you can find tail areas without simulating.
 
 ### Stating the hypotheses before looking at the data
 
@@ -81,7 +84,7 @@ $$\text{SE} = \sqrt{\frac{0.50 \times 0.50}{100}} = \sqrt{0.0025} = 0.05.$$
 
 With 1,000 adults, $\text{SE} = \sqrt{0.25/1000} \approx 0.0158$. Ten times the data shrinks the standard error by a factor of $\sqrt{10} \approx 3.16$, not 10: precision grows with the square root of the sample size.
 
-A sample mean behaves in a similar way. It is approximately normal, centered at $\mu$, with standard error $\sigma/\sqrt{n}$, which you estimate by $s/\sqrt{n}$. Small samples call for a slightly wider curve, the t distribution; the transfer example shows why that hardly matters for a large sample.
+A sample mean behaves in a similar way. It is approximately normal, centered at $\mu$, with standard error $\sigma/\sqrt{n}$, which you estimate by $s/\sqrt{n}$. Small samples call for a slightly wider curve, the t distribution, which the transfer example uses.
 
 ### The z test statistic: counting standard errors
 
@@ -204,31 +207,76 @@ The margin of error is $1.96 \times 0.0418 \approx 0.082$, so the interval $0.10
 
 **Conclusion in context.** In this hypothetical experiment, 72% of patients attended with the reminder and 62% without (p about 0.017). Because patients were randomly assigned, the evidence supports the conclusion that the reminder itself raised attendance. Its size is uncertain: the 95% interval runs from about 2 to 18 percentage points, and a clinic weighing the cost of reminders should notice how small the low end is.
 
-## Transfer: the same reasoning for average nightly sleep
+## Transfer: the same reasoning for two means
 
-The same steps work for a mean; only the standard error changes.
+The same steps work for means. The standard error changes, and so does the curve.
 
-**The setting.** A hypothetical random sample of 100 students at one university records how long each slept on a recent weeknight: $\bar{x} = 6.8$ hours and $s = 1.1$ hours. Seven hours is often cited as a minimum for adults. Does the mean $\mu$ for all students at this university differ from 7 hours? Test $H_0: \mu = 7$ against $H_A: \mu \ne 7$. Use a significance level of $\alpha = 0.05$, chosen before looking at the data.
+**The setting.** Return to the sleep experiment of [Unit 11](week11-simulation-based-inference.qmd): 20 volunteers were randomly assigned, 10 to put their phones away an hour before bed and 10 to keep their usual routine. The times to fall asleep averaged 12.6 minutes with phones away ($s = 4.72$) and 18.7 minutes with the usual routine ($s = 5.81$). The hypotheses are those of Unit 11, $H_0: \mu_{\text{usual}} - \mu_{\text{away}} = 0$ against $H_A: \mu_{\text{usual}} - \mu_{\text{away}} > 0$, and 1,000 shuffles gave a p-value of about 0.016.
 
-**Conditions.** The sample is random, and with 100 students $\bar{x}$ is close to normal unless a dot plot of the sleep times shows extreme outliers.
+**Standard error and test statistic.** For two separate groups the two variances add, as they did for two proportions:
 
-**Test statistic and p-value.**
+$$\text{SE} = \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}} = \sqrt{\frac{5.81^2}{10} + \frac{4.72^2}{10}} \approx \sqrt{3.376 + 2.228} \approx 2.367, \qquad T = \frac{18.7 - 12.6}{2.367} \approx 2.58.$$
 
-$$\text{SE} = \frac{s}{\sqrt{n}} = \frac{1.1}{\sqrt{100}} = \frac{1.1}{10} = 0.11, \qquad T = \frac{6.8 - 7}{0.11} = \frac{-0.2}{0.11} \approx -1.82.$$
+**The t distribution.** With small samples, $s$ is itself an uncertain estimate, so the statistic varies more than the normal curve allows. The **t distribution** is a bell-shaped curve with thicker tails that accounts for this. Its degrees of freedom grow with the sample sizes, and with many observations it is nearly the normal curve. The statistic is called $T$, and the test is the **two-sample t test**. Software works out the degrees of freedom and the tail area:
 
-For a mean the statistic is called $T$ and is compared with a t distribution, which with 100 observations is nearly identical to the normal curve. A size of 1.82 falls between 1.645 and 1.96 in the table, so the two-sided p-value is between 0.05 and 0.10; software gives about 0.07. That is above 0.05, so fail to reject $H_0$.
+```
+Two-sample t test: usual routine minus phones away
+difference = 6.1, SE = 2.37, t = 2.58, df = 17.3, one-sided p-value = 0.010
+95% confidence interval for the difference: 1.1 to 11.1
+```
 
-**Interval.** $6.8 \pm 1.96 \times 0.11 = 6.8 \pm 0.22$, which runs from 6.58 to 7.02 hours and contains 7, as the test led you to expect.
+The formula's p-value, 0.010, and the simulation's, 0.016, tell the same story: a gap of 6.1 minutes would be rare if the habit did nothing. The interval uses a multiplier a little larger than 1.96 (here 2.11, from the t distribution): $6.1 \pm 2.11 \times 2.37$ runs from about 1.1 to 11.1 minutes.
 
-**Conclusion in context.** The data do not give convincing evidence that these students average something other than 7 hours of sleep on a weeknight (p about 0.07). Nor do they show that the average **is** 7 hours: the plausible values include an average about 25 minutes short of 7 hours.
+**Conditions.** Random assignment or random sampling, and no strong skew or outliers in groups this small.
 
-The table puts the three settings side by side. In every row the test statistic is the estimate minus the null value, divided by SE, and the interval is the estimate plus or minus a multiplier times SE.
+**Conclusion in context.** The experiment gives strong evidence that putting the phone away shortens the time to fall asleep for volunteers like these (p about 0.01), by somewhere between about 1 and 11 minutes on average.
+
+### When the same cases are measured twice
+
+Suppose 8 patients have their systolic blood pressure, in mm Hg, measured before and after a month on a new diet (hypothetical):
+
+- Before: 148, 152, 139, 160, 145, 156, 150, 142
+- After: 141, 149, 137, 151, 143, 147, 146, 140
+
+These are not two separate groups. Each patient supplies a pair of readings, and a patient with a high first reading tends to have a high second one. The right analysis uses the 8 differences, before minus after, one for each patient. Their mean is 4.75 mm Hg and their standard deviation is 3.105, so
+
+$$\text{SE} = \frac{s_d}{\sqrt{n}} = \frac{3.105}{\sqrt{8}} \approx 1.098, \qquad T = \frac{4.75}{1.098} \approx 4.33.$$
+
+This is the **paired t test**, with $n - 1 = 7$ degrees of freedom; software gives a two-sided p-value of about 0.003. It needs independent patients and, with so few pairs, differences with no strong skew or outlier. Treating the same 16 readings as two separate groups would give a standard error of about 3.01 and $T \approx 1.58$, which is not convincing evidence of any change. Pairing takes the large differences between patients out of the comparison. The same analysis fits a crossover experiment ([Unit 2](week02-study-design.qmd)). A before-and-after comparison is still not a randomized experiment: with no comparison group, the drop could have other causes.
+
+### The tests you will meet by name
+
+Research articles name their tests. Each follows this unit's reasoning: a statistic that measures how far the data are from $H_0$ in units of chance variation, a curve for that statistic when $H_0$ is true, and a p-value.
+
+| The comparison | Test | Statistic |
+|---|---|---|
+| One proportion against a stated value | one-proportion z test | $z$ |
+| Two proportions | two-proportion z test, or chi-square ([Unit 13](week13-categorical-outcomes.qmd)) | $z$ or $X^2$ |
+| One mean against a stated value | one-sample t test | $T$ |
+| Two means, separate groups | two-sample t test | $T$ |
+| Two means, the same cases twice | paired t test | $T$ |
+| Three or more means | analysis of variance (ANOVA) | $F$ |
+| A slope against zero | t test for a slope | $T$ |
+| Two categorical variables | chi-square test ([Unit 13](week13-categorical-outcomes.qmd)) | $X^2$ |
+
+A one-sample t test compares one mean with a stated value $\mu_0$: $\text{SE} = s/\sqrt{n}$ and $T = (\bar{x} - \mu_0)/\text{SE}$, with $n - 1$ degrees of freedom. **Analysis of variance** compares three or more group means at once. Its $F$ statistic is the variation between the group means divided by the variation inside the groups, so a large $F$ is evidence that the population means are not all equal. It does not say which groups differ.
+
+The slope row finishes something [Unit 8](week08-simple-regression.qmd) left open. Its output for resting heart rate and daily steps gave the slope an estimate of $-1.50$ and a standard error of 0.33. Software prints two more columns:
+
+| Term | Estimate | Std. error | t value | p-value |
+|---|---|---|---|---|
+| Daily steps (thousands) | $-1.50$ | 0.33 | $-4.58$ | 0.002 |
+
+The t value is the estimate divided by its standard error; software divides before rounding, so it prints $-4.58$, not $-1.50/0.33 \approx -4.55$. The p-value tests $H_0$: the slope in the population is 0. The test says nothing about why the association exists.
+
+The last table puts this unit's standard errors side by side. In every row the test statistic is the estimate minus the null value, divided by SE, and the interval is the estimate plus or minus a multiplier times SE.
 
 | Setting | Estimate | SE for a test | SE for an interval |
 |---|---|---|---|
 | One proportion | $\hat{p}$ | $\sqrt{p_0(1-p_0)/n}$ | $\sqrt{\hat{p}(1-\hat{p})/n}$ |
 | Difference of two proportions | $\hat{p}_1 - \hat{p}_2$ | $\sqrt{\hat{p}_{\text{pool}}(1-\hat{p}_{\text{pool}})(1/n_1 + 1/n_2)}$ | $\sqrt{\hat{p}_1(1-\hat{p}_1)/n_1 + \hat{p}_2(1-\hat{p}_2)/n_2}$ |
 | One mean | $\bar{x}$ | $s/\sqrt{n}$ | $s/\sqrt{n}$ |
+| Difference of two means | $\bar{x}_1 - \bar{x}_2$ | $\sqrt{s_1^2/n_1 + s_2^2/n_2}$ | $\sqrt{s_1^2/n_1 + s_2^2/n_2}$ |
 
 ## Decision errors: two ways a test can go wrong
 
@@ -241,7 +289,7 @@ Even when every calculation is right, a decision based on a sample can be wrong.
 - A **Type I error** rejects $H_0$ when it is true: a false alarm. When $H_0$ is true, the probability of this error is $\alpha$. At $\alpha = 0.05$, about 1 in 20 tests of a true null hypothesis rejects it by chance alone.
 - A **Type II error** fails to reject $H_0$ when $H_A$ is true: a real difference goes undetected.
 
-These mirror the false positives and false negatives of diagnostic testing in [Week 10](week10-probability-risk-diagnosis.qmd). In Worked example 1, a Type I error would declare a change when the vaccination rate really stayed at 60%, perhaps sending outreach money where it is not needed. A Type II error would miss a real drop. Lowering $\alpha$ makes false alarms rarer but missed differences more common, so the choice of $\alpha$ should reflect which error costs more in the setting at hand.
+These mirror the false positives and false negatives of diagnostic testing in [Unit 10](week10-probability-risk-diagnosis.qmd). In Worked example 1, a Type I error would declare a change when the vaccination rate really stayed at 60%, perhaps sending outreach money where it is not needed. A Type II error would miss a real drop. Lowering $\alpha$ makes false alarms rarer but missed differences more common, so the choice of $\alpha$ should reflect which error costs more in the setting at hand.
 
 ### Power: the chance of detecting a real difference
 
@@ -273,7 +321,7 @@ Study C is Worked example 2: significant, with an interval from 1.8 to 18.2 perc
 
 ## A common misreading: the p-value is the chance that the null is true
 
-The most common p-value mistake is to read "p = 0.017" as "a 1.7% chance that $H_0$ is true," or as "a 98.3% chance that the reminder works." Both readings are wrong. The p-value is computed by *assuming* $H_0$ is true and asking how surprising the data would be: it is a probability about the data, given the hypothesis. The misreading flips it into a probability about the hypothesis, given the data. [Week 10](week10-probability-risk-diagnosis.qmd) showed the same flip: the chance of a positive test given no disease is not the chance of no disease given a positive test. Whether a surprising result reflects a real effect also depends on how plausible that effect was before the study, which the p-value does not measure.
+The most common p-value mistake is to read "p = 0.017" as "a 1.7% chance that $H_0$ is true," or as "a 98.3% chance that the reminder works." Both readings are wrong. The p-value is computed by *assuming* $H_0$ is true and asking how surprising the data would be: it is a probability about the data, given the hypothesis. The misreading flips it into a probability about the hypothesis, given the data. [Unit 10](week10-probability-risk-diagnosis.qmd) showed the same flip: the chance of a positive test given no disease is not the chance of no disease given a positive test. Whether a surprising result reflects a real effect also depends on how plausible that effect was before the study, which the p-value does not measure. [Unit 14](week14-meta-analysis-forest-plots.qmd) works this out by counting studies.
 
 A correct reading of Worked example 2 is: "If reminders made no difference, a gap of 10 percentage points or more, in either direction, would turn up in only about 1.7% of experiments like this one."
 
@@ -282,8 +330,8 @@ A correct reading of Worked example 2 is: "If reminders made no difference, a ga
 Even a correctly read small p-value is evidence, not proof:
 
 - **Chance.** At $\alpha = 0.05$, about 1 in 20 tests of a true null hypothesis still comes out "significant."
-- **Bias.** A p-value accounts only for the variation from random sampling or random assignment. A biased sample, or confounding in an observational comparison (see [Week 6](week06-confounding.qmd)), can give a tiny p-value for a misleading difference.
-- **Replication.** Trust grows when independent studies point the same way, the subject of [Week 14](week14-meta-analysis-forest-plots.qmd).
+- **Bias.** A p-value accounts only for the variation from random sampling or random assignment. A biased sample, or confounding in an observational comparison (see [Unit 6](week06-confounding.qmd)), can give a tiny p-value for a misleading difference.
+- **Replication.** Trust grows when independent studies point the same way, the subject of [Unit 14](week14-meta-analysis-forest-plots.qmd).
 
 In the other direction, a large p-value is not proof of no effect; the study may simply have had low power.
 
@@ -297,16 +345,17 @@ Explain your reasoning in words as well as numbers.
 4. In a hypothetical randomized experiment with 400,000 people, those given a phone app averaged 40 more daily steps than those without it, with p = 0.0002. Write two sentences for a general reader that report both the strength of the evidence and the size of the effect.
 5. Rewrite this sentence so that it is correct: "The p-value was 0.03, so there is only a 3% chance that the new policy had no effect."
 6. Two teams test the same reminder program, one with 60 patients per group and one with 600, and neither finds a significant difference. Which result is stronger evidence that the program has little effect? *What to look for:* compare the widths of the intervals you would expect.
+7. Name the test you would expect in a report of each hypothetical study: (a) mean recovery time under three physical therapy programs; (b) blood glucose in the same 25 patients before and after a class; (c) mean leaf length for plants grown in sun and in shade; (d) whether body mass rises with wingspan in 40 birds.
 
 ## Read further on tests and intervals
 
-- *Introduction to Modern Statistics*: [Chapter 13, Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) covers the normal model, standard errors, $z$ statistics and intervals; [Chapter 14, Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) covers error types and power; [Chapter 16, Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) matches Worked example 1. For Worked example 2 and the transfer example, see [Chapter 17, Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html) and [Chapter 19, Inference for a single mean](https://openintrostat.github.io/ims/inference-one-mean.html). The book shows R code in places; you can skip the code and read the output and explanations.
-- [StatKey](https://www.lock5stat.com/statkey/): **Theoretical Distributions > Normal** finds tail areas for any $z$. To connect back to Week 11, run **Randomization Hypothesis Tests > Test for Single Proportion** with the warm-up numbers; the simulated p-value will be about 0.13, a little above the normal model's 0.11 (see the note after the table).
+- *Introduction to Modern Statistics*: [Chapter 13, Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) covers the normal model, standard errors, $z$ statistics and intervals; [Chapter 14, Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) covers error types and power; [Chapter 16, Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) matches Worked example 1. For Worked example 2, see [Chapter 17, Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html). For means, see Chapters 19 to 22: [a single mean](https://openintrostat.github.io/ims/inference-one-mean.html), [two independent means](https://openintrostat.github.io/ims/inference-two-means.html), [paired means](https://openintrostat.github.io/ims/inference-paired-means.html) and [many means](https://openintrostat.github.io/ims/inference-many-means.html), which covers analysis of variance. The book shows R code in places; you can skip the code and read the output and explanations.
+- [StatKey](https://www.lock5stat.com/statkey/): **Theoretical Distributions > Normal** finds tail areas for any $z$. To connect back to Unit 11, run **Randomization Hypothesis Tests > Test for Single Proportion** with the warm-up numbers; the simulated p-value will be about 0.13, a little above the normal model's 0.11 (see the note after the table).
 - Optional, for health examples: [Introductory Statistics for the Life and Biomedical Sciences](https://www.openintro.org/book/biostat/), Chapter 4, Foundations for inference.
 
 ## Where this goes next
 
-- Back: [Week 11: Simulation-based inference](week11-simulation-based-inference.qmd) built the null-distribution logic that this week turns into formulas.
-- Next: [Week 13: Categorical outcomes](week13-categorical-outcomes.qmd) applies these tools to rates, proportions and two-way tables.
-- Later: [Week 14: Meta-analysis and forest plots](week14-meta-analysis-forest-plots.qmd) lines up confidence intervals from many studies, much like the four reminder studies above.
-- See the [notes overview](index.qmd) for all weeks and the [course schedule](../schedule.qmd) for the order of the weeks.
+- Back: [Unit 11: Simulation-based inference](week11-simulation-based-inference.qmd) built the null-distribution logic that this unit turns into formulas.
+- Next: [Unit 13: Categorical outcomes](week13-categorical-outcomes.qmd) applies these tools to rates, proportions and two-way tables.
+- Later: [Unit 14: Meta-analysis and forest plots](week14-meta-analysis-forest-plots.qmd) lines up confidence intervals from many studies, much like the four reminder studies above.
+- See the [notes overview](index.qmd) for all units and the [course schedule](../schedule.qmd) for the order of the units.

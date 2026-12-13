@@ -1,6 +1,6 @@
 ---
 title: "Week 3 — One-variable summaries"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 3 (Sep 7–11, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 3 (Feb 1–5, 2027)"
 format:
   html:
     toc: true
@@ -14,23 +14,27 @@ Two hypothetical walk-in clinics each report an average wait of 20 minutes. At C
 
 Before reading on, write down which clinic you would rather visit, and what the single number "20 minutes" hides about each one.
 
-Week 2 asked how data are produced. This week takes the next step: once the values of one variable are recorded, how do you describe them honestly? The warm-up shows the difficulty. Two sets of waits can share an average and still feel completely different, because one number cannot show both where the values sit and how far they spread.
+Unit 2 asked how data are produced. This unit takes the next step: once the values of one variable are recorded, how do you describe them honestly? The warm-up shows the difficulty. Two sets of waits can share an average and still feel completely different, because one number cannot show both where the values sit and how far they spread.
 
 ## Why summaries matter when you weigh evidence
 
 Public claims are full of summaries: the average hospital stay, the median household income in a county, the typical ambulance response time. Each compresses hundreds or thousands of values into one or two numbers. That is useful, because nobody can read ten thousand values, and risky, because the choice of summary shapes the impression. A mean pulled up by a few extreme cases can make the typical case sound worse than it is, and a center reported without any measure of spread hides whether most cases are near it or far from it.
 
-So read every summary with three questions: What does the whole distribution look like? Does the chosen summary suit that shape? What does it leave out? The graphs and numbers this week answer those questions, and they are the building blocks for comparing groups in Week 4, association in Week 5 and every inference method later in the term.
+So read every summary with three questions: What does the whole distribution look like? Does the chosen summary suit that shape? What does it leave out? The graphs and numbers in this unit answer those questions, and they are the building blocks for comparing groups in Unit 4, association in Unit 5 and every inference method later in the term.
+
+A summary settles a descriptive question, the first of the three kinds in [Unit 1](week01-data-evidence.qmd). It says what the values are, not why. When a summary is offered as a reason, as in "waits are longer at Clinic B because it is short of staff," go back to the causal diagram from [Unit 2](week02-study-design.qmd) and ask what else could affect the waits, such as how sick each clinic's patients are.
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - read a dot plot, a histogram and a box plot of one quantitative variable;
 - describe a distribution in context by its shape, center, spread and unusual values;
 - compute the mean, median, quartiles and IQR by hand, and the standard deviation of a small data set;
 - apply the 1.5 × IQR rule to flag possible outliers;
 - choose between the mean with the standard deviation and the median with the IQR, and explain why;
+- compute a z-score, and use the normal curve's 68 and 95 percent figures for a roughly bell-shaped distribution;
+- judge whether a reported summary gives a fair picture of the values behind it, and say what it leaves out;
 - summarize a categorical variable with counts and proportions.
 
 ## Words to know this week
@@ -46,6 +50,8 @@ By the end of this week you can:
 | Mean, $\bar{x}$ | The sum of the values divided by how many there are; the balance point. |
 | Median | The middle value once the values are in order. |
 | Standard deviation, $s$ | Roughly, the typical distance of a value from the mean, in the variable's units. |
+| z-score | How many standard deviations a value lies above or below the mean, $(x - \bar{x})/s$. |
+| Normal curve | A bell-shaped model that many measurements follow closely, fixed by a mean and a standard deviation. |
 | Quartiles, $Q_1$ and $Q_3$ | The medians of the lower and upper halves of the ordered data. |
 | Interquartile range (IQR) | $Q_3 - Q_1$, the width of the middle half of the data. |
 | Five-number summary | Minimum, $Q_1$, median, $Q_3$, maximum. |
@@ -54,77 +60,52 @@ By the end of this week you can:
 
 ## Picturing one quantitative variable
 
-A quantitative variable records a number for each case, such as a heart rate or a length of stay. Always graph it first: a graph shows the whole distribution at once, and the numbers computed later only make sense once you have seen it. This section uses one illustrative data set, the resting heart rates (beats per minute) of 40 hypothetical adults.
+You have probably drawn dot plots and histograms before, so this section and the next are a recap. If a tool here is new to you, the two worked examples carry out each calculation step by step, and the reading at the end has more. This week's real work is judgment: which summary suits a set of values, and what a reported summary leaves out.
 
-### Dot plots: one dot for each observation
+Always graph a quantitative variable first. A graph shows the whole distribution at once, and the numbers computed later only make sense once you have seen it. The example in these two sections is the resting heart rates (beats per minute) of 40 hypothetical adults.
 
-A dot plot places each observation as a dot above a number line, and equal values stack. Nothing is hidden: you could read all 40 values back off the plot.
+### Two pictures of the same values
+
+A **dot plot** shows each observation as a dot above a number line, and equal values stack.
 
 ![Dot plot of resting heart rates for 40 hypothetical adults](../assets/figures/week-03/heart-rate-dot-plot.svg){fig-alt="Dot plot of 40 resting heart rates from 53 to 90 beats per minute, one dot per adult. Most dots sit between 60 and 80, the tallest stack is three dots at 72, and single dots lie out at 53 and 90."}
 
-The heart rates run from 53 to 90, and most sit between 60 and 80. But the stacks are short: 40 adults are spread over nearly 40 possible whole-number values, so the tallest stack is only three dots (at 72), and the overall shape is hard to judge. Dot plots work best for small data sets, or when you need to see individual values.
-
-### Histograms: counting values in bins
-
-A histogram groups nearby values. Divide the number line into bins of equal width, count the observations in each bin, and draw a bar of that height. For the heart rates, bins five beats wide work well: 50 to 54, 55 to 59, and so on.
+Nothing is hidden, but 40 adults are spread over nearly 40 possible whole-number values, so the stacks are short and the shape is hard to judge. A **histogram** counts the observations in bins of equal width, here five beats wide.
 
 ![Histogram of the same 40 resting heart rates, in bins five beats wide](../assets/figures/week-03/heart-rate-histogram.svg){fig-alt="Histogram of 40 resting heart rates in bins from 50 to 54 up to 90 to 94 beats per minute, with counts 1, 2, 5, 9, 10, 7, 4, 1 and 1. One peak at 70 to 74; the two sides are roughly mirror images."}
 
-Now the shape is clear. The single peak is the 70 to 74 bin, with 10 of the 40 adults, and the counts fall off at a similar rate on each side (9 and 7, then 5 and 4, then 2 and 1), so the distribution is roughly symmetric.
+Now the shape is clear: one peak at 70 to 74 beats per minute, holding 10 of the 40 adults, with counts that fall away at a similar rate on each side. A bar's height is a count of adults, not a heart rate.
 
-::: {.callout-warning}
-**Read the axes before the bars.** The horizontal axis shows values of the variable; the bar height shows *how many* observations fall in that bin. The bar over 70 to 74 has height 10 because ten adults had heart rates from 70 to 74, not because anyone's heart rate was 10.
-:::
-
-Bin width is a choice: very wide bins merge everything into a few blocks, and very narrow ones bring back the short stacks. Distrust a feature, such as a gap, that appears for only one unusual choice of bins.
+Bin width is a choice, and the choice changes the picture: very wide bins merge everything into a few blocks, and very narrow ones bring back the short stacks. Distrust a feature, such as a gap or a second peak, that appears for only one choice of bins.
 
 ## Describing a distribution: shape, center, and spread
 
 A good description of one quantitative variable covers its **shape**, its **center** (a typical value), its **spread** (how much the values vary) and any **unusual values**, always in the context of the data.
 
-### Shape: symmetry, skew, and the number of peaks
+### Shape
 
 ![Four common shapes of a distribution (illustrative)](../assets/figures/week-03/distribution-shapes.svg){fig-alt="Four illustrative histograms: symmetric with one central peak; skewed right with a peak on the left and a long tail to the right; skewed left, its mirror image; and bimodal with two separate peaks."}
 
-A distribution is **symmetric** when its two halves are rough mirror images, like the heart rates. It is **skewed right** when a long tail stretches toward large values and **skewed left** when the tail stretches toward small values. Skew is named for the tail, not for the side where the peak sits. Right skew is common when there is a floor but no ceiling: incomes, hospital stays and waiting times cannot fall below zero, but a few can be very large. Left skew appears when there is a ceiling. Gestational age at birth is an example: most babies are born at around 39 to 40 weeks, with a tail of earlier births.
+A distribution is **symmetric** when its two halves are rough mirror images, like the heart rates, **skewed right** when a long tail stretches toward large values, and **skewed left** when the tail stretches toward small ones. Skew is named for the tail, not for the side where the peak sits. Right skew is common when there is a floor but no ceiling: waits, hospital stays and incomes cannot fall below zero, but a few can be very large. Two peaks, a **bimodal** shape, often signal two groups mixed together. When you see two peaks, ask what the groups are.
 
-Most distributions you will meet are unimodal. A bimodal distribution often signals two groups mixed together, such as weekly hours worked by a mix of part-time and full-time employees. When you see two peaks, ask what the groups are.
+### Center and spread: two pairs of summaries
 
-### Center: the mean and the median
+Summaries come in pairs, a center with a spread, and the two pairs are built differently. The values in the table are for the 40 heart rates, which add to 2,846.
 
-The **mean** adds the values and divides by how many there are:
+| Built from | Center | Spread |
+|---|---|---|
+| The size of every value | **Mean**, $\bar{x}$: the sum of the values divided by $n$, the balance point of the dot plot. Here $2846/40 = 71.15$ | **Standard deviation**, $s$: roughly the typical distance of a value from the mean. Here about 8.02 |
+| Positions in the ordered list | **Median**: the middle value, at position $(n+1)/2$, or the average of the two middle values when $n$ is even. Here 71 | **Interquartile range**, $\text{IQR} = Q_3 - Q_1$: the width of the middle half of the data. Here $76 - 66 = 10$ |
 
-$$\bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n} = \frac{\sum x_i}{n}.$$
+For a roughly symmetric distribution the mean and median are close. In a right-skewed distribution the mean is usually pulled toward the tail, above the median, and in a left-skewed one it usually ends up below.
 
-Think of it as a balance point: a see-saw with an equal weight at each dot of the dot plot would balance at $\bar{x}$. The **median** is the middle value of the ordered data, at position $(n+1)/2$. When $n$ is even, that position falls between two values, and the median is their average.
+The standard deviation is
 
-For the 40 heart rates, the values add to 2,846, so
+$$s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}.$$
 
-$$\bar{x} = \frac{2846}{40} = 71.15 \text{ beats per minute}.$$
+Each **deviation** $x_i - \bar{x}$ is squared because the raw deviations always add to zero; $s^2$ is the **variance**, and the square root returns to the original units. Dividing by $n - 1$ rather than $n$ makes $s^2$ a slightly better estimate of the population's variance. (For a whole population, the mean and standard deviation are written $\mu$ and $\sigma$.) To read $s$: in a roughly symmetric, bell-shaped distribution, usually about two-thirds of the values lie within one standard deviation of the mean and nearly all lie within two. For the heart rates that is 28 of the 40 values (70%) and 38 of the 40 (95%). Worked example 1 does the whole calculation by hand.
 
-The median sits at position 20.5, halfway between the 20th and 21st ordered values; both are 71, so the median is 71. For a roughly symmetric distribution the mean and median are close. In a right-skewed distribution the mean is usually pulled toward the tail, above the median, and in a left-skewed one it usually ends up below. Worked example 2 shows this happening.
-
-### Spread: the standard deviation
-
-The **standard deviation** measures how far values typically sit from the mean. Find each **deviation** $x_i - \bar{x}$, square it, add the squares, divide by $n - 1$, and take the square root:
-
-$$s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}$$
-
-The deviations are squared because the raw deviations always add to zero. The quantity under the root, $s^2$, is the **variance**; it is in squared units, so the square root returns to the original units. Dividing by $n - 1$ rather than $n$ makes $s^2$ a slightly better estimate of the population's variance; with large samples the difference is tiny. (For a whole population, the mean and standard deviation are written $\mu$ and $\sigma$.) The standard deviation is never negative, and it is 0 only when every value is the same.
-
-For the 40 heart rates, a calculator gives $s \approx 8.02$, about 8 beats per minute. To read it: in a roughly symmetric, single-peaked distribution, usually about two-thirds of the values lie within one standard deviation of the mean and nearly all lie within two. Here, $71.15 \pm 8.02$ runs from about 63.1 to 79.2 and holds 28 of the 40 values (70%); two standard deviations either side, about 55.1 to 87.2, holds 38 of the 40 (95%). Worked example 1 does the whole calculation by hand for a smaller data set.
-
-### Spread: quartiles and the interquartile range
-
-The spread measure that goes with the median is the **interquartile range**. To find the quartiles by hand in this course:
-
-1. Put the values in order and find the median.
-2. Split the list at the median. If $n$ is odd, leave the median out of both halves.
-3. $Q_1$ is the median of the lower half, and $Q_3$ is the median of the upper half.
-
-Then $\text{IQR} = Q_3 - Q_1$ is the width of the middle half of the data. The minimum, $Q_1$, median, $Q_3$ and maximum together make the **five-number summary**.
-
-For the heart rates, each half holds 20 values. $Q_1$ is the average of the 10th and 11th ordered values, both 66, and $Q_3$ is the average of the 30th and 31st, both 76. So $\text{IQR} = 76 - 66 = 10$: the middle half of these adults have resting heart rates within a 10-beat range. The five-number summary is 53, 66, 71, 76, 90.
+The **quartiles** are the medians of the two halves of the ordered list: $Q_1$ of the lower half and $Q_3$ of the upper half. In this course, when $n$ is odd, leave the median out of both halves. For the heart rates $Q_1 = 66$ and $Q_3 = 76$. With the minimum and the maximum they make the **five-number summary**, here 53, 66, 71, 76, 90.
 
 ::: {.callout-note}
 Software and calculators use several slightly different quartile rules, so they may report quartiles a little different from a hand calculation, especially for small data sets. The differences do not change the description. The heart-rate, hospital-stay and ambulance data on this page were chosen so the common rules agree; for a small set such as the blood pressure readings, software may report slightly different quartiles.
@@ -132,13 +113,11 @@ Software and calculators use several slightly different quartile rules, so they 
 
 ### Box plots and the 1.5 × IQR rule for outliers
 
-An **outlier** sits unusually far from the bulk of the data. Box plots use the **1.5 × IQR rule** to decide what counts as unusually far:
+An **outlier** sits unusually far from the bulk of the data. The **1.5 × IQR rule** flags any value beyond a fence as a possible outlier:
 
 $$\text{lower fence} = Q_1 - 1.5 \times \text{IQR}, \qquad \text{upper fence} = Q_3 + 1.5 \times \text{IQR}.$$
 
-Any value beyond a fence is flagged as a possible outlier. For the heart rates, $1.5 \times 10 = 15$, so the fences are $66 - 15 = 51$ and $76 + 15 = 91$. The minimum, 53, and the maximum, 90, are inside the fences, so nothing is flagged.
-
-A **box plot** draws a box from $Q_1$ to $Q_3$ with a line at the median, whiskers from the box to the smallest and largest values inside the fences, and a separate dot for each flagged outlier. Worked example 2 builds a fully labeled one. Box plots are compact, which makes them good for comparing groups on one scale in Week 4, but they hide detail such as two peaks, so look at a histogram or dot plot as well.
+For the heart rates, $1.5 \times 10 = 15$, so the fences are $66 - 15 = 51$ and $76 + 15 = 91$, and nothing is flagged. A **box plot** draws a box from $Q_1$ to $Q_3$ with a line at the median, whiskers to the smallest and largest values inside the fences, and a separate dot for each flagged value; Worked example 2 builds one. Box plots are compact, which suits comparing groups in Unit 4, but they hide detail such as two peaks, so look at a histogram or dot plot as well.
 
 The rule flags values; it does not say what to do with them. An outlier may be a data-entry error or a real and important case, such as a patient with a serious complication. Investigate before setting a value aside, and never delete one just because it is inconvenient.
 
@@ -159,13 +138,39 @@ The median and IQR depend only on the values at a few positions in the ordered l
 
 Whichever pair you use, name it and show a graph when you can. Reporting both the mean and the median does no harm, and a large gap between them is itself worth describing.
 
+### Standard deviations as a ruler: z-scores and the normal curve
+
+When a distribution is roughly symmetric with a single peak, the mean and standard deviation give you a ruler. A **z-score** says how many standard deviations a value lies above or below the mean:
+
+$$z = \frac{x - \bar{x}}{s}.$$
+
+Among the 40 adults, a resting heart rate of 87 has $z = (87 - 71.15)/8.02 \approx 1.98$, almost two standard deviations above the mean. A z-score has no units, so it lets you compare values measured on different scales, such as a heart rate and a blood pressure.
+
+Many measurements made on similar individuals pile up in the same bell shape: the heights of adult women, repeated readings of one quantity, the heart rates above. The **normal curve** is a mathematical model of that shape. It is fixed by a mean and a standard deviation, and for any variable that follows it:
+
+- about 68% of the values lie within 1 standard deviation of the mean;
+- about 95% lie within 2 standard deviations;
+- about 99.7% lie within 3.
+
+![The normal curve: about 68%, 95% and 99.7% of values lie within 1, 2 and 3 standard deviations of the mean](../assets/figures/week-03/normal-curve-68-95.svg){fig-alt="Bell-shaped curve over an axis of z-scores from -3 to 3. Shaded bands and brackets mark about 68% of values within 1 standard deviation of the mean, about 95% within 2 and about 99.7% within 3."}
+
+The heart rates fit the pattern: 70% of the 40 values are within one standard deviation of the mean and 95% are within two. So a z-score beyond 2 in either direction marks a value in roughly the outer 5%, and one beyond 3 is rare.
+
+Clinical laboratories use the same idea. The reference range printed beside a blood test result is usually the middle 95% of the values measured in healthy people. When those values are roughly bell-shaped, that is about their mean plus or minus two standard deviations; for a skewed test it is not.
+
+The normal curve is a model, not a law. Waits, hospital stays and incomes are skewed, and the 68 and 95 percent figures can be far off for them, so look at the histogram before you use the rule. The curve returns in [Unit 12](week12-classical-hypothesis-testing.qmd), where it describes how a statistic varies from sample to sample.
+
+### A summary is a choice, so ask what it is for
+
+The table gives the usual choice, and the purpose of a summary can override it. A mean answers a question about totals: the average stay times the number of patients is the number of bed-days a hospital must staff. A median answers a question about a typical case. A proportion beyond a threshold, such as the share of waits longer than an hour, answers a question about the cases that matter most. So two reports can summarize the same values honestly and leave different impressions. When you are handed one number, ask which question it answers, whether that is the question being argued, and what it leaves out: the spread, a second peak, or a long tail.
+
 ### Summarizing a categorical variable instead
 
 A categorical variable, such as blood type or smoking status, places each case in a group, so a mean or standard deviation of its values makes no sense. Summarize it with **counts** and **proportions**, and graph it with a bar chart. If 26 of the 40 hypothetical adults above exercise on at least three days a week, the sample proportion is
 
 $$\hat{p} = \frac{26}{40} = 0.65,$$
 
-or 65%. One link between the two kinds of summary: code "yes" as 1 and "no" as 0, and the mean of those 0s and 1s is exactly the proportion of yeses. Week 13 returns to categorical outcomes.
+or 65%. One link between the two kinds of summary: code "yes" as 1 and "no" as 0, and the mean of those 0s and 1s is exactly the proportion of yeses. Unit 13 returns to categorical outcomes.
 
 ## Worked example 1: mean and standard deviation of eight blood pressure readings
 
@@ -272,19 +277,21 @@ The mean is the balance point, not the middle, so a long tail drags it outward. 
 
 The better habit: describe the shape first, choose the center that suits it, and always pair a center with a measure of spread.
 
-## Practice for this week (ungraded)
+## Practice for this unit (ungraded)
 
-1. Seven hypothetical adults slept these numbers of hours last night: 5, 6, 6, 6, 7, 8, 11. Find the mean and the median. Which is larger, and which value is responsible? *What to look for:* a value far from the others, and which summary it can pull.
+1. Seven hypothetical adults slept these numbers of hours last night: 5, 6, 6, 6, 7, 8, 11. Find the mean and the median. Which is larger, and which value is responsible?
 
-2. Set A is 48, 50, 52 and Set B is 30, 50, 70; both have mean 50. Without calculating, which has the larger standard deviation? Then compute both. *What to look for:* the sizes of the deviations from 50.
+2. Set A is 48, 50, 52 and Set B is 30, 50, 70; both have mean 50. Without calculating, which has the larger standard deviation? Then compute both.
 
-3. A hypothetical study of daily sodium intake reports the five-number summary 1,400; 2,600; 3,200; 3,900; 6,500 milligrams. Find the IQR and both fences. Is 6,500 flagged as an outlier? Is 1,400?
+3. A hypothetical hospital announces that its average emergency wait fell from 41 minutes last year to 32 minutes this year. The five-number summaries are 5, 14, 22, 40, 310 minutes for last year and 5, 15, 24, 42, 120 minutes for this year. Did the wait improve for a typical patient? Use the 1.5 × IQR rule on each year's longest wait, say what changed, and write one sentence the hospital could fairly use.
 
-4. A histogram of hypothetical pharmacy prices for a common prescription has one peak near 12 dollars and a long tail out to 85 dollars. Would you expect the mean price to be above or below the median? Which pair of summaries would you report, and why?
+4. A wildlife biologist counts the ticks on each of 60 deer (hypothetical). A histogram of the counts has a tall peak at 0 to 2 ticks and a long tail out to 40. Would you expect the mean count to be above or below the median? Which pair of summaries would you report, and why?
 
-5. In a hypothetical survey of 250 adults, 85 said they had a flu vaccine this season. Summarize this variable with a count and a proportion, and name a suitable graph.
+5. A hypothetical clinic reports that its 200 visits last month lasted 30 minutes on average, with a standard deviation of 15 minutes. A histogram of the visit lengths has two peaks, near 15 and near 45 minutes, and 90 of the visits lasted more than 40 minutes. Why is "a typical visit lasts about 30 minutes" a poor description? What would you report instead, including a proportion, and what would you want to find out about the two peaks?
 
 6. Suppose a news story says the average home sale price in a small town rose sharply this year, mainly because two mansions sold. Which summary of sale prices would change a lot, and which would barely move? What should the story report instead?
+
+7. The resting heart rates of healthy adults at a hypothetical clinic are roughly normal, with mean 70 and standard deviation 8 beats per minute. Find the z-score of a heart rate of 86. About what percent of these adults have a heart rate between 54 and 86? Would the same reasoning work for the tick counts in question 4? Explain.
 
 ## Where to read further
 
@@ -294,9 +301,9 @@ The better habit: describe the shape first, choose the center that suits it, and
 
 ## Where this goes next
 
-This week described one quantitative variable at a time. Week 4 puts these tools side by side, with side-by-side box plots or stacked dot plots on one scale and differences in medians or means, to compare an outcome across groups such as treatment and control. Keep the habit of looking at the shape before choosing a summary.
+This unit described one quantitative variable at a time. Unit 4 puts these tools side by side, with side-by-side box plots or stacked dot plots on one scale and differences in medians or means, to compare an outcome across groups such as treatment and control. Keep the habit of looking at the shape before choosing a summary.
 
-- Previous: [Week 2: Study design, bias, and causality](week02-study-design.qmd)
-- Next: [Week 4: Comparing groups](week04-comparing-groups.qmd)
-- [All weekly notes](index.qmd)
+- Previous: [Unit 2: Study design, bias, and causality](week02-study-design.qmd)
+- Next: [Unit 4: Comparing groups](week04-comparing-groups.qmd)
+- [All unit notes](index.qmd)
 - [Course schedule](../schedule.qmd)

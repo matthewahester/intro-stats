@@ -1,6 +1,6 @@
 ---
-title: "Week 6 — Confounding and multivariable thinking"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 6 (Sep 28 – Oct 2, 2026)"
+title: "Week 6 — Confounders, mediators, and colliders"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 6 (Feb 22–26, 2027)"
 format:
   html:
     toc: true
@@ -17,26 +17,29 @@ Before you read on, think about two questions:
 1. Which hospital has the higher death rate?
 2. If you needed this surgery, would these two numbers be enough to choose a hospital? What one extra piece of information would you want first?
 
-Hospital A's death rate is $75/1200 = 0.0625$, or 6.25%, and Hospital B's is $36/1000 = 0.036$, or 3.6%. Many people stop there and choose Hospital B. By the end of this week you will see why that choice could be exactly backwards.
+Hospital A's death rate is $75/1200 = 0.0625$, or 6.25%, and Hospital B's is $36/1000 = 0.036$, or 3.6%. Many people stop there and choose Hospital B. By the end of this unit you will see why that choice could be exactly backwards.
 
-Week 5 was about the association between two variables. This week adds a third. The question behind every example is the same: when two groups differ on an outcome, do they also differ in other ways that could explain it?
+Unit 5 was about the association between two variables and three reasons for one. This unit adds a third variable to a comparison and asks where it sits in the causal diagram. Accounting for a third variable can repair a comparison, as it will for the two hospitals, and it can also damage one. The arrows tell you which.
 
 ## Why a third variable matters for evidence
 
 Most data in health, biology and public policy are observational: researchers record what people already do rather than assigning a treatment. Hospitals do not receive their patients at random, and people choose whether to take vitamins, where to live and how much to exercise. Groups that form by choice or circumstance tend to differ in many ways at once, so a difference in their outcomes might come from the variable you care about, from some other variable that travels with it, or from both.
 
-That is why hospital report cards and news stories about health habits are so easy to misread. A fair comparison asks: compared with whom, and are these groups alike in the ways that matter? These questions return in every later week that interprets a comparison, including regression in Weeks 8 and 9.
+That is why hospital report cards and news stories about health habits are so easy to misread. A fair comparison asks: compared with whom, and are these groups alike in the ways that matter?
+
+A third variable can sit in a causal diagram in three ways, and they call for opposite treatment. A **confounder** should be accounted for. A **mediator** and a **collider** should usually be left alone.
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - decide whether a third variable could be a confounder by checking its links to both the explanatory and the response variable;
-- draw and read a simple causal diagram with arrows;
+- tell a confounder, a mediator and a collider apart by where their arrows point in a causal diagram;
 - stratify data by a third variable and compare rates within each stratum;
 - recognize Simpson's paradox and explain, using each group's mix, how a comparison can reverse when the strata are combined;
 - explain in plain words the difference between an unadjusted and an adjusted comparison, and compute a simple adjusted rate as a weighted average;
-- explain why random assignment breaks confounding, and what adjustment in an observational study cannot do.
+- explain why random assignment breaks confounding, why adjusting for a mediator removes part of an effect, and why adjusting for a collider, or selecting cases by one, can create an association;
+- use a diagram to decide which variables to adjust for and which to leave alone, and say what adjustment in an observational study cannot do.
 
 ## Words to know this week
 
@@ -44,6 +47,9 @@ By the end of this week you can:
 |---|---|
 | Confounding variable (confounder) | A variable associated with both the explanatory and the response variable, and not itself a result of the explanatory variable, so it can create, hide or reverse an apparent relationship between them. Some books use the term lurking variable for a confounder the study did not record. |
 | Causal diagram | A sketch in which variables are boxes and an arrow from one box to another means "may influence". |
+| Mediator | A variable on the path from the explanatory variable to the response: the explanatory variable changes it, and it changes the response. |
+| Collider | A variable that two other variables both have arrows into; a common effect. |
+| Selection bias | A distortion that arises when the cases in the data were chosen by a collider. |
 | Stratify | Split the data into groups (strata; one group is a stratum) that share a value of a third variable, then compare within each group. |
 | Case mix | The makeup of a group on a third variable, such as the share of a hospital's patients who are high-risk. |
 | Unadjusted (crude) comparison | A comparison that pools all the data in each group and ignores the third variable. |
@@ -52,7 +58,7 @@ By the end of this week you can:
 | Random assignment | Using chance, such as a coin flip, to decide which treatment each participant receives. |
 | Residual confounding | Confounding left over after adjustment, from a confounder that was unmeasured or measured too coarsely. |
 
-## Confounding: when a third variable is tied to both
+## Confounders: a common cause
 
 Confounding is a main reason an association in observational data can mislead. This section defines a confounder, draws one, and shows how an experiment removes it.
 
@@ -67,19 +73,17 @@ It is tempting to conclude that the supplement protects the heart. But people wh
 
 A variable with both links is a **confounding variable**: its effect is mixed up, or confounded, with the effect of the explanatory variable. The supplement group could have less heart disease even if the supplement did nothing, simply because it contains more exercisers.
 
-So a proposed confounder must pass two checks: it differs between the groups being compared, and it affects the response on its own. It must also not be a result of the explanatory variable itself; a variable the explanatory variable causes is a mediator (see the note below). Eye color might differ slightly between supplement takers and non-takers, but it has nothing to do with heart disease, so it is not a confounder here.
+So a proposed confounder must pass two checks: it differs between the groups being compared, and it affects the response on its own. It must also not be a result of the explanatory variable itself; a variable the explanatory variable causes is a mediator (see Worked example 2). Eye color might differ slightly between supplement takers and non-takers, but it has nothing to do with heart disease, so it is not a confounder here.
 
-### Drawing a causal diagram with arrows
+### The confounder in a causal diagram
 
-A causal diagram turns this reasoning into a picture. Each variable is a box, and an arrow means "may influence". In the left panel below, exercise habits sit at the top with an arrow into each of the other two boxes. The arrow from supplement use to heart disease is dashed and marked with a question mark, because that is the effect you want to learn about.
+The causal diagram from [Unit 2](week02-study-design.qmd) turns this reasoning into a picture. Each variable is a box, and an arrow means "may influence". In the left panel below, exercise habits sit at the top with an arrow into each of the other two boxes. The arrow from supplement use to heart disease is dashed and marked with a question mark, because that is the effect you want to learn about.
 
 ![Causal diagrams for a supplement study: observational study versus randomized experiment](../assets/figures/week-06/confounding-causal-diagrams.svg){fig-alt="Two causal diagrams. Left, observational study: exercise habits point to both supplement use and heart disease. Right, randomized experiment: a coin flip sets supplement or placebo, so the arrow from exercise habits is cut."}
 
 The left diagram shows two routes between supplement use and heart disease. One is the direct arrow, the supplement's own effect, if any. The other runs from supplement use back up to exercise habits and down to heart disease. That second route is not an effect of the supplement, yet it still creates an association in the data. An observational comparison of takers with non-takers shows both routes blended together.
 
-::: {.callout-note}
-**Not every third variable is a confounder.** A confounder is a common cause: it influences which group a person ends up in and it influences the outcome. A variable on the path from the explanatory variable to the response is different. If a blood pressure drug lowers stroke risk by lowering blood pressure, then blood pressure is a **mediator**, a step from the drug to the outcome, and stratifying on it would hide part of the very effect you want to measure. Before adjusting for a variable, ask where its arrows point.
-:::
+A confounder is a common cause: its arrows point *into* both of the other variables. Later sections turn the arrows around.
 
 ### Why random assignment breaks confounding
 
@@ -87,7 +91,7 @@ Now imagine the question studied as a randomized experiment. Researchers flip a 
 
 Exercise still affects heart disease, but because the coin ignores exercise, regular exercisers end up in the two groups in about the same proportion, on average. The same holds for smoking, diet, age and every other variable, including ones nobody measured. Balancing unmeasured variables is the great strength of random assignment.
 
-Two cautions. Random assignment balances variables on average, not exactly: in a small experiment chance can leave the groups somewhat different, and measuring that chance variation is the job of the inference methods later in the course. And it protects only the groups as assigned: if some people stop taking their pills, comparing those who kept taking them with everyone else is again a comparison of self-selected groups. Still, when a well-run randomized experiment finds a difference too large to explain by chance, the treatment is the most believable explanation. Week 2 introduced this idea; this week shows what goes wrong without it.
+Two cautions. Random assignment balances variables on average, not exactly: in a small experiment chance can leave the groups somewhat different, and measuring that chance variation is the job of the inference methods later in the course. And it protects only the groups as assigned: if some people stop taking their pills, comparing those who kept taking them with everyone else is again a comparison of self-selected groups. Analyzing everyone in the group they were assigned to, whatever they went on to do, is called **intention to treat**. Still, when a well-run randomized experiment finds a difference too large to explain by chance, the treatment is the most believable explanation. Unit 2 introduced this idea; this unit shows what goes wrong without it.
 
 ## Stratifying by a third variable
 
@@ -95,7 +99,7 @@ Often you cannot run an experiment. Nobody can assign patients to hospitals by c
 
 ### Comparing like with like within strata
 
-Within one stratum everyone has the same value of the third variable, so it cannot differ between the groups being compared. To handle exercise, compare supplement takers with non-takers among regular exercisers only, then among non-exercisers only. A difference that remains cannot be explained by exercise (as measured by those categories), though other confounders could still be at work. Stratifying works best with a few categories, each holding enough people for its rates to be stable.
+Within one stratum everyone has the same value of the third variable, so it cannot differ between the groups being compared. To handle exercise, compare supplement takers with non-takers among regular exercisers only, then among non-exercisers only. A difference that remains cannot be explained by exercise (as measured by those categories), though other confounders could still be at work.
 
 ### Why an overall rate is a weighted average
 
@@ -174,78 +178,94 @@ Three facts are worth remembering. An adjusted rate is a "what if" number: neith
 
 ### Adjustment by a model: a preview
 
-Stratifying works for one or two categorical variables. Studies that must account for many variables at once, some numerical such as age in years, use a regression model with several explanatory variables, which you will learn to read in Week 9. The idea is the same: in a multiple regression, the coefficient of one variable describes its association with the response when the other variables in the model are held fixed. That is the model's way of comparing like with like, and it is why research reports describe such results as "adjusted for" those other variables.
+Stratifying works for one or two categorical variables. Studies that must account for many variables at once, some numerical such as age in years, use a regression model with several explanatory variables, which you will learn to read in Unit 9. The idea is the same: in a multiple regression, the coefficient of one variable describes its association with the response when the other variables in the model are held fixed. That is the model's way of comparing like with like, and it is why research reports describe such results as "adjusted for" those other variables.
 
-## Worked example 2: age-adjusted death rates in two towns
+## Worked example 2: a drug that works through blood pressure
 
-**Question.** Two hypothetical towns each have 20,000 residents. In one year, Pinecrest recorded 457 deaths and Fairview recorded 122. A local headline asks whether something in Pinecrest is making people sick. Is Pinecrest's higher death rate evidence that living there is less healthy?
+**Question.** Not every third variable should be adjusted for. A hypothetical randomized trial gives a blood pressure drug to 1,000 adults and a placebo to 1,000 others. It records whether each adult's blood pressure is under control after a year, and whether the adult has a stroke in the next four years. Does the drug prevent strokes, and should the comparison be adjusted for blood pressure?
 
-Pinecrest is a popular place to retire, and older people die at much higher rates wherever they live, so age is the obvious third variable.
-
-| Age group | Pinecrest residents | Pinecrest deaths | Fairview residents | Fairview deaths |
+| Group | Blood pressure after a year | Adults | Strokes | Stroke rate |
 |---|---|---|---|---|
-| Under 40 | 4,000 | 4 | 12,000 | 12 |
-| 40 to 64 | 6,000 | 33 | 6,000 | 30 |
-| 65 and older | 10,000 | 420 | 2,000 | 80 |
-| All ages | 20,000 | 457 | 20,000 | 122 |
+| Drug | Controlled | 700 | 14 | 2.0% |
+| Drug | Not controlled | 300 | 18 | 6.0% |
+| Drug | All | 1,000 | 32 | 3.2% |
+| Placebo | Controlled | 300 | 6 | 2.0% |
+| Placebo | Not controlled | 700 | 42 | 6.0% |
+| Placebo | All | 1,000 | 48 | 4.8% |
 
-Death rates are often reported per 1,000 residents per year: deaths divided by residents, times 1,000.
+**Step 1: draw the diagram.** The drug is meant to lower blood pressure, and lower blood pressure reduces the risk of stroke. The arrows run in a chain: drug, then blood pressure, then stroke. Blood pressure after a year is a **mediator**, a step on the path from the explanatory variable to the response.
 
-**Step 1: compute the crude (unadjusted) rates.**
+![A mediator: the drug lowers stroke risk by lowering blood pressure](../assets/figures/week-06/mediator-chain-diagram.svg){fig-alt="Causal diagram in a chain. A random number sets drug or placebo, the drug changes blood pressure after a year, and blood pressure changes stroke risk. Stroke rates differ overall but not within blood pressure groups."}
 
-$$\text{Pinecrest: } \frac{457}{20000} \times 1000 = 22.85, \qquad \text{Fairview: } \frac{122}{20000} \times 1000 = 6.10.$$
+**Step 2: make the overall comparison.** The stroke rate is $32/1000 = 0.032$, or 3.2%, with the drug and $48/1000 = 0.048$, or 4.8%, with the placebo, a difference of $4.8 - 3.2 = 1.6$ percentage points. A random number decided who got the drug, so apart from chance this difference is the drug's effect.
 
-Unadjusted, Pinecrest's rate is about $22.85/6.10 \approx 3.7$ times Fairview's.
+**Step 3: stratify by blood pressure, as if it were a confounder.** Among adults whose pressure was controlled, the stroke rate is 2.0% in both groups. Among adults whose pressure was not, it is 6.0% in both. Within the strata the drug appears to do nothing.
 
-**Step 2: compute the age-specific rates.**
+**Step 4: explain the disagreement.** Both sets of numbers are correct, and they describe different things. The overall comparison shows what the drug does. The stratified comparison shows what the drug does *beyond* its effect on blood pressure, and in these made-up data that is nothing, because lowering blood pressure is the whole of how it works. Adjusting for a mediator removes the part of the effect that passes through it.
 
-| Age group | Pinecrest rate per 1,000 | Fairview rate per 1,000 |
-|---|---|---|
-| Under 40 | $4/4000 \times 1000 = 1.0$ | $12/12000 \times 1000 = 1.0$ |
-| 40 to 64 | $33/6000 \times 1000 = 5.5$ | $30/6000 \times 1000 = 5.0$ |
-| 65 and older | $420/10000 \times 1000 = 42.0$ | $80/2000 \times 1000 = 40.0$ |
+**Conclusion in context.** In this hypothetical trial the drug lowered the four-year stroke rate from 4.8% to 3.2%. The comparison should not be adjusted for blood pressure after a year, because that is how the drug works. Time order is the check: a confounder comes before the explanatory variable and helps decide it, as risk status at admission did for the hospitals; a mediator comes after and is changed by it.
 
-Within each age group the towns are close: equal in the youngest group, Pinecrest slightly higher in the two older groups.
+## Colliders: a common effect
 
-**Step 3: check that age is a confounder.** Age is linked to the explanatory variable (town): $10000/20000 = 0.50$, or 50%, of Pinecrest's residents are 65 and older, compared with $2000/20000 = 0.10$, or 10%, of Fairview's. Age is linked to the response variable (death): in both towns, residents 65 and older die at about 40 times the rate of residents under 40.
+Turn the arrows around once more. A **collider** is a variable that two others both have arrows into: a common effect. Unit 5 met one, admission to a college that takes applicants with a high test score or a strong audition. A health example works the same way.
 
-**Step 4: choose a common age mix.** Use the two towns combined: $4000 + 12000 = 16000$ residents under 40, $6000 + 6000 = 12000$ aged 40 to 64, and $10000 + 2000 = 12000$ aged 65 and older, out of 40,000. The weights are $16000/40000 = 0.40$, $12000/40000 = 0.30$ and $12000/40000 = 0.30$, which add to 1.
+### Unrelated in the town
 
-**Step 5: compute the age-adjusted rates.** Apply each town's own age-specific rates to the common mix:
+In a hypothetical town of 10,000 adults on one winter day, 1,000 have the flu and 500 have a broken bone, and the two are unrelated: $50/1000 = 0.05$, or 5%, of adults with the flu have a broken bone, and so do $450/9000 = 0.05$, or 5%, of adults without it.
 
-$$\text{Pinecrest: } (0.40)(1.0) + (0.30)(5.5) + (0.30)(42.0) = 0.40 + 1.65 + 12.60 = 14.65$$
+| All adults in the town | Broken bone | No broken bone | Total |
+|---|---|---|---|
+| Flu | 50 | 950 | 1,000 |
+| No flu | 450 | 8,550 | 9,000 |
 
-$$\text{Fairview: } (0.40)(1.0) + (0.30)(5.0) + (0.30)(40.0) = 0.40 + 1.50 + 12.00 = 13.90$$
+### Related in the emergency room
 
-Both are deaths per 1,000 residents per year.
+Suppose everyone with a broken bone goes to the emergency room, one in five of the 950 adults with only the flu goes, and nobody else does. A researcher who studies that day's emergency room records sees this:
 
-![Age mix and crude versus age-adjusted death rates in two hypothetical towns](../assets/figures/week-06/town-age-mix-and-adjusted-rates.svg){fig-alt="Left: 50% of Pinecrest residents are 65 or older, versus 10% of Fairview. Right: deaths per 1,000 per year are 22.85 versus 6.10 crude, but 14.65 versus 13.90 after age adjustment."}
+| Emergency room patients | Broken bone | No broken bone | Total |
+|---|---|---|---|
+| Flu | 50 | 190 | 240 |
+| No flu | 450 | 0 | 450 |
 
-**Conclusion in context.** Unadjusted, Pinecrest's death rate is about 3.7 times Fairview's (22.85 versus 6.10 per 1,000). Adjusted for age, the gap shrinks to $14.65 - 13.90 = 0.75$ deaths per 1,000, with Pinecrest about 5% higher ($14.65/13.90 \approx 1.05$). Almost all of the crude difference comes from Pinecrest's older population, not from living in Pinecrest. The small remaining gap is not by itself evidence of a health problem: Fairview's rate for residents 65 and older rests on only 80 deaths, so ordinary year-to-year chance variation, or other differences between the towns, could produce a gap this size. This is why public health reports comparing places with different age structures usually give age-adjusted rates.
+Among these patients, $50/240 \approx 0.21$, or about 21%, of those with the flu have a broken bone, against $450/450 = 1$, or 100%, of those without the flu. In the records, having the flu goes with a much lower chance of a broken bone. In the town it makes no difference at all.
 
-## Transfer: activity and resting heart rate across age groups
+![A collider: the flu and a broken bone each lead to the emergency room](../assets/figures/week-06/collider-emergency-room-diagram.svg){fig-alt="Causal diagram. Having the flu and having a broken bone each point into going to the emergency room. Unrelated in the town (5% and 5%), they are strongly related among emergency room patients (about 21% and 100%)."}
 
-The same reasoning works when both variables are numerical. A hypothetical health survey records weekly hours of physical activity and resting heart rate (beats per minute) for 12 adults aged 25 to 45 and 12 children aged 8 to 12. The scatterplot marks each age group with its own color and shape.
+Nothing is wrong with the records. The flu and a broken bone each have an arrow into going to the emergency room, and the data hold only people who went. If a patient is there and does not have the flu, something else brought them in, so a broken bone becomes very likely. Selecting cases by a collider, or stratifying by one, can create an association between its causes. When it comes from who is in the data, the result is called **selection bias**.
 
-![Physical activity and resting heart rate for hypothetical adults and children](../assets/figures/week-06/activity-heart-rate-by-age-group.svg){fig-alt="Scatterplot of weekly activity hours and resting heart rate for 12 adults (circles) and 12 children (triangles). Pooled r = 0.48, but r = −0.75 within adults and r = −0.78 within children."}
+This is the reverse of confounding. With a confounder, a comparison is distorted until you account for the third variable. With a collider, it is undistorted until you do.
 
-**Question.** In these data, does more physical activity go with a higher or a lower resting heart rate?
+## Reading the diagram to decide what to adjust for
 
-**Pooled, the association looks positive.** Treating all 24 people as one group gives a correlation of $r = 0.48$, a moderate positive association, shown by the dashed line (a straight line fitted to all 24 people; Week 8 shows how such lines are found).
+In a data table the three arrangements look alike: each is a third variable associated with the other two. Only the arrows tell them apart, and the arrows decide what to do.
 
-**Within each age group, the association is negative.** For the adults alone $r = -0.75$, and for the children alone $r = -0.78$. Within each group, each extra hour of weekly activity goes with roughly 1.4 to 1.5 fewer beats per minute (the slopes of the two solid lines, each a straight line fitted to one age group's data), the direction you would expect if activity builds fitness.
+![Three places a third variable can sit: confounder, mediator and collider](../assets/figures/week-06/confounder-mediator-collider.svg){fig-alt="Three diagrams with the same three boxes. Confounder: arrows from it into the explanatory and response variables. Mediator: explanatory variable to it, then to the response. Collider: both point into it."}
 
-**Why the pooled trend reverses.** Age group is linked to both variables. The 12 children's weekly activity hours add to 117, so they average $117/12 = 9.75$ hours per week; the 12 adults' hours add to 50, an average of $50/12 \approx 4.2$ hours. The 12 children's resting heart rates add to 1,025, an average of $1025/12 \approx 85.4$ beats per minute; the 12 adults' add to 828, an average of $828/12 = 69.0$ beats per minute. The children's average is higher because children's hearts normally beat faster at rest. Pooling puts the active, faster-heart children in the upper right and the less active, slower-heart adults in the lower left, so the combined cloud tilts upward even though each group's cloud tilts downward.
+- A **confounder** has arrows into both the explanatory variable and the response. Adjust for it: compare within its strata, or use an adjusted rate.
+- A **mediator** sits on the path from the explanatory variable to the response. Leave it alone when you want the whole effect.
+- A **collider** has arrows coming in from both. Leave it alone, and check whether the cases were selected by one.
 
-**Conclusion in context.** In these illustrative data, the positive pooled correlation is produced by age group acting as a confounder. Comparing children with children and adults with adults, more activity goes with a lower resting heart rate. As with the hospitals, the stratified comparison answers the question you care about, and it is still observational: it rules out age group as the explanation for the within-group pattern, but it does not show that activity causes it.
+So "adjust for everything that was measured" is not a safe rule. Before adjusting for a variable, draw it and ask where its arrows point. The diagram comes from what you know about the setting (what happened first, what could change what), not from the data, and two careful people can draw it differently.
+
+## Transfer: a diabetes class and blood sugar a year later
+
+A hypothetical clinic offers a class on managing diabetes and wants to know whether taking it improves blood sugar control a year later. Patients chose whether to take the class. For each of three more variables in the clinic's records, decide where it sits in the diagram and whether to adjust for it.
+
+**Blood sugar at the start.** Patients with poor control at the start were more likely to be urged to take the class, and their control a year later tends to be worse whatever they do. This variable was fixed before anyone took the class and has an arrow into both the class and the outcome. It is a confounder: compare class-takers with others who started at a similar level.
+
+**Checking blood sugar at home, six months in.** The class teaches patients to check their blood sugar daily, and patients who check tend to gain control. This comes after the class and lies on the path from the class to the outcome. It is a mediator. Comparing class-takers and others who check equally often would remove the main way the class could work, so leave it alone.
+
+**Coming to the one-year visit.** The outcome is measured at a one-year visit. Patients who do not come are **lost to follow-up**. Suppose nearly everyone who took the class comes, while patients who skipped it come mostly when they are in good control. The class and good control each have an arrow into the visit, so it is a collider, and analyzing only patients who came selects by it. Among them the patients without the class are mostly the well-controlled ones, so the class looks less useful than it is. With a different pattern of who comes back, the distortion could run the other way: the diagram shows that it is there, not its direction.
+
+**Conclusion in context.** A fair comparison adjusts for blood sugar at the start, does not adjust for home checking at six months, and does not rest only on patients who returned. It is still observational: patients chose the class, and something nobody recorded, such as how much a patient worries about their health, may affect both the choice and the outcome. Assigning the class by a random number would remove every arrow into it at once.
 
 ## A common misreading: adjusting for one variable settles the causal question
 
-After Worked example 1, it is tempting to announce that Hospital A's care causes fewer deaths; after the transfer example, that activity lowers resting heart rate. Both claims go further than the data allow. An adjusted or stratified comparison removes the confounding due to the variables you adjusted for, as you measured them, and nothing more. Three things can still go wrong:
+After Worked example 1, it is tempting to announce that Hospital A's care causes fewer deaths. That claim goes further than the data allow. An adjusted or stratified comparison removes the confounding due to the variables you adjusted for, as you measured them, and nothing more. Three things can still go wrong:
 
 - **Unmeasured confounders.** Hospital B's patients might differ from Hospital A's in ways the report never recorded, such as how quickly they reached the hospital. Adjustment cannot account for a variable that is not in the data. This is also residual confounding.
 - **Coarse categories.** "High-risk" is a broad label. If Hospital A's high-risk patients were less sick than Hospital B's, some confounding remains inside the stratum: residual confounding.
-- **The wrong kind of variable.** Adjusting for a mediator removes part of the effect you want to measure.
+- **The wrong kind of variable.** Adjusting for a mediator removes part of the effect you want to measure, and adjusting for a collider adds an association that is not there. More adjustment is not always better.
 
 The opposite mistake also happens: treating the unadjusted number as the objective one because no choices went into it. It reflects the case mix as much as anything, so it answers a different question. Which comparison fits depends on the causal story, which you can sketch with a diagram, not on arithmetic alone. Only random assignment balances unmeasured variables, and then only on average. So for any adjusted claim, in the news or in a research paper, ask which variables were adjusted for, how they were measured, and what important variable might be missing.
 
@@ -259,20 +279,35 @@ Try each question before looking back at the worked examples.
 
 3. County X has a higher crude death rate than County Y but a lower age-adjusted death rate. In two or three sentences, explain to a friend with no statistics background how both can be true.
 
-4. A company notices that employees who join its voluntary lunchtime walking program take fewer sick days than employees who do not. Name one possible confounder and explain why it could produce this difference. Then describe a study design that would break the confounding. *What to look for:* in each design, who or what decides whether an employee walks?
+4. A hypothetical survey of 60 ponds finds fewer frog species in the ponds that a wildlife agency has stocked with fish than in the ponds it has not. Name one possible confounder and explain why it could produce this difference. Then describe a study design that would break the confounding. *What to look for:* in each design, who or what decides whether a pond is stocked?
 
 5. A news story reports that, after adjusting for age and income, people who drink tea daily had slightly lower blood pressure than people who do not. Name one thing this adjusted comparison does account for, and one thing it cannot rule out.
+
+6. Two hypothetical towns each have 20,000 residents. Compute each town's crude death rate per 1,000 residents and its rate within each age group. Then compute an age-adjusted rate for each town, weighting by the two towns' combined age mix (40% under 40, 30% aged 40 to 64, 30% aged 65 and older). How much of the crude gap remains?
+
+| Age group | Pinecrest residents | Pinecrest deaths | Fairview residents | Fairview deaths |
+|---|---|---|---|---|
+| Under 40 | 4,000 | 4 | 12,000 | 12 |
+| 40 to 64 | 6,000 | 33 | 6,000 | 30 |
+| 65 and older | 10,000 | 420 | 2,000 | 80 |
+| All ages | 20,000 | 457 | 20,000 | 122 |
+
+7. In a hypothetical study, a new exercise class lowers participants' weight, and lower weight reduces knee pain. A report compares knee pain between class members and non-members "after adjusting for current weight" and finds almost no difference. Draw the diagram, name the kind of variable current weight is, and explain what the adjusted comparison leaves out.
+
+8. A hypothetical study of one hospital's patients finds that patients with one illness are much less likely than the others to have a second illness, although the two have no known connection. Explain how studying only hospital patients could produce this. *What to look for:* what do both illnesses have an arrow into?
 
 ## Read further on confounding and adjustment
 
 - *Introduction to Modern Statistics* (IMS), 2nd edition, [Chapter 2: Study design](https://openintrostat.github.io/ims/data-design.html): the parts on observational studies, confounding variables and experiments.
 - IMS [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html): contingency tables (two-way tables), row and column proportions, and bar charts for comparing groups, the tools of Worked example 1.
-- IMS [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html): a preview of adjustment by a model, which returns in Week 9. You can skip the R code and read the output and explanation.
+- IMS [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html): a preview of adjustment by a model, which returns in Unit 9. You can skip the R code and read the output and explanation.
 - Optional: *Introductory Statistics for the Life and Biomedical Sciences* (Vu and Harrington, OpenIntro), [book home page](https://www.openintro.org/book/biostat/). Chapter 1, Introduction to data, discusses observational studies and experiments with biomedical examples.
+
+The textbook does not cover mediators and colliders; this page is the course's reference for them.
 
 ## Where this goes next
 
-- Previous: [Week 5: Association](week05-association.qmd) described how two variables move together; this week asked what a third variable can do to that picture.
-- Next: [Week 7: First-half synthesis](week07-synthesis-midterm.qmd) pulls together study design, summaries, association and confounding before the course turns to models.
-- Later: [Week 9: Multiple and logistic regression interpretation](week09-multiple-logistic-regression.qmd) returns to adjusted comparisons, read from regression output.
-- The [notes overview](index.qmd) lists every week, and the [course schedule](../schedule.qmd) shows the order of the weeks.
+- Previous: [Unit 5: Association](week05-association.qmd) described how two variables move together; this unit asked what a third variable can do to that picture.
+- Next: [Unit 7: First-half synthesis](week07-synthesis-midterm.qmd) pulls together study design, summaries, association and confounding before the course turns to models.
+- Later: [Unit 9: Multiple and logistic regression interpretation](week09-multiple-logistic-regression.qmd) returns to adjusted comparisons, read from regression output.
+- The [notes overview](index.qmd) lists every unit, and the [course schedule](../schedule.qmd) shows the order of the units.

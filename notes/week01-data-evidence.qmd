@@ -1,6 +1,6 @@
 ---
 title: "Week 1 — Data, evidence, and statistics"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 1 (Aug 24–28, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 1 (Jan 19–22, 2027)"
 format:
   html:
     toc: true
@@ -10,7 +10,7 @@ format:
 
 ## Warm-up: what would it take to believe a health headline?
 
-Suppose you come across this headline (it is made up for this week): **"Adults who walk every morning have lower blood pressure."**
+Suppose you come across this headline (it is made up for this unit): **"Adults who walk every morning have lower blood pressure."**
 
 Before you decide whether to believe it, take two minutes and write down what you would want to know. Some questions worth asking:
 
@@ -19,27 +19,29 @@ Before you decide whether to believe it, take two minutes and write down what yo
 - Lower than whom? People who do not walk, or the same people before they started walking?
 - How much lower? A gap of 1 on the blood pressure scale and a gap of 15 are very different findings.
 
-Keep your list. By the end of this week you will have a precise word for almost every item on it, and the first worked example takes this same headline apart step by step.
+Keep your list. By the end of this unit you will have a precise word for almost every item on it, and the first worked example takes this same headline apart step by step.
 
 ## Why reading data carefully matters now
 
 Claims built on data reach you every day. A news story says a habit lowers the risk of heart disease; a city reports that a new program reduced missed appointments; a phone app says your sleep improved by 12%. Some of these claims are well supported, some are weak, and many are worded so loosely that you cannot tell which. Real decisions about health, money and public policy rest on claims like these.
 
-Statistics, as this course treats it, is the discipline of weighing that evidence. It asks how the data were produced, what was measured and on whom, what comparison a claim rests on, and whether a pattern is large and consistent enough to take seriously. Formulas come later, and they serve those questions. This week builds the vocabulary every later week uses: cases, variables, kinds of variables, the roles variables play, and the comparison behind a claim.
+Statistics, as this course treats it, is the discipline of weighing that evidence. It asks how the data were produced, what was measured and on whom, what comparison a claim rests on, and whether a pattern is large and consistent enough to take seriously. Formulas come later, and they serve those questions. This unit builds the vocabulary every later unit uses: cases, variables, kinds of variables, the roles variables play, the comparison behind a claim, and the kind of question a claim is about.
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - explain what it means to treat data as evidence, and name things that data alone cannot establish;
 - identify the cases (the units of observation) and the variables in a data matrix or in a description of a study;
 - classify a variable as numerical (discrete or continuous) or categorical (nominal or ordinal), including a variable recorded with number codes;
 - identify the explanatory variable and the response variable in a claim or a research question;
-- state the comparison a claim rests on, and choose a summary that fits it: a mean for a numerical response, a proportion for a categorical response.
+- state the comparison a claim rests on, and choose a summary that fits it: a mean for a numerical response, a proportion for a categorical response;
+- say whether a claim describes, predicts, or says what would happen if we changed something;
+- judge whether the evidence offered for a claim answers the kind of question the claim makes.
 
 ## Words to know this week
 
-| Term | Meaning | Example from this week |
+| Term | Meaning | Example from this unit |
 |---|---|---|
 | Data | Recorded values, with a description of what was measured, on whom, and how | Blood pressure readings from a health screening |
 | Case (observational unit, unit of observation) | The person, animal, place or thing that one row of data describes | One adult in the screening |
@@ -54,6 +56,9 @@ By the end of this week you can:
 | Explanatory variable | The variable we suspect might explain or predict differences in another | Walks every morning (yes or no) |
 | Response variable | The variable whose differences we want to understand (the outcome) | Systolic blood pressure |
 | Comparison | What a claim sets side by side, and the summary it compares | Mean blood pressure of walkers versus non-walkers |
+| Descriptive question | Asks what the observed cases look like | What was the walkers' mean blood pressure? |
+| Predictive question | Asks what to expect for a new case, given what is known about it | What reading should we expect for an adult who walks every morning? |
+| Causal question | Asks what would happen to the response if we changed the explanatory variable | Would blood pressure fall if non-walkers started walking? |
 
 ## Data as evidence: cases, variables, and comparisons
 
@@ -67,9 +72,9 @@ Data can **describe the cases that were observed** (how many adults in a screeni
 
 Data alone cannot:
 
-- **tell you why a pattern exists.** If walkers have lower blood pressure, walking might be the reason, or the walkers might also be younger, eat differently or smoke less. How the data were produced decides which explanations can be ruled out; that is the subject of Week 2.
+- **tell you why a pattern exists.** If walkers have lower blood pressure, walking might be the reason, or the walkers might also be younger, eat differently or smoke less. How the data were produced decides which explanations can be ruled out; that is the subject of Unit 2.
 - **tell you about cases that were not observed**, unless the observed cases were chosen in a way that represents the larger group you care about.
-- **tell you, from a raw difference by itself, whether it is larger than ordinary variation would produce.** Two groups almost never have exactly the same average, even when nothing real separates them. Weeks 11 and 12 give methods that use the data to judge this.
+- **tell you, from a raw difference by itself, whether it is larger than ordinary variation would produce.** Two groups almost never have exactly the same average, even when nothing real separates them. Units 11 and 12 give methods that use the data to judge this.
 - **rescue a vague question or a poor measurement.** If "walking every morning" was never defined, no analysis recovers what was not recorded.
 
 ::: {.callout-note}
@@ -92,21 +97,11 @@ The unit of observation limits the conclusions you can draw. Suppose a hypotheti
 
 ### Numerical and categorical variables
 
-The kind of values a variable takes decides which graphs and summaries make sense, so everything in Weeks 3 and 4 depends on classifying variables correctly.
-
-A **numerical variable**, also called a **quantitative variable**, has values that are amounts, so differences and averages mean something.
-
-- **Discrete** variables are counts: days a person exercised last week, doctor visits in a year, eggs in a nest. There is nothing between 2 days and 3 days.
-- **Continuous** variables are measurements that could take any value in a range: blood pressure, body weight, time to recover. Recorded values are rounded (blood pressure to the nearest mm Hg), but the quantity measured is continuous.
-
-A **categorical variable** has values that are groups, called levels.
-
-- **Nominal** variables have levels with no natural order: blood type, smoker (yes or no), the clinic where a person was seen.
-- **Ordinal** variables have levels with a natural order: blood pressure category (normal, elevated, high), or pain described as none, mild, moderate or severe. The order is real, but the distance between levels is not an amount: "high" minus "elevated" is not a number.
+You have probably sorted variables into kinds before, so this is a recap, and the table of words above has a definition and an example for each kind. It still matters: the kind of values a variable takes decides which graphs and summaries make sense, so everything in Units 3 and 4 depends on it.
 
 ![Four kinds of variables and how to tell them apart](../assets/figures/week-01/variable-types.svg){fig-alt="Tree diagram. A variable is numerical, either discrete (counts such as exercise days) or continuous (measurements such as blood pressure), or categorical, either nominal (blood type) or ordinal (blood pressure category)."}
 
-The two tests at the bottom of the figure do most of the work. Ask first whether a difference such as "2 more days" or "6 mm Hg higher" means something; if so, the variable is numerical, and you then ask whether it counts or measures. If not, it is categorical, and you ask whether the levels have a natural order. A categorical variable with exactly two levels, such as smoker, is often called binary.
+The two tests at the bottom of the figure do most of the work. Ask first whether a difference such as "2 more days" or "6 mm Hg higher" means something. If so, the variable is **numerical** (also called **quantitative**), and you then ask whether it counts (**discrete**) or measures (**continuous**). A measurement stays continuous when it is recorded rounded, as blood pressure is to the nearest mm Hg. If a difference means nothing, the variable is **categorical**, and you ask whether its levels have a natural order (**ordinal**) or not (**nominal**). For an ordinal variable the order is real, but the distance between levels is not an amount: "high" minus "elevated" is not a number. A categorical variable with exactly two levels, such as smoker, is often called binary. Some health-science textbooks also split numerical variables into interval and ratio levels of measurement: a ratio variable, such as weight, has a true zero, and an interval variable, such as temperature in degrees Fahrenheit, does not.
 
 ### Explanatory and response variables
 
@@ -119,7 +114,7 @@ Some guidelines help:
 - **Either type can fill either role.** The explanatory variable can be categorical (walker or not) or numerical (exercise days per week), and so can the response.
 - **Some questions have no roles.** "Is arm span related to height?" has no natural direction; it is enough to ask whether the two variables are associated.
 
-Most important: **labeling is not proof.** Calling a variable explanatory states a suspicion about how the world might work. It does not show that one variable causes changes in the other. Whether a study can support a causal conclusion depends on how the data were produced (Week 2) and on other variables that may be involved (Week 6).
+Most important: **labeling is not proof.** Calling a variable explanatory states a suspicion about how the world might work. It does not show that one variable causes changes in the other. Whether a study can support a causal conclusion depends on how the data were produced (Unit 2) and on other variables that may be involved (Unit 6).
 
 ### The comparison behind every claim
 
@@ -129,11 +124,23 @@ Almost every claim from data compares something with something else, even when t
 2. **Within the same cases over time:** blood pressure before and after 12 weeks of walking.
 3. **Against a benchmark:** the proportion of screened adults with high blood pressure against a stated program target (for example, a hypothetical goal of no more than 0.20).
 
-Next ask which summary is compared. The type of the response variable decides this. For a **numerical response**, compare means (and, as Weeks 3 and 4 show, medians and spreads). For a **categorical response**, compare proportions: the fraction of each group that falls in the level of interest.
+Next ask which summary is compared. The type of the response variable decides this. For a **numerical response**, compare means (and, as Units 3 and 4 show, medians and spreads). For a **categorical response**, compare proportions: the fraction of each group that falls in the level of interest.
 
 ![Four questions that take a claim apart](../assets/figures/week-01/claim-anatomy.svg){fig-alt="Diagram splitting the hypothetical claim that people who get a flu shot miss fewer days of work into cases (working adults), explanatory variable (flu shot, yes or no), response variable (days missed) and the comparison."}
 
 The figure applies four questions to a hypothetical claim: *people who get a flu shot miss fewer days of work*. The cases are working adults; the explanatory variable (flu shot this season) is categorical; the response (days of work missed) is numerical and discrete. The word "fewer" hides the comparison: fewer on average, adults with a flu shot against adults without one. If you cannot answer the fourth question, the claim cannot yet be checked against data, and noticing that is already useful.
+
+### Three kinds of question: describe, predict, or ask what would happen if
+
+The same comparison can serve three kinds of question. Decide which one a claim is about before you judge its evidence.
+
+1. **A descriptive question** asks what the observed cases look like. *Among the adults in this screening, did walkers have lower average blood pressure than non-walkers?* Careful counting and summarizing settles it.
+2. **A predictive question** asks what to expect for a case not yet seen, given what is known about it. *If a new patient says she walks every morning, should we expect a lower reading?* A prediction can be accurate whatever the reason for the pattern, as long as new cases resemble the observed ones.
+3. **A causal question** asks what would happen if we changed something. *Would this patient's blood pressure fall if she started walking every morning?* It is about an action and its result, not only about a pattern.
+
+The third kind needs more than the first two, because it asks about a change that nobody in the data may have made: the non-walkers never started walking. Seeing that walkers have lower blood pressure tells you what to expect when you *meet* a walker. It does not tell you what will happen when you *turn* a non-walker into one. Unit 2 shows which ways of producing data can support a causal claim.
+
+Headlines often report one kind and invite another. "Walkers have lower blood pressure" describes. "Walk every morning to lower your blood pressure" is advice, so it rests on a causal claim.
 
 ## Worked example 1: dissecting a claim about morning walks and blood pressure
 
@@ -168,9 +175,9 @@ The groups overlap a great deal. Three non-walkers (115, 122 and 126 mm Hg) are 
 
 - that walking *caused* the difference, because these adults chose whether to walk, and walkers might differ in age, weight, diet or smoking;
 - that the same gap holds for adults in general, because we do not know how these 20 were chosen;
-- that 6.0 mm Hg is more than chance variation. With 10 adults per group and this much spread, a gap of this size is not obviously beyond what chance alone could produce; Weeks 11 and 12 show how to check.
+- that 6.0 mm Hg is more than chance variation. With 10 adults per group and this much spread, a gap of this size is not obviously beyond what chance alone could produce; Units 11 and 12 show how to check.
 
-**Conclusion in context.** In these illustrative data, adults who walk every morning had a mean systolic blood pressure 6.0 mm Hg lower than adults who do not (127.0 versus 133.0 mm Hg), with heavy overlap between individuals. The data match the headline as a description of these two groups, but on their own they do not show that walking lowers blood pressure.
+**Conclusion in context.** In these illustrative data, adults who walk every morning had a mean systolic blood pressure 6.0 mm Hg lower than adults who do not (127.0 versus 133.0 mm Hg), with heavy overlap between individuals. The data match the headline as a description of these two groups, but on their own they do not show that walking lowers blood pressure. They settle a descriptive question, and the headline invites a causal one.
 
 ## Worked example 2: classifying the variables in a small health screening
 
@@ -214,7 +221,7 @@ For the categorical variables, counts and proportions are meaningful. Two of the
 
 Now try averaging the clinic site codes: $(2 + 1 + 3 + 1 + 2 + 3 + 1 + 2)/8 = 15/8 = 1.875$. There is no site 1.875, and the number would change if the clinics had been numbered in a different order. The meaningful summary is a count for each site: 3 adults at site 1, 3 at site 2 and 2 at site 3.
 
-**Step 4: a question these data could address.** "Do adults who exercise on more days tend to have lower systolic blood pressure?" uses exercise days as the explanatory variable and systolic BP as the response, both numerical. That comparison runs across the whole range of exercise days rather than between two groups; it is the topic of Week 5. By contrast, a question such as "Do smokers have higher blood pressure?" would rest on only 2 smokers (136 and 127 mm Hg), far too few to say anything about smokers in general.
+**Step 4: a question these data could address.** "Do adults who exercise on more days tend to have lower systolic blood pressure?" uses exercise days as the explanatory variable and systolic BP as the response, both numerical. That comparison runs across the whole range of exercise days rather than between two groups; it is the topic of Unit 5. By contrast, a question such as "Do smokers have higher blood pressure?" would rest on only 2 smokers, far too few to say anything about smokers in general.
 
 **Conclusion in context.** In this screening, each case is an adult. Two variables are numerical (exercise days, discrete; systolic BP, continuous) and four are categorical (BP category, ordinal; smoker, blood type and clinic site, nominal). Means summarize the numerical variables (3.5 days, about 125.8 mm Hg), proportions summarize the categorical ones (0.25 of the adults smoke), and the clinic codes only name groups.
 
@@ -238,17 +245,17 @@ The difference is $0.82 - 0.72 = 0.10$.
 
 **Step 4: state the size of the difference carefully.** A difference of 0.10 between two proportions is a difference of 10 percentage points (82% against 72%). That is not the same as "10% more". Relative to the no-reminder group, the increase is $0.10/0.72 \approx 0.139$, so in relative terms about 14% more drivers renewed on time. Both statements are correct, but they answer different questions, so a careful report says which one it uses.
 
-**Step 5: what the data can and cannot support.** The word "make" in the report is a causal claim, and whether it is justified depends on how drivers ended up in each group. If the office used a chance process to decide who got a text, the two groups should be similar in other respects apart from chance differences, and a causal reading becomes reasonable (Week 2 explains why). If drivers signed up for texts themselves, the reminder group may hold more organized drivers who would have renewed on time anyway. The counts look exactly the same in both situations; only the description of how the data were produced tells them apart. Whether a gap of this size, with groups of 500, is larger than chance variation would produce is a question for Weeks 11 to 13.
+**Step 5: what the data can and cannot support.** The word "make" in the report is a causal claim, and whether it is justified depends on how drivers ended up in each group. If the office used a chance process to decide who got a text, the two groups should be similar in other respects apart from chance differences, and a causal reading becomes reasonable (Unit 2 explains why). If drivers signed up for texts themselves, the reminder group may hold more organized drivers who would have renewed on time anyway. The counts look exactly the same in both situations; only the description of how the data were produced tells them apart. Whether a gap of this size, with groups of 500, is larger than chance variation would produce is a question for Units 11 to 13.
 
 **Conclusion in context.** In this hypothetical program, 82% of drivers who received a text reminder renewed on time, compared with 72% of drivers who did not, a difference of 10 percentage points. Whether the reminders caused that difference depends on how drivers were chosen to receive them.
 
 ## Common misreadings to avoid
 
-Two misreadings come up often when people first read data, and the ideas from this week are enough to catch both.
+Two misreadings come up often when people first read data, and the ideas in this unit are enough to catch both.
 
 ### Misreading 1: a variable recorded as numbers must be numerical
 
-Data files store many categorical variables as numbers: clinic site as 1, 2 and 3; ZIP codes; a smoker column coded 1 for yes and 0 for no; blood type coded 1 for A, 2 for B, 3 for AB and 4 for O. Software will average these codes without complaint, but the result usually means nothing. In Worked example 2 the "average clinic site" came out to 1.875, which describes no clinic at all. The test is not whether the values are written with digits but whether differences and averages are amounts. An adult with 7 exercise days had 2 more than an adult with 5; one ZIP code minus another is not an amount of anything.
+Data files store many categorical variables as numbers: clinic site as 1, 2 and 3; ZIP codes; a smoker column coded 1 for yes and 0 for no; blood type coded 1 for A, 2 for B, 3 for AB and 4 for O. Software will average these codes without complaint, but the result usually means nothing. In Worked example 2 the "average clinic site" came out to 1.875, which describes no clinic at all. The test is not whether the values are written with digits but whether differences and averages are amounts.
 
 One exception is worth knowing. For a two-level variable coded 0 and 1, the average of the codes equals the proportion of 1s. If the smoker column were coded that way, the average would be $2/8 = 0.25$, the proportion of smokers. The variable is still categorical; the average simply happens to compute its proportion.
 
@@ -258,24 +265,26 @@ A headline such as "walkers have lower blood pressure" invites the reading that 
 
 ## Practice questions (ungraded)
 
-1. A biologist records, for each of 40 lakes, the surface area (square kilometers), whether the lake is stocked with fish (yes or no), the number of fish species found, and water clarity rated low, medium or high. What are the cases? Classify each variable. *What to look for:* one variable is a count, and one has levels with a natural order.
+1. A biologist records, for each of 40 lakes, the surface area (square kilometers), whether the lake is stocked with fish (yes or no), the number of fish species found, and water clarity rated low, medium or high. What are the cases? Classify each variable.
 
-2. Take the claim "Teenagers who use their phones after midnight report more headaches." Name the cases, the explanatory variable and the response variable, with the type of each. Then rewrite the claim so that the comparison and its summary are explicit. *What to look for:* "more headaches" could mean headaches per week (numerical) or whether a teenager had any headache (categorical); your rewrite should say which.
+2. Take the claim "Teenagers who use their phones after midnight report more headaches." Name the cases, the explanatory variable and the response variable, with the type of each. Then rewrite the claim so that the comparison and its summary are explicit. *What to look for:* the claim leaves its response unsettled, and your rewrite has to settle it.
 
 3. A hypothetical clinic records each patient's insurance type as 1 for private, 2 for public and 3 for none, and the number of visits the patient made in the past year. A report states that the average insurance type is 1.6. Explain why that number is not useful, and name a summary of insurance type that would be. Which of the two variables could sensibly be averaged?
 
-4. In a hypothetical study, 150 of 200 patients treated with a new wound dressing healed within two weeks, compared with 126 of 200 patients given the standard dressing. Compute each proportion and the difference in percentage points. Name one thing these numbers alone cannot tell you.
+4. In a hypothetical study, 150 of 200 patients treated with a new wound dressing healed within two weeks, compared with 126 of 200 patients given the standard dressing. The maker's leaflet says: "With the new dressing, 3 of every 4 patients healed within two weeks." Compute each proportion and the difference in percentage points. Is the leaflet's sentence accurate? Does it show, on its own, that the new dressing is the better one? What would you need to know before believing that the dressing caused the difference?
 
 5. A report compares all 50 US states on average commute time (minutes) and the percent of workers who bike to work. What are the cases? Why are these data not enough to decide whether an individual worker who bikes tends to have a shorter commute than one who drives?
 
+6. Say whether each question is descriptive, predictive or causal: (a) What percent of a clinic's patients missed an appointment last year? (b) Is a patient who missed two appointments last year likely to miss one this year? (c) Would text reminders lower the clinic's missed-appointment rate? Then read this sentence from the clinic's newsletter: "Patients who signed up for text reminders missed fewer appointments, so reminders work." Which kind of question does its evidence settle, and which kind does its conclusion claim?
+
 ## Where to read more
 
-- *Introduction to Modern Statistics*, 2nd edition (Çetinkaya-Rundel and Hardin), Chapter 1, [Hello data](https://openintrostat.github.io/ims/data-hello.html). It opens with a case study from medicine and then covers the ideas of this week: cases, variables and data frames, types of variables, and explanatory and response variables. The book shows R code in places; you can skip the code and read the output and the explanation.
+- *Introduction to Modern Statistics*, 2nd edition (Çetinkaya-Rundel and Hardin), Chapter 1, [Hello data](https://openintrostat.github.io/ims/data-hello.html). It opens with a case study from medicine and then covers the ideas of this unit: cases, variables and data frames, types of variables, and explanatory and response variables. The book shows R code in places; you can skip the code and read the output and the explanation.
 - Optional, for more biomedical examples: *Introductory Statistics for the Life and Biomedical Sciences* (Vu and Harrington), Chapter 1, Introduction to data, free from the [book's OpenIntro page](https://www.openintro.org/book/biostat/).
 - The course [resources page](../resources/index.qmd) lists all the free sources used this term.
 
 ## Where this goes next
 
-This is the first week, so there is no previous week. Worked example 1 and the transfer example both ended with the same open question: how were the data produced? [Week 2: Study design, bias, and causality](week02-study-design.qmd) takes that question up directly: how cases are chosen, whether the explanatory variable is assigned or only observed, and why that decides when a causal claim such as "reminders make drivers renew on time" is justified.
+This is the first unit, so there is no previous unit. Worked example 1 and the transfer example both ended with the same open question: how were the data produced? [Unit 2: Study design, bias, and causality](week02-study-design.qmd) takes that question up directly: how cases are chosen, whether the explanatory variable is assigned or only observed, and why that decides when a causal claim such as "reminders make drivers renew on time" is justified. It also introduces the causal diagram, which the course uses from then on.
 
-You can return to the [list of all weekly notes](index.qmd) or check the [course schedule](../schedule.qmd).
+You can return to the [list of all unit notes](index.qmd) or check the [course schedule](../schedule.qmd).

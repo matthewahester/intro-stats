@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">A collider: the flu and a broken bone each lead to the emergency room</title>
+  <desc id="desc">Causal diagram. Having the flu and having a broken bone each point into going to the emergency room. Unrelated in the town (5% and 5%), they are strongly related among emergency room patients (about 21% and 100%).</desc>
+  <rect x="0" y="0" width="800" height="320" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <rect x="75" y="60" width="150" height="48" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="150" y="88.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Has the flu</text>
+  <rect x="565" y="60" width="170" height="48" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="650" y="88.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Has a broken bone</text>
+  <rect x="302" y="162" width="196" height="68" fill="#f1f0ec" stroke="#3a3935" stroke-width="3.2" rx="6"/>
+  <text x="400" y="183.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Goes to the</text>
+  <text x="400" y="200.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">emergency room</text>
+  <text x="400" y="218.5" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">collider</text>
+  <line x1="212.5" y1="112" x2="305.14" y2="153.5" stroke="#8a4a2b" stroke-width="2.2"/>
+  <polygon points="315.18,158 302.89,158.52 307.39,148.48" fill="#8a4a2b" stroke="none" stroke-width="1"/>
+  <line x1="587.5" y1="112" x2="494.86" y2="153.5" stroke="#35566b" stroke-width="2.2"/>
+  <polygon points="484.82,158 492.61,148.48 497.11,158.52" fill="#35566b" stroke="none" stroke-width="1"/>
+  <line x1="229" y1="84" x2="561" y2="84" stroke="#8a8780" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="400" y="72" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935">unrelated in the town: 5% and 5%</text>
+  <text x="400" y="268" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">The records hold only adults who went to the emergency room. Among them, about 21% of</text>
+  <text x="400" y="284" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">those with the flu have a broken bone, against 100% of those without the flu.</text>
+</svg>

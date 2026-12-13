@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">A mediator: the drug lowers stroke risk by lowering blood pressure</title>
+  <desc id="desc">Causal diagram in a chain. A random number sets drug or placebo, the drug changes blood pressure after a year, and blood pressure changes stroke risk. Stroke rates differ overall but not within blood pressure groups.</desc>
+  <rect x="0" y="0" width="800" height="300" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <rect x="29" y="36" width="150" height="52" fill="#f1f0ec" stroke="#3a3935" stroke-width="1.8" rx="6"/>
+  <text x="104" y="58" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Random number</text>
+  <text x="104" y="76" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">random assignment</text>
+  <rect x="24" y="154" width="160" height="52" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="104" y="176" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Drug or placebo</text>
+  <text x="104" y="194" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">explanatory variable</text>
+  <rect x="315" y="146" width="170" height="68" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="400" y="167.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Blood pressure</text>
+  <text x="400" y="184.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">after a year</text>
+  <text x="400" y="202.5" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">mediator</text>
+  <rect x="607" y="146" width="170" height="68" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="692" y="167.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Stroke in the</text>
+  <text x="692" y="184.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">next four years</text>
+  <text x="692" y="202.5" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">response variable</text>
+  <line x1="104" y1="92" x2="104" y2="139" stroke="#1c1b19" stroke-width="2.2"/>
+  <polygon points="104,150 98.5,139 109.5,139" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <line x1="188" y1="180" x2="300" y2="180" stroke="#8a4a2b" stroke-width="2.2"/>
+  <polygon points="311,180 300,185.5 300,174.5" fill="#8a4a2b" stroke="none" stroke-width="1"/>
+  <line x1="489" y1="180" x2="592" y2="180" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="603,180 592,185.5 592,174.5" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <text x="548" y="58" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935">The drug works by changing the mediator,</text>
+  <text x="548" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935">so the mediator is part of the effect.</text>
+  <text x="400" y="256" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">All adults: 3.2% have a stroke with the drug and 4.8% with the placebo.</text>
+  <text x="400" y="272" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">Within each blood pressure group the rate is the same with either.</text>
+</svg>

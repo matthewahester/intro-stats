@@ -3,44 +3,62 @@ title: "Schedule"
 toc: true
 ---
 
-> **Public version.** A generic week-by-week topic map, kept in "Week 1,
-> Week 2, …" form so it stays useful across terms.
+> **Spring 2027 pacing plan (January 19 – May 11, 2027).** All three sections
+> follow the same 15-week topic spine below. Exact homework and project due
+> dates and any pacing updates are posted in Blackboard Ultra and announced by
+> UA Little Rock email.
 
-The table below shows the order the course builds ideas in, and which
-weekly note page goes with each topic. Each note page is the main reading
-for that week, with outbound pointers to OpenIntro IMS and ISLBS for a
-second voice.
+## Key Spring 2027 dates
 
-## Week-by-week
+- **Classes begin:** Tuesday, January 19, 2027 (Section 01 MWF first meeting:
+  Wednesday, January 20).
+- **Midterm exam (in class):** Thursday, March 4 (Sections 02 & 03) · Friday,
+  March 5 (Section 01).
+- **Last day to drop an individual full-term class:** Tuesday, March 16, 2027,
+  by 5:00 p.m.
+- **Spring break (no classes):** Sunday, March 21 – Saturday, March 27, 2027.
+- **Weeks 10 & 11 Tue/Thu quiz shift (Sections 02 & 03):** quizzes given the
+  following Tuesday (April 6 and April 13) instead of Thursday.
+- **Last day of class:** Thursday, April 29 (Sections 02 & 03) · Monday, May 3
+  (Section 01).
+- **Consultation day:** Tuesday, May 4, 2027.
+- **Final exams (registrar blocks):**
+  - Section 01 (MWF 9:00): **Friday, May 7, 2027, 8:00–10:00 AM**
+  - Section 02 (TR 9:25): **Tuesday, May 11, 2027, 8:00–10:00 AM**
+  - Section 03 (TR 12:15): **Tuesday, May 11, 2027, 10:30 AM–12:30 PM**
 
-| Wk | Topic | Notes |
-|---:|-------|-------|
-| 1 | Data, evidence, and statistics | [Week 1 notes](notes/week01-data-evidence.qmd) — cases, variables, types; reading a small dataset honestly |
-| 2 | Study design, bias, and causality | [Week 2 notes](notes/week02-study-design.qmd) — populations and samples, observational vs experimental, confounding |
-| 3 | One-variable summaries | [Week 3 notes](notes/week03-one-variable-summaries.qmd) — center, spread, shape; tables and graphs for a single variable |
-| 4 | Comparing groups | [Week 4 notes](notes/week04-comparing-groups.qmd) — conditional proportions, group differences, choosing the right display |
-| 5 | Association | [Week 5 notes](notes/week05-association.qmd) — scatterplots, correlation as a descriptive number, the linear-only caveat, association vs causation |
-| 6 | Confounding and multivariable thinking | [Week 6 notes](notes/week06-confounding.qmd) — confounders, stratification, Simpson's paradox, *alone* vs *after accounting for* |
-| 7 | First-half synthesis | [Week 7 notes](notes/week07-synthesis-midterm.qmd) — Weeks 1–6 gathered into a six-step routine for reading any study from question to conclusion, worked end to end on two illustrative studies and carried to a third |
-| 8 | Simple regression | [Week 8 notes](notes/week08-simple-regression.qmd) — the least-squares line, slope and intercept in context, residuals and the residual-plot reading, *R²*, extrapolation, influential cases, and reading regression output |
-| 9 | Multiple / logistic regression interpretation | [Week 9 notes](notes/week09-multiple-logistic-regression.qmd) — adding predictors; the *holding constant* coefficient reading; adjusted vs unadjusted slopes; indicator variables; probability, odds, and log odds; logistic coefficients as odds ratios; predicted probabilities; odds ratios vs risk ratios |
-| 10 | Probability as risk and diagnosis | [Week 10 notes](notes/week10-probability-risk-diagnosis.qmd) — probability as risk; conditional probability and P(A \| B) vs P(B \| A); diagnostic two-way tables; sensitivity, specificity, predictive values; false positives/negatives; base-rate effects |
-| 11 | Simulation-based inference | [Week 11 notes](notes/week11-simulation-based-inference.qmd) — randomization tests, the null distribution, simulated p-values as evidence, bootstrap distributions, percentile confidence intervals, and reading StatKey-style output |
-| 12 | Classical hypothesis testing | [Week 12 notes](notes/week12-classical-hypothesis-testing.qmd) — null and alternative hypotheses, the standard error and the *z* statistic, p-values and 95% confidence intervals for one and two proportions and for a mean, Type I/II errors with significance level and power, and statistical vs practical significance |
-| 13 | Categorical outcomes | [Week 13 notes](notes/week13-categorical-outcomes.qmd) — counts, proportions, and rates; reading a two-way table with the right conditional proportions; a confidence interval for a difference in proportions; expected counts under independence and the chi-square statistic with its p-value; and association versus causation |
-| 14 | Meta-analysis and forest plots | [Week 14 notes](notes/week14-meta-analysis-forest-plots.qmd) — how do studies become evidence? Effect sizes with confidence intervals; reading a forest plot (each study's estimate and confidence interval, the line of no effect, square size as weight, and the pooled diamond); inverse-variance pooling; heterogeneity and random effects; publication bias and funnel plots; and a responsible conclusion. The studies are hypothetical |
-| 15 | Final review | [Week 15 notes](notes/week15-final-review.qmd) — what claim can we responsibly make? The whole course as one chain of reasoning from question to conclusion, worked on two studies and a screening test, with the course's common misreadings gathered in one place |
+## Week-by-week plan
+
+Each row links to that week's main reading on this site. All fifteen weekly note
+pages are live and updated for Spring 2027.
+
+| Wk | Dates (2027) | Topic | Notes & Milestones |
+|---:|---|---|---|
+| 1 | Jan 19–22 | Data, evidence, and statistics | [Week 1 notes](notes/week01-data-evidence.qmd) — cases, variables, comparisons, and descriptive vs. predictive vs. causal questions *(MWF compressed W/F week)* |
+| 2 | Jan 25–29 | Study design, bias, and causality | [Week 2 notes](notes/week02-study-design.qmd) — populations and samples, observational studies vs. experiments, scope of inference, and **introducing causal diagrams** (seeing vs. doing) |
+| 3 | Feb 1–5 | One-variable summaries | [Week 3 notes](notes/week03-one-variable-summaries.qmd) — center, spread, shape, dot plots, histograms, box plots, the 1.5 × IQR rule, and the normal model (68–95 rule) |
+| 4 | Feb 8–12 | Comparing groups | [Week 4 notes](notes/week04-comparing-groups.qmd) — side-by-side displays, conditional proportions, risk difference vs. relative risk, and observed difference vs. causal effect |
+| 5 | Feb 15–19 | Association | [Week 5 notes](notes/week05-association.qmd) — scatterplots, correlation, linear-only caveats, and **three reasons an association arises** (cause, common cause, selection) |
+| 6 | Feb 22–26 | Confounders, mediators, and colliders | [Week 6 notes](notes/week06-confounding.qmd) — using causal diagrams to decide what to adjust for and what to leave alone, stratification, Simpson's paradox, and selection bias |
+| 7 | Mar 1–5 | First-half synthesis and midterm | [Week 7 notes](notes/week07-synthesis-midterm.qmd) — Weeks 1–6 gathered into a six-step study-reading routine with causal diagrams · **Midterm exam Thu Mar 4 (TR) / Fri Mar 5 (MWF)** |
+| 8 | Mar 8–12 | Simple regression | [Week 8 notes](notes/week08-simple-regression.qmd) — least-squares line, slope and intercept in context, residuals, *R²*, extrapolation, influential cases, and reading output |
+| 9 | Mar 15–19 | Multiple and logistic regression interpretation | [Week 9 notes](notes/week09-multiple-logistic-regression.qmd) — adjusted vs. unadjusted slopes, indicator variables, probability/odds/log odds, odds ratios, and predicted probabilities *(drop deadline Tue Mar 16)* |
+| — | Mar 21–27 | **Spring break** | *No classes* |
+| 10 | Mar 29 – Apr 2 | Probability as risk and diagnosis | [Week 10 notes](notes/week10-probability-risk-diagnosis.qmd) — conditional probability, diagnostic two-way tables, sensitivity, specificity, predictive values, and base-rate effects *(TR quiz Tue Apr 6)* |
+| 11 | Apr 5–9 | Simulation-based inference | [Week 11 notes](notes/week11-simulation-based-inference.qmd) — randomization tests, null distributions, simulated p-values, bootstrap percentile intervals, and reading StatKey output *(TR quiz Tue Apr 13)* |
+| 12 | Apr 12–16 | Classical hypothesis testing | [Week 12 notes](notes/week12-classical-hypothesis-testing.qmd) — null and alternative hypotheses, standard error, *z* and *t* statistics, p-values, 95% confidence intervals, Type I/II errors, power, and statistical vs. practical significance |
+| 13 | Apr 19–23 | Categorical outcomes | [Week 13 notes](notes/week13-categorical-outcomes.qmd) — counts, proportions, rates, two-way tables, difference-in-proportions intervals, expected counts, and chi-square tests |
+| 14 | Apr 26–30 | Meta-analysis and forest plots | [Week 14 notes](notes/week14-meta-analysis-forest-plots.qmd) — effect sizes with confidence intervals, reading forest plots, inverse-variance weighting, heterogeneity, publication bias, and course project work |
+| 15 | Apr 29 / May 3 | Final review | [Week 15 notes](notes/week15-final-review.qmd) — the whole course as one reasoning chain from question to conclusion, common misreadings gathered in one place *(TR part of Thu Apr 29 last class; MWF Mon May 3 last class)* |
+| — | May 7 / May 11 | **Final exam** | Sec 01: Fri May 7 (8:00–10:00 AM) · Sec 02: Tue May 11 (8:00–10:00 AM) · Sec 03: Tue May 11 (10:30 AM–12:30 PM) |
 
 ## How to use this schedule
 
-- **Read by row.** Each row gives the week's topic and links to its
-  weekly notes page. All fifteen weeks are live.
-- **Read ahead, then back.** The topics are cumulative: each week assumes
-  the one before it, and Weeks 7 and 15 are deliberate synthesis points
-  that gather what came earlier.
-- **Weeks, not dates.** This map is deliberately generic, so it describes
-  the sequence of ideas rather than one term's calendar.
-
-Section details and dates are set in the learning management system (LMS)
-and the official institutional syllabus. See the
-[Syllabus](syllabus.qmd) page for what this site does and does not cover.
+- **Read ahead, then return.** Read the week's note page before class, then
+  revisit the worked examples and self-check questions before Friday/Thursday
+  quizzes.
+- **Cumulative spine.** Each unit builds on the ones before it; Weeks 7 and 15
+  are deliberate synthesis points before the midterm and final.
+- **Official deadlines.** Homework and project materials, exact due dates, and
+  submissions live in Blackboard Ultra. See [Syllabus](syllabus.qmd) for course
+  policies and assessment weights.

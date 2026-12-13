@@ -1,6 +1,6 @@
 ---
 title: "Week 10 — Probability as risk and diagnosis"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 10 (Oct 26–30, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 10 (Mar 29 – Apr 2, 2027)"
 format:
   html:
     toc: true
@@ -8,7 +8,7 @@ format:
     number-sections: false
 ---
 
-This week is about the numbers used to describe chance in health and everyday life: the risk of an illness, the benefit of a treatment, and the meaning of a test result. The main tool is simple: turn every claim into counts of people.
+This unit is about the numbers used to describe chance in health and everyday life: the risk of an illness, the benefit of a treatment, and the meaning of a test result. The main tool is simple: turn every claim into counts of people.
 
 ## Warm-up: what does a positive screening test tell you?
 
@@ -22,7 +22,7 @@ A news story says a food raises the risk of an illness by 20%. A doctor says a m
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - explain a probability as a long-run relative frequency, and say what it does not promise about a short run;
 - compute complements, "and", "or" and conditional probabilities from a two-way table, and explain why $P(A \mid B)$ and $P(B \mid A)$ usually differ;
@@ -108,7 +108,7 @@ For one of these adults chosen at random, find the probability of illness, of no
 
 ![The same two-way table conditioned two ways: illness given flu-shot status, and flu-shot status given illness](../assets/figures/week-10/flu-shot-conditional-bars.svg){fig-alt="Two bar panels from a hypothetical survey of 800 adults. Left: 10% of the flu-shot group (48 of 480) and 20% of the no-shot group (64 of 320) were ill. Right: of the 112 ill, 43% had a flu shot and 57% did not."}
 
-**Conclusion in context.** In this hypothetical survey, 14% of the adults were ill: 10% of those with a flu shot and 20% of those without, twice as high. Yet 43% of the ill adults had a flu shot. That is no contradiction: 60% of the whole group had a flu shot, so that group contributes many people to both columns. Steps 5 and 6 use the same 48 people but different denominators, 480 and 112. Because $P(\text{ill} \mid \text{shot}) = 0.10$ differs from $P(\text{ill}) = 0.14$, illness and flu-shot status are not independent here. The survey is observational, so this is an association, not proof that the shot prevented illness: people who choose flu shots may differ in age, habits or contact with sick people, the confounding problem from [Week 6](week06-confounding.qmd).
+**Conclusion in context.** In this hypothetical survey, 14% of the adults were ill: 10% of those with a flu shot and 20% of those without, twice as high. Yet 43% of the ill adults had a flu shot. That is no contradiction: 60% of the whole group had a flu shot, so that group contributes many people to both columns. Steps 5 and 6 use the same 48 people but different denominators, 480 and 112. Because $P(\text{ill} \mid \text{shot}) = 0.10$ differs from $P(\text{ill}) = 0.14$, illness and flu-shot status are not independent here. The survey is observational, so this is an association, not proof that the shot prevented illness: people who choose flu shots may differ in age, habits or contact with sick people, the confounding problem from [Unit 6](week06-confounding.qmd).
 
 ## Describing risk: absolute risk, relative risk, and number needed to treat
 
@@ -128,7 +128,7 @@ A value of 1 means no difference; below 1 means lower risk in the treated or exp
 
 A relative risk hides the starting level. If a hypothetical side effect rises from 1 in 10,000 people to 2 in 10,000, a headline can truthfully say the drug "doubles the risk" (a relative risk of 2), yet the risk difference is 1 in 10,000, which is 0.01 percentage point. Relative changes make bigger numbers and more dramatic headlines, so whenever you see one, ask: relative to what baseline?
 
-The logistic regression output in Week 9 reported odds ratios, not relative risks. The two are close for rare events and can differ noticeably for common ones; Worked example 2 compares them.
+The logistic regression output in Unit 9 reported odds ratios, not relative risks. The two are close for rare events and can differ noticeably for common ones; Worked example 2 compares them.
 
 ### Number needed to treat
 
@@ -160,7 +160,7 @@ A risk difference of 0.010 gives $\text{NNT} = 1/0.010 = 100$: on average, 100 p
 
 ![Same relative risk, different absolute benefit: a hypothetical medication in moderate-risk and higher-risk adults](../assets/figures/week-10/risk-absolute-relative-bars.svg){fig-alt="Bar chart of hypothetical 5-year heart attack risk. Moderate-risk adults: 4.0% on placebo, 3.0% on medication. Higher-risk adults: 20.0% and 15.0%. Relative risk is 0.75 in both; numbers needed to treat are 100 and 20."}
 
-**Conclusion in context.** The headline is accurate but incomplete. For moderate-risk adults in this hypothetical trial, the medication lowered the 5-year risk of a heart attack from 4 in 100 to 3 in 100; about 100 people would need to take it for 5 years to prevent one heart attack. If the same 25% relative reduction held for higher-risk adults (Step 6), it would prevent about 5 heart attacks per 100 people treated, and about 20 would need treatment to prevent one; the trial itself studied only moderate-risk adults. The trial randomly assigned the medication ([Week 2](week02-study-design.qmd)), and with 10,000 people per group a difference this large is unlikely to be due to chance alone (Weeks 11 and 12 show how to check), so it supports a causal effect for people like those studied. Whether the medication is worth taking also depends on side effects and cost, which everyone who takes it bears.
+**Conclusion in context.** The headline is accurate but incomplete. For moderate-risk adults in this hypothetical trial, the medication lowered the 5-year risk of a heart attack from 4 in 100 to 3 in 100; about 100 people would need to take it for 5 years to prevent one heart attack. If the same 25% relative reduction held for higher-risk adults (Step 6), it would prevent about 5 heart attacks per 100 people treated, and about 20 would need treatment to prevent one; the trial itself studied only moderate-risk adults. The trial randomly assigned the medication ([Unit 2](week02-study-design.qmd)), and with 10,000 people per group a difference this large is unlikely to be due to chance alone (Units 11 and 12 show how to check), so it supports a causal effect for people like those studied. Whether the medication is worth taking also depends on side effects and cost, which everyone who takes it bears.
 
 ## Diagnostic tests: sensitivity, specificity, and base rates
 
@@ -280,11 +280,11 @@ A related trap is the word "accurate". The warm-up test gives the right result f
 
 ## Read further on probability and risk
 
-- [Introductory Statistics for the Life and Biomedical Sciences](https://www.openintro.org/book/biostat/) (Vu and Harrington, OpenIntro, free), chapter 2, Probability: probability rules and conditional probability with biomedical examples. Optional; it goes further than this page.
+- [Introductory Statistics for the Life and Biomedical Sciences](https://www.openintro.org/book/biostat/) (Vu and Harrington, OpenIntro, free), chapter 2, Probability: probability rules and conditional probability with biomedical examples. Optional; it goes further than this unit.
 - [Introduction to Modern Statistics, chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) (Çetinkaya-Rundel and Hardin, OpenIntro, free): two-way tables (called contingency tables there), row and column proportions, and graphs for two categorical variables. The book shows R code in places; skip the code and read the output and explanation.
 
 ## Where this goes next
 
-This week treated probability as what happens over many repetitions. [Week 11: Simulation-based inference](week11-simulation-based-inference.qmd) builds on exactly that idea: to judge whether a difference between two groups could be due to chance alone, you will simulate many repetitions of a study in which only chance is at work and see how often a result as extreme as the real one appears. [Week 13: Categorical outcomes](week13-categorical-outcomes.qmd) later returns to rates and proportions in two-way tables.
+This unit treated probability as what happens over many repetitions. [Unit 11: Simulation-based inference](week11-simulation-based-inference.qmd) builds on exactly that idea: to judge whether a difference between two groups could be due to chance alone, you will simulate many repetitions of a study in which only chance is at work and see how often a result as extreme as the real one appears. [Unit 13: Categorical outcomes](week13-categorical-outcomes.qmd) later returns to rates and proportions in two-way tables.
 
-Looking back, [Week 9: Multiple and logistic regression interpretation](week09-multiple-logistic-regression.qmd) reported odds ratios, which this week connected to relative risk. See the [notes overview](index.qmd) for all weeks and the [course schedule](../schedule.qmd) for the order of the weeks.
+Looking back, [Unit 9: Multiple and logistic regression interpretation](week09-multiple-logistic-regression.qmd) reported odds ratios, which this unit connected to relative risk. See the [notes overview](index.qmd) for all units and the [course schedule](../schedule.qmd) for the order of the units.

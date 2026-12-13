@@ -1,6 +1,6 @@
 ---
 title: "Week 14 — Meta-analysis and forest plots"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 14 (Nov 30 – Dec 4, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 14 (Apr 26–30, 2027)"
 format:
   html:
     toc: true
@@ -18,21 +18,38 @@ Three hypothetical randomized trials tested the same low-sodium diet program aga
 
 Before reading on, take a minute with two questions. Does the program lower blood pressure, and by roughly how much? Does Trial C's headline cancel out the other two?
 
-This week gives you a principled way to settle questions like these: put all the results on one picture, give each study a say that matches its precision, and read off a combined estimate with its own interval. We return to these three trials in Worked example 1.
+This unit gives you a principled way to settle questions like these: put all the results on one picture, give each study a say that matches its precision, and read off a combined estimate with its own interval. We return to these three trials in Worked example 1.
 
 ## Why one study is rarely enough
 
-Every study is one sample. Weeks 11 and 12 showed that a statistic varies from sample to sample, so two honest, well-run studies of the same question can report noticeably different numbers. A small study has a wide confidence interval: it can miss a real but modest effect, or overstate one by chance. Studies also differ in who enrolled, how the treatment was delivered and how the outcome was measured.
+Every study is one sample. Units 11 and 12 showed that a statistic varies from sample to sample, so two honest, well-run studies of the same question can report noticeably different numbers. A small study has a wide confidence interval: it can miss a real but modest effect, or overstate one by chance. Studies also differ in who enrolled, how the treatment was delivered and how the outcome was measured.
 
 So when a clinic decides which treatment to offer, or a city decides which program to fund, the best evidence is usually not one study but a **systematic review**: a planned search for every study on a question, with rules written in advance about which studies count. When the studies measure similar outcomes, a **meta-analysis** combines their results into one pooled estimate. The standard picture of a meta-analysis is the **forest plot**.
 
-Forest plots are so central to evidence-based health care that Cochrane, an international network that produces systematic reviews of health research, uses a simplified one as its logo. The logo summarizes randomized trials of a short course of corticosteroid drugs given to pregnant women expected to give birth too early. Several of the individual trials were too small to be convincing on their own; combined, they showed a clear reduction in deaths among the premature babies. Reading that kind of picture, and saying responsibly what a body of evidence supports, is this week's goal.
+Forest plots are so central to evidence-based health care that Cochrane, an international network that produces systematic reviews of health research, uses a simplified one as its logo. The logo summarizes randomized trials of a short course of corticosteroid drugs given to pregnant women expected to give birth too early. Several of the individual trials were too small to be convincing on their own; combined, they showed a clear reduction in deaths among the premature babies. Reading that kind of picture, and saying responsibly what a body of evidence supports, is this unit's goal.
+
+### How many significant results are real?
+
+There is a second reason not to lean on one study, and it takes only the counting of [Unit 10](week10-probability-risk-diagnosis.qmd). Suppose researchers test 1,000 treatments, of which 100 really work (all numbers hypothetical). Each study uses $\alpha = 0.05$ and has power 0.80 to detect a treatment that works.
+
+| | Significant result | Not significant | Total |
+|---|---|---|---|
+| Treatment works | 80 | 20 | 100 |
+| Treatment does nothing | 45 | 855 | 900 |
+| Total | 125 | 875 | 1,000 |
+
+Of the 100 treatments that work, power sends 80 to a significant result. Of the 900 that do nothing, $\alpha$ sends 5%, or 45, to a significant result as well. So 125 studies report a significant result, and 80 of them, 64%, are about a treatment that works. More than a third of the significant results are false alarms, although every study used $\alpha = 0.05$ correctly.
+
+Small studies make it worse. With power 0.20, only 20 of the 100 treatments that work are detected, the same 45 false alarms appear, and just 20 of the 65 significant results, about 31%, are real.
+
+This is the screening test of Unit 10 again: $\alpha$ plays the part of the false-positive rate, power the part of sensitivity, and the share of tested ideas that are true is the base rate. So a p-value alone cannot say how likely a significant finding is to be real. That depends on how plausible the idea was beforehand and on the size of the study, which is why a surprising result from one small study deserves a second study before it deserves belief.
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - explain why a collection of studies usually tells you more than any single study;
+- explain, by counting studies, why a statistically significant result can still be a false alarm;
 - read an effect size with its 95% confidence interval, for a difference in means and for a risk ratio, and say whether it is compatible with no effect;
 - read a forest plot: the squares, the horizontal lines, the line of no effect and the pooled diamond;
 - explain inverse-variance weighting in words, and compute a fixed-effect pooled estimate, its SE and its 95% confidence interval from a few studies;
@@ -60,11 +77,11 @@ By the end of this week you can:
 
 ## Effect sizes with confidence intervals
 
-A meta-analysis does not combine headlines or p-values. It combines **effect sizes**, each reported with a measure of its uncertainty. This week uses two effect sizes you have already met.
+A meta-analysis does not combine headlines or p-values. It combines **effect sizes**, each reported with a measure of its uncertainty. This unit uses two effect sizes you have already met.
 
 ### Difference in means: no effect is zero
 
-When the response variable is quantitative, such as blood pressure, a study can report the difference in sample means, $\bar{x}_{\text{program}} - \bar{x}_{\text{usual}}$, and its standard error. Using the normal model from Week 12, an approximate 95% confidence interval is
+When the response variable is quantitative, such as blood pressure, a study can report the difference in sample means, $\bar{x}_{\text{program}} - \bar{x}_{\text{usual}}$, and its standard error. Using the normal model from Unit 12, an approximate 95% confidence interval is
 
 $$\text{estimate} \pm 1.96 \times \text{SE}.$$
 
@@ -82,7 +99,7 @@ Ratios are lopsided on an ordinary number line. Halving a risk (RR of 0.5) moves
 
 ![Two effect sizes and their lines of no effect](../assets/figures/week-14/effect-size-scales.svg){fig-alt="Top: trial A, difference −5.5 mmHg, 95% CI −9.42 to −1.58, lies below 0 (no effect); trial C, −3.5, CI −7.42 to 0.42, crosses 0. Bottom: on a log axis 0.5 and 2 are equally far from 1; fall-prevention trial 1 has RR 0.60, CI 0.27 to 1.31."}
 
-In the top panel, Trial A's interval lies entirely below 0, while Trial C's crosses it. In the bottom panel, the row labeled Fall trial 1 shows Trial 1, the smallest of four hypothetical fall-prevention trials used later on this page (9 of 120 program participants and 15 of 120 usual-care participants had a medically treated fall), with RR 0.60 and 95% CI 0.27 to 1.31. Its interval looks lopsided in ordinary units (it reaches 0.33 below the estimate of 0.60 but 0.71 above it), yet it is symmetric on the log axis.
+In the top panel, Trial A's interval lies entirely below 0, while Trial C's crosses it. In the bottom panel, the row labeled Fall trial 1 shows Trial 1, the smallest of four hypothetical fall-prevention trials used later in this unit (9 of 120 program participants and 15 of 120 usual-care participants had a medically treated fall), with RR 0.60 and 95% CI 0.27 to 1.31. Its interval looks lopsided in ordinary units (it reaches 0.33 below the estimate of 0.60 but 0.71 above it), yet it is symmetric on the log axis.
 
 ## Reading a forest plot
 
@@ -224,7 +241,7 @@ In the right panel, the random-effects estimate is $-4.1$ mmHg with a 95% confid
 
 ## Missing studies: publication bias and funnel plots
 
-A meta-analysis can only combine the studies it can find. **Publication bias** arises when studies with striking, statistically significant results are more likely to be published, and published sooner and more visibly, than studies that found little. When small studies with unexciting results stay in file drawers, the published record overstates the effect, and pooling it gives a precise-looking but biased result.
+A meta-analysis can only combine the studies it can find. **Publication bias** arises when studies with striking, statistically significant results are more likely to be published, and published sooner and more visibly, than studies that found little. When small studies with unexciting results stay in file drawers, the published record overstates the effect, and pooling it gives a precise-looking but biased result. This is the selection problem of [Unit 2](week02-study-design.qmd) and [Unit 5](week05-association.qmd), among studies in place of people: the studies you can read were chosen partly by what they found.
 
 A **funnel plot** is a scatterplot with one dot per study: the estimate on the horizontal axis and the SE on the vertical axis, drawn with the most precise studies at the top. Large studies land near the true effect; small studies scatter widely near the bottom. Without bias the cloud is roughly symmetric, like an upside-down funnel. With publication bias, one lower corner is thin or empty.
 
@@ -302,4 +319,4 @@ The IMS book shows R code in places; you can skip the code and read the output a
 
 ## Where this goes next
 
-This week drew on ideas from across the course: study design ([Week 2](week02-study-design.qmd)), confidence intervals and standard errors ([Week 11](week11-simulation-based-inference.qmd) and [Week 12](week12-classical-hypothesis-testing.qmd)), and comparing proportions between groups ([Week 13: Categorical outcomes](week13-categorical-outcomes.qmd)). Next, [Week 15: Final review](week15-final-review.qmd) brings the whole course together, and reading a forest plot is a good way to practice confidence intervals, study design and group comparisons together. See the [notes overview](index.qmd) for every week and the [course schedule](../schedule.qmd) for the order of the weeks.
+This unit drew on ideas from across the course: study design ([Unit 2](week02-study-design.qmd)), confidence intervals and standard errors ([Unit 11](week11-simulation-based-inference.qmd) and [Unit 12](week12-classical-hypothesis-testing.qmd)), and comparing proportions between groups ([Unit 13: Categorical outcomes](week13-categorical-outcomes.qmd)). Next, [Unit 15: Final review](week15-final-review.qmd) brings the whole course together, and reading a forest plot is a good way to practice confidence intervals, study design and group comparisons together. See the [notes overview](index.qmd) for every unit and the [course schedule](../schedule.qmd) for the order of the units.

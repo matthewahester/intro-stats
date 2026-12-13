@@ -1,6 +1,6 @@
 ---
 title: "Week 13 — Categorical outcomes"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 13 (Nov 16–20, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 13 (Apr 19–23, 2027)"
 format:
   html:
     toc: true
@@ -16,19 +16,19 @@ Keep your first guess in mind. A count on its own cannot tell you about risk; yo
 
 ## Why categorical outcomes need their own tools
 
-Many outcomes that matter in health and public policy are not measurements on a number line. A patient was vaccinated or was not. A surgery ended with a complication or without one. A resident supports a proposal, opposes it, or is unsure. For categorical outcomes like these, the mean and standard deviation do not apply directly. Instead you count how many cases fall in each category and turn the counts into proportions.
+Many outcomes that matter in health, biology and public policy are not measurements on a number line. A patient was vaccinated or was not. A surgery ended with a complication or without one. A pea seed is round or wrinkled. A resident supports a proposal, opposes it, or is unsure. For categorical outcomes like these, the mean and standard deviation do not apply directly. Instead you count how many cases fall in each category and turn the counts into proportions.
 
-Categorical outcomes are also where many public claims go wrong. Stories compare raw counts across places of very different sizes, quote a percentage without saying "a percent of whom?", or call a survey result "significant" as if that settled how large the difference is. This week gives you a tool for each situation: rates on a common scale, two-way tables read with the right conditional proportions, a confidence interval for the difference between two proportions, and the chi-square test for association. It draws on comparing groups ([Week 4](week04-comparing-groups.qmd)), confounding ([Week 6](week06-confounding.qmd)), risk ([Week 10](week10-probability-risk-diagnosis.qmd)) and the inference ideas of Weeks 11 and 12.
+You have been doing that since [Unit 4](week04-comparing-groups.qmd): two-way tables, conditional proportions, risk differences and relative risks. [Unit 12](week12-classical-hypothesis-testing.qmd) then tested one proportion and compared two. This unit adds what is still missing. Rates put places of very different sizes on a common scale. The chi-square test handles a table of any size, where the tests of Unit 12 handle only two groups and a yes-or-no response. And the same statistic checks counts against the proportions a theory predicts, the test a genetics lab uses. The unit also draws on confounding ([Unit 6](week06-confounding.qmd)) and risk ([Unit 10](week10-probability-risk-diagnosis.qmd)).
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - turn counts into proportions and into rates per 1,000 or per 100,000, and explain when a rate is the fair comparison;
-- read a two-way table and choose the row or column conditional proportions that match the question;
-- read a segmented bar chart and describe an association between two categorical variables;
-- estimate the difference between two proportions with a 95% confidence interval and interpret it in context;
-- compute expected counts, the chi-square statistic and its degrees of freedom, and read a p-value from software output;
+- read a two-way table with the conditional proportions that match the question, and say what independence would look like;
+- compute expected counts, the chi-square statistic and its degrees of freedom for a two-way table, and read a p-value from software output;
+- explain why, for a table with two rows and two columns, the chi-square test and the z test of Unit 12 are the same test, and report the size of the difference with an interval;
+- test whether the counts in several categories fit the proportions a theory predicts;
 - explain what a significant chi-square result does and does not show.
 
 ## Words to know this week
@@ -37,13 +37,15 @@ By the end of this week you can:
 |---|---|
 | Proportion | The count in one category divided by the total count, a number from 0 to 1 (often written as a percent). A sample proportion is written $\hat{p}$. |
 | Rate | A count divided by the size of its group, stated per a fixed base such as per 1,000 or per 100,000 people, usually over a stated period such as one year. |
+| Incidence | The new cases of a condition in a group during a stated period, as a proportion of the group or per a fixed base. Prevalence ([Unit 10](week10-probability-risk-diagnosis.qmd)) instead counts everyone who has the condition at one time. |
 | Two-way table | A table of counts that classifies each case by two categorical variables at once (also called a contingency table). |
 | Conditional proportion | A proportion computed within one row or one column of a two-way table. |
 | Segmented bar chart | One bar per group, each stretched to 100% and divided into segments for the categories of the response variable. |
 | Independence | Two categorical variables are independent when the distribution of one is the same in every category of the other. |
 | Expected count | The count a cell would have, on average, if the two variables were independent. |
 | Chi-square statistic | A single number, written $X^2$, measuring how far the observed counts are from the expected counts. |
-| Degrees of freedom (df) | For a two-way table, (rows − 1) × (columns − 1); it picks out which chi-square distribution to use. |
+| Degrees of freedom (df) | For a two-way table, (rows − 1) × (columns − 1); it picks out which chi-square distribution to use. For a goodness-of-fit test, the number of categories minus 1. |
+| Goodness-of-fit test | A chi-square test of whether the counts in the categories of one variable match the proportions a theory predicts. |
 
 ## Counts, proportions and rates
 
@@ -55,7 +57,7 @@ If 45 of Dogwood County's 30,000 residents reported the illness, the proportion 
 
 $$\frac{45}{30{,}000} = 0.0015,$$
 
-or 0.15%. Proportions let you compare groups of different sizes, because each group is measured against its own total. Always ask "a proportion of whom?" The denominator defines what the number means: "15% of patients had a complication" is a different claim when the 15% is of all patients than when it is of patients over 65.
+or 0.15%. As in [Unit 4](week04-comparing-groups.qmd), a proportion measures each group against its own total, so always ask "a proportion of whom?"
 
 ### Rates put groups of different sizes on a common scale
 
@@ -74,13 +76,13 @@ For Dogwood County, $0.0015 \times 100{,}000 = 150$ cases per 100,000 residents 
 
 ![Case counts and rates per 100,000 for four hypothetical counties](../assets/figures/week-13/county-rates-common-scale.svg){fig-alt="Two bar panels for four hypothetical counties. Counts: Alder 480, Birch 220, Cedar 81, Dogwood 45. Rates per 100,000: Alder 40, Birch 55, Cedar 90, Dogwood 150. The order reverses."}
 
-Back to the warm-up. Alder County has more than ten times as many cases as Dogwood (480 against 45), but Dogwood's rate is $150 / 40 = 3.75$ times Alder's. Ranked by counts, the four counties run one way; ranked by rates, they run exactly the other way. Counts describe the size of the problem for a health department (how many people need care). Rates describe the risk to an individual resident. A ratio of two such rates, like 3.75, is called a relative risk.
+Back to the warm-up. Alder County has more than ten times as many cases as Dogwood (480 against 45), but Dogwood's rate is $150 / 40 = 3.75$ times Alder's. Ranked by counts, the four counties run one way; ranked by rates, they run exactly the other way. Counts describe the size of the problem for a health department (how many people need care). Rates describe the risk to an individual resident. Each of these rates counts the new cases in one year, which epidemiologists call an **incidence**. A ratio of two such rates, like 3.75, is called a relative risk.
 
-Two cautions. First, epidemiologists sometimes reserve "rate" for events per unit of person-time (for example, infections per 1,000 patient-days); in this course a rate is a count divided by group size, stated per a fixed base. Second, a rate removes differences in size, not other differences. If Dogwood has an older population, or more residents who work outdoors, its higher rate may partly reflect that. This is the confounding story from [Week 6](week06-confounding.qmd), and it is why public-health reports often give age-adjusted rates.
+Two cautions. First, epidemiologists sometimes reserve "rate" for events per unit of person-time (for example, infections per 1,000 patient-days); in this course a rate is a count divided by group size, stated per a fixed base. Second, a rate removes differences in size, not other differences. If Dogwood has an older population, or more residents who work outdoors, its higher rate may partly reflect that. This is the confounding story from [Unit 6](week06-confounding.qmd), and it is why public-health reports often give age-adjusted rates.
 
-## Two-way tables and conditional proportions
+## Two-way tables: a short recap
 
-When each case is classified by two categorical variables, the counts go in a two-way table. Here is a hypothetical random sample of 500 adults from one city. Each reported their usual level of physical activity (the explanatory variable) and whether they usually sleep well (the response variable).
+[Unit 4](week04-comparing-groups.qmd) introduced the two-way table, and this unit's test is built on one. Here is the table used below: a hypothetical random sample of 500 adults from one city, each of whom reported their usual level of physical activity (the explanatory variable) and whether they usually sleep well (the response variable).
 
 | Activity level | Good sleep | Poor sleep | Row total |
 |---|---|---|---|
@@ -89,84 +91,19 @@ When each case is classified by two categorical variables, the counts go in a tw
 | High | 91 | 49 | 140 |
 | Column total | 279 | 221 | 500 |
 
-The six inner numbers are **cell** counts, and every adult appears in exactly one cell. The row and column totals are the **marginal totals**; 500 is the grand total.
+The six inner numbers are **cell** counts, the row and column totals are the **marginal totals**, and 500 is the grand total. Three reminders from Unit 4:
 
-### Row proportions match the usual question
-
-Raw counts are hard to compare when groups differ in size. More moderate-activity adults sleep well (116) than high-activity adults (91), but there were more moderate-activity adults to begin with. To compare fairly, divide each count by its group's total.
-
-**Row proportions** divide by the row total. Among low-activity adults, $72/160 = 0.45$ report good sleep; among moderate-activity adults, $116/200 = 0.58$; among high-activity adults, $91/140 = 0.65$. These tell you how common good sleep is at each activity level, the natural comparison when activity is the explanatory variable.
-
-**Column proportions** divide by the column total. Among the 279 good sleepers, $72/279 \approx 0.258$ are low-activity, $116/279 \approx 0.416$ moderate and $91/279 \approx 0.326$ high. These describe the activity levels of people who sleep well, a different question. The arithmetic is fine either way; only one set matches the comparison you want.
-
-::: {.callout-tip}
-**Which total do I divide by?** The total of the group you are comparing. If the question says "among low-activity adults," divide by the low-activity total. A helpful habit: put the explanatory variable in the rows and compute proportions within rows. The overall proportion with good sleep, $279/500 = 0.558$, ignores activity altogether; it is a marginal proportion.
-:::
-
-### Picturing a two-way table with a segmented bar chart
-
-A segmented bar chart draws one bar per group, stretches every bar to 100%, and splits it by the response categories. Because every bar has the same height, you compare segments directly, whatever the group sizes.
+- **Compare proportions, not counts.** Divide each count by its row total: $72/160 = 0.45$ of the low-activity adults report good sleep, $116/200 = 0.58$ of the moderate-activity adults and $91/140 = 0.65$ of the high-activity adults. These row proportions fit the question when activity is the explanatory variable. Dividing by the column totals fits a different question: what share of the good sleepers are highly active?
+- **The margin is the benchmark.** Overall, $279/500 = 0.558$ of the adults report good sleep, whatever their activity.
+- **Independence has a picture.** In a segmented bar chart, if the two variables were **independent**, every bar would be split at the overall 55.8%, the dashed line.
 
 ![Sleep quality within each physical activity group, hypothetical survey of 500 adults](../assets/figures/week-13/activity-sleep-segmented-bars.svg){fig-alt="Segmented bars scaled to 100 percent. Good sleep is 45 percent for low activity, 58 percent for moderate and 65 percent for high; a dashed line marks the overall 55.8 percent."}
 
-The good-sleep segment grows from 45% to 58% to 65% as activity rises. If the two variables were **independent**, every bar would be split at the overall 55.8%, the dashed line. The bars depart from that line, so in this sample the variables are associated. Whether differences this large could arise by chance alone is a question for inference, taken up later on this page.
-
-## Comparing two proportions with a confidence interval
-
-With two groups and a two-category response, the natural summary is the difference in proportions, $\hat{p}_1 - \hat{p}_2$: how many percentage points higher one group's proportion is than the other's. Like any statistic, it would change from sample to sample, so we report it with a margin of error.
-
-### The standard error of a difference
-
-For one proportion the standard error is $\sqrt{\hat{p}(1-\hat{p})/n}$. For the difference between two independent groups, the two variances (the quantities under the square root) add:
-
-$$\text{SE} = \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}.$$
-
-They add even though the proportions are subtracted, because each group brings its own sampling variability and subtracting does not cancel it. The confidence interval has the familiar form
-
-$$(\hat{p}_1 - \hat{p}_2) \pm z^\star \times \text{SE},$$
-
-with $z^\star = 1.96$ for 95% confidence. As in earlier weeks, the method captures the true difference $p_1 - p_2$ in about 95% of samples in the long run. An interval entirely above 0 is evidence that group 1's proportion is higher; an interval containing 0 means the data are consistent with no difference.
-
-### Conditions for the normal model
-
-1. **Independence.** Cases are independent within each group, and the groups are independent of each other. Random sampling or random assignment supports this.
-2. **Success-failure condition.** Each group has at least 10 "successes" and at least 10 "failures."
-
-If a group is small or the outcome rare, the normal model can be poor; the simulation methods of [Week 11](week11-simulation-based-inference.qmd) are one alternative.
-
-## Worked example 1: a reminder message and flu vaccination
-
-**Question.** A clinic randomly assigned 1,020 adult patients (hypothetical) to receive a text-message reminder about flu shots (500 patients) or no reminder (520 patients). By the end of the season, 215 patients in the reminder group and 182 in the no-reminder group had been vaccinated. How much did the reminder change the proportion vaccinated? Give a 95% confidence interval.
-
-**Step 1: Variables and comparison.** The explanatory variable is reminder (yes or no); the response is vaccinated (yes or no). Group 1 is the reminder group and group 2 the no-reminder group.
-
-**Step 2: Sample proportions and their difference.**
-
-$$\hat{p}_1 = \frac{215}{500} = 0.43, \qquad \hat{p}_2 = \frac{182}{520} = 0.35, \qquad \hat{p}_1 - \hat{p}_2 = 0.43 - 0.35 = 0.08.$$
-
-In the sample, the reminder group's vaccination proportion was 8 percentage points higher.
-
-**Step 3: Conditions.** Random assignment makes the groups independent, and it is reasonable to treat patients as independent of one another. Successes and failures: 215 vaccinated and $500 - 215 = 285$ not in the reminder group; 182 and $520 - 182 = 338$ in the no-reminder group. All four are at least 10.
-
-**Step 4: Standard error.** Compute each piece, then add and take the square root:
-
-$$\frac{0.43 \times 0.57}{500} = \frac{0.2451}{500} = 0.0004902, \qquad \frac{0.35 \times 0.65}{520} = \frac{0.2275}{520} = 0.0004375,$$
-
-$$\text{SE} = \sqrt{0.0004902 + 0.0004375} = \sqrt{0.0009277} \approx 0.03046.$$
-
-**Step 5: The interval.** The margin of error is $1.96 \times 0.03046 \approx 0.0597$, so the interval runs
-
-$$\text{from } 0.08 - 0.0597 = 0.0203 \text{ to } 0.08 + 0.0597 = 0.1397,$$
-
-about 0.02 to 0.14, or 2 to 14 percentage points. Keep extra decimal places in the middle steps and round only at the end.
-
-![Vaccination proportions and the 95 percent confidence interval for their difference](../assets/figures/week-13/reminder-trial-difference-ci.svg){fig-alt="Top: 43 percent vaccinated with a reminder (215 of 500) and 35 percent without (182 of 520). Bottom: difference 8.0 percentage points, 95 percent interval 2.0 to 14.0, entirely above 0."}
-
-**Conclusion in context.** Using a method that captures the true difference in about 95% of samples, we estimate that a text reminder raises the proportion of patients like these who get a flu shot by between about 2 and 14 percentage points. The whole interval lies above 0, so the data give evidence that the reminder helps. A classical two-sided test of $H_0: p_1 - p_2 = 0$, in the style of [Week 12](week12-classical-hypothesis-testing.qmd), agrees. It uses a pooled proportion in its standard error: the pooled proportion is $397/1{,}020 \approx 0.389$, so $\text{SE} = \sqrt{0.389 \times 0.611 \times (1/500 + 1/520)} \approx 0.0305$ and $z = 0.08 / 0.0305 \approx 2.62$, with a two-sided p-value of about 0.009. Because of random assignment, a causal reading is justified for this clinic's patients, though they are not a random sample of all adults. The interval is also wide: a gain of 2 percentage points and a gain of 14 percentage points would mean quite different things to a clinic deciding whether reminders are worth sending.
+The bars depart from that line, so in this sample the variables are associated. Whether a departure this large could be chance variation alone is the question for the chi-square test.
 
 ## The chi-square idea: how far is the table from independence?
 
-The interval above handles two groups and a yes-or-no response. Many tables are larger. The chi-square test asks one question of any two-way table: are the two variables associated in the population, or could the pattern in the sample be chance variation alone?
+The tests of [Unit 12](week12-classical-hypothesis-testing.qmd) handle two groups and a yes-or-no response. Many tables are larger. The chi-square test asks one question of any two-way table: are the two variables associated in the population, or could the pattern in the sample be chance variation alone?
 
 - $H_0$: the variables are independent; the distribution of the response is the same in every group.
 - $H_A$: the variables are associated; the distribution of the response is not the same in every group.
@@ -206,7 +143,7 @@ Chi-square distributions take only values of 0 or more and are skewed to the rig
 
 The test works on counts, never on percentages or rates: 45% of 20 people and 45% of 2,000 people carry very different amounts of evidence. Software reports the statistic, the degrees of freedom and the p-value, and can list the expected counts.
 
-## Worked example 2: physical activity and sleep quality
+## Worked example 1: physical activity and sleep quality
 
 **Question.** In the hypothetical random sample of 500 adults, is there evidence of an association between physical activity level and sleep quality? Use $\alpha = 0.05$.
 
@@ -256,6 +193,42 @@ With 2 degrees of freedom, only 5% of the distribution lies beyond 5.99, and the
 
 **Conclusion in context.** The p-value, 0.0017, is below $\alpha = 0.05$, so we reject $H_0$. The survey gives strong evidence that sleep quality and physical activity level are associated among adults in this city: 45% of the low-activity group reported good sleep, against 58% of the moderate group and 65% of the high group. If activity and sleep were unrelated, a statistic at least this large would turn up in only about 1.7 of every 1,000 random samples. Because the survey is observational, it does not show that exercise causes better sleep. People with health problems may both exercise less and sleep worse, and age, work schedules or stress could also affect both. The direction could also run the other way: people who sleep poorly may be too tired to exercise.
 
+## Worked example 2: a reminder message and flu vaccination
+
+**Question.** A clinic randomly assigned 1,020 adult patients (hypothetical) to receive a text-message reminder about flu shots (500 patients) or no reminder (520 patients), and recorded who had been vaccinated by the end of the season. Is there evidence that the reminder changes vaccination, and how large is the change?
+
+| Group | Vaccinated | Not vaccinated | Row total |
+|---|---|---|---|
+| Reminder | 215 | 285 | 500 |
+| No reminder | 182 | 338 | 520 |
+| Column total | 397 | 623 | 1,020 |
+
+When both variables have two categories, the chi-square test is not a new test. Do the calculation both ways.
+
+**Step 1: the Unit 12 way.** The sample proportions are $215/500 = 0.43$ and $182/520 = 0.35$, a difference of 0.08. The pooled proportion is $397/1{,}020 \approx 0.389$, so
+
+$$\text{SE} = \sqrt{0.389 \times 0.611 \times \left(\frac{1}{500} + \frac{1}{520}\right)} \approx 0.0305, \qquad z = \frac{0.08}{0.0305} \approx 2.62,$$
+
+with a two-sided p-value of about 0.009.
+
+**Step 2: the chi-square way.** The expected count of vaccinated patients in the reminder group is $500 \times 397/1{,}020 = 194.61$. The other three follow in the same way: 305.39, 202.39 and 317.61. All four are far above 5. Every observed count is 20.39 away from its expected count ($215 - 194.61 = 20.39$), so
+
+$$X^2 = \frac{20.39^2}{194.61} + \frac{20.39^2}{305.39} + \frac{20.39^2}{202.39} + \frac{20.39^2}{317.61} \approx 2.14 + 1.36 + 2.05 + 1.31 = 6.86,$$
+
+with $df = (2 - 1)(2 - 1) = 1$. Software reports a p-value of about 0.009.
+
+**Step 3: compare.** The p-values agree because the two statistics are one number in two forms: $2.62^2 \approx 6.86$. For every table with two rows and two columns, $X^2 = z^2$, and the chi-square test gives the two-sided p-value of the z test. (Some software applies a small continuity correction to tables of this size, which lowers $X^2$ a little, here to about 6.53.) So when an article about two groups reports a chi-square statistic with 1 degree of freedom, read it as you would the z test of [Unit 12](week12-classical-hypothesis-testing.qmd).
+
+**Step 4: the size of the difference.** Neither statistic says how large the difference is. For that, use the interval from Unit 12, in which each group keeps its own proportion in the standard error:
+
+$$\text{SE} = \sqrt{\frac{0.43 \times 0.57}{500} + \frac{0.35 \times 0.65}{520}} \approx 0.0305, \qquad 0.08 \pm 1.96 \times 0.0305, \text{ or about } 0.02 \text{ to } 0.14.$$
+
+The two variances under the square root add even though the proportions are subtracted: each independent group brings its own sampling variability, and subtracting does not cancel it.
+
+![Vaccination proportions and the 95 percent confidence interval for their difference](../assets/figures/week-13/reminder-trial-difference-ci.svg){fig-alt="Top: 43 percent vaccinated with a reminder (215 of 500) and 35 percent without (182 of 520). Bottom: difference 8.0 percentage points, 95 percent interval 2.0 to 14.0, entirely above 0."}
+
+**Conclusion in context.** The data give strong evidence that the reminder changes vaccination (p about 0.009 by either test). Using a method that captures the true difference in about 95% of samples, we estimate that the reminder raises the proportion vaccinated by between about 2 and 14 percentage points for patients like these. Because of random assignment, a causal reading is justified for this clinic's patients, though they are not a random sample of all adults. The interval is also wide: a gain of 2 percentage points and a gain of 14 would mean quite different things to a clinic deciding whether reminders are worth sending.
+
 ## Transfer: age group and support for a bike lane
 
 Now the same reasoning in a public-policy setting, starting from software output. A city surveyed a random sample of 600 residents (hypothetical) about a proposed protected bike lane, recording age group and opinion.
@@ -285,6 +258,38 @@ X-squared = 18.313, df = 4, p-value = 0.0011
 - **Describe the association.** The test does not say what the association looks like; row proportions do. Support is $118/200 = 59\%$ at ages 18 to 34, $110/220 = 50\%$ at 35 to 54, and $72/180 = 40\%$ at 55 and older. Opposition runs the other way: 26%, about 36% and about 47%. The unsure share is about 13% to 15% in every group. The largest contributions to $X^2$ come from the support and oppose cells of the youngest and oldest groups; "oppose, 55 and older" alone contributes $(84 - 64.80)^2 / 64.80 \approx 5.69$ of the 18.31 total.
 - **Conclusion in context.** Among this city's residents, opinion on the bike lane is associated with age: in the sample, younger residents were more likely to support it and older residents more likely to oppose it. The survey cannot say why; age is linked to commuting habits, neighborhood and many other factors.
 
+## A second use of chi-square: do the counts fit a predicted ratio?
+
+So far the expected counts came from the table's own margins. Sometimes a theory supplies them, and the standard example is from genetics. Cross two pea plants that each carry one dominant and one recessive version of two genes, one for seed shape and one for seed color. If the two genes are inherited independently, Mendel's laws predict four kinds of seed in the ratio 9 : 3 : 3 : 1. Suppose a genetics class grows such a cross and classifies 320 seeds (hypothetical counts).
+
+| Seed type | Predicted share | Expected count | Observed count |
+|---|---|---|---|
+| Round, yellow | 9/16 | 180 | 172 |
+| Round, green | 3/16 | 60 | 66 |
+| Wrinkled, yellow | 3/16 | 60 | 59 |
+| Wrinkled, green | 1/16 | 20 | 23 |
+| Total | 1 | 320 | 320 |
+
+Each expected count is the total times the predicted share, such as $320 \times 9/16 = 180$. Observed counts almost never match a prediction exactly. Is this mismatch more than chance would produce?
+
+- $H_0$: the four kinds of seed occur in the proportions 9/16, 3/16, 3/16 and 1/16.
+- $H_A$: at least one proportion differs from the prediction.
+
+The statistic is the same sum as before, with one term for each category:
+
+$$X^2 = \frac{(172 - 180)^2}{180} + \frac{(66 - 60)^2}{60} + \frac{(59 - 60)^2}{60} + \frac{(23 - 20)^2}{20} \approx 0.356 + 0.600 + 0.017 + 0.450 = 1.42.$$
+
+This is a **goodness-of-fit test**. Its degrees of freedom are the number of categories minus 1, here $4 - 1 = 3$: once three counts are known, the total fixes the fourth. The conditions are the same as before: independent cases, and every expected count at least 5 (the smallest here is 20). Software reports:
+
+```
+Chi-square goodness-of-fit test: seed type against 9:3:3:1
+X-squared = 1.422, df = 3, p-value = 0.70
+```
+
+A chi-square distribution with 3 degrees of freedom has mean 3, and 1.42 is below that. The p-value says that if the 9 : 3 : 3 : 1 prediction were true, a mismatch at least this large would turn up in about 70% of crosses of this size. The counts are consistent with Mendel's prediction. As always, that is not proof: they would also be consistent with proportions a little different from it.
+
+A large statistic tells a biologist something too. Two genes that sit close together on one chromosome tend to be inherited together, and then the counts depart from 9 : 3 : 3 : 1 by far more than chance allows. Geneticists use this test to detect such linked genes; practice question 8 has an example.
+
 ## A common misreading: a significant chi-square proves one variable causes the other
 
 The misreading sounds like this: "The chi-square test was significant, so activity level affects sleep." Close relatives are "so the difference is large" and "so every group differs from every other." A small p-value says only that, if the variables were independent, a mismatch at least this large between observed and expected counts would be rare. That is evidence of association. It is not the probability that the variables are independent, and it does not tell you:
@@ -302,17 +307,19 @@ The opposite mistake matters too. A large p-value is not evidence of independenc
 3. In a hypothetical randomized trial, 90 of 300 patients given a new wound dressing developed an infection, compared with 120 of 300 given the standard dressing. Compute the difference in infection proportions (new minus standard) and a 95% confidence interval. Does the interval contain 0? *What to look for:* check the success-failure condition first.
 4. A two-way table has row totals 150 and 250 and column totals 100, 180 and 120 (grand total 400). Under independence, what is the expected count for row 1, column 3? How many degrees of freedom does the chi-square test have?
 5. A hypothetical report on region and vaccination status gives "X-squared = 1.9, df = 3, p-value = 0.59." Write a one-sentence plain-language conclusion. What would be wrong with writing "region and vaccination status are independent"?
-6. A hypothetical survey of 40,000 people (20,000 in each of two regions) finds 51.0% support for a proposal in one region and 50.0% in the other, with X-squared = 4.00, df = 1, p-value = 0.045. Using these numbers, explain how a result can be statistically significant and still unimportant.
+6. A hypothetical survey of 40,000 people (20,000 in each of two regions) finds 51.0% support for a proposal in one region and 50.0% in the other, with X-squared = 4.00, df = 1, p-value = 0.045. What z statistic would the two-proportion test of Unit 12 give for the same data? Then explain how a result can be statistically significant and still unimportant.
+7. In Mendel's own experiment on flower color, 705 of 929 second-generation pea plants had purple flowers and 224 had white ones. His theory predicts a ratio of 3 : 1. Compute the two expected counts and the chi-square statistic. How many degrees of freedom does the test have? Software gives a p-value of 0.53; what do you conclude? *What to look for:* the expected counts are three quarters and one quarter of 929, and they need not be whole numbers.
+8. A hypothetical cross that should give 9 : 3 : 3 : 1 if two genes are inherited independently yields 210, 30, 28 and 52 seeds of the four kinds, 320 in all. Compute the expected counts and the chi-square statistic. With 3 degrees of freedom, only 5% of the distribution lies beyond 7.81. What do you conclude about the two genes?
 
 ## Read further on categorical data
 
 - *Introduction to Modern Statistics*: [Chapter 4, Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) for two-way tables, conditional proportions and segmented bar charts; [Chapter 17, Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html) for the interval and test for a difference; and [Chapter 18, Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) for expected counts and the chi-square test. The book shows R code in places; skip the code and read the output and explanation.
-- [StatKey](https://www.lock5stat.com/statkey/), a free browser tool: open Descriptive Statistics and Graphs, then Two Categorical Variables, to enter a two-way table and see its proportions and a graph. Open Advanced Randomization Tests, then chi-square Test for Association, to see the chi-square statistic with a null distribution built by randomization, as in Week 11.
+- [StatKey](https://www.lock5stat.com/statkey/), a free browser tool: open Descriptive Statistics and Graphs, then Two Categorical Variables, to enter a two-way table and see its proportions and a graph. Open Advanced Randomization Tests, then chi-square Test for Association, to see the chi-square statistic with a null distribution built by randomization, as in Unit 11.
 - Optional, for biomedical examples: [Introductory Statistics for the Life and Biomedical Sciences](https://www.openintro.org/book/biostat/), the chapter on inference for categorical data (chapter 8).
 
 ## Where this goes next
 
-The previous week, [Week 12: Classical hypothesis testing](week12-classical-hypothesis-testing.qmd), set up the logic of tests and p-values that this week applied to categorical outcomes. Next, [Week 14: Meta-analysis and forest plots](week14-meta-analysis-forest-plots.qmd) asks what a collection of studies supports. Many forest plots show each study's difference in proportions (or ratio of proportions) with its confidence interval, exactly the kind of result from Worked example 1, stacked one above another.
+The previous unit, [Unit 12: Classical hypothesis testing](week12-classical-hypothesis-testing.qmd), set up the logic of tests and p-values that this unit applied to categorical outcomes. Next, [Unit 14: Meta-analysis and forest plots](week14-meta-analysis-forest-plots.qmd) asks what a collection of studies supports. Many forest plots show each study's difference in proportions (or ratio of proportions) with its confidence interval, exactly the kind of result from Worked example 2, stacked one above another.
 
 - Back to [the notes overview](index.qmd)
 - See [the course schedule](../schedule.qmd)

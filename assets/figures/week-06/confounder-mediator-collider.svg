@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">Three places a third variable can sit: confounder, mediator and collider</title>
+  <desc id="desc">Three diagrams with the same three boxes. Confounder: arrows from it into the explanatory and response variables. Mediator: explanatory variable to it, then to the response. Collider: both point into it.</desc>
+  <rect x="0" y="0" width="880" height="380" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <rect x="12" y="14" width="276" height="352" fill="none" stroke="#d8d6d0" stroke-width="1.2" rx="8"/>
+  <text x="150" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#1c1b19" font-weight="700">Arrows point out of it</text>
+  <rect x="72" y="90" width="156" height="52" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="150" y="112" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Confounder</text>
+  <text x="150" y="130" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">a common cause</text>
+  <rect x="28" y="228" width="104" height="44" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="80" y="254.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Explanatory</text>
+  <rect x="168" y="228" width="104" height="44" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="220" y="254.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Response</text>
+  <line x1="134.33" y1="146" x2="98.68" y2="214.25" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="93.58,224 93.8,211.7 103.55,216.8" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="165.67" y1="146" x2="201.32" y2="214.25" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="206.42,224 196.45,216.8 206.2,211.7" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="136" y1="250" x2="153" y2="250" stroke="#1c1b19" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <polygon points="164,250 153,255.5 153,244.5" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <text x="150" y="318" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">Adjust for it: compare within</text>
+  <text x="150" y="334" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">its groups.</text>
+  <rect x="302" y="14" width="276" height="352" fill="none" stroke="#d8d6d0" stroke-width="1.2" rx="8"/>
+  <text x="440" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#1c1b19" font-weight="700">Arrows pass through it</text>
+  <rect x="362" y="90" width="156" height="52" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="440" y="112" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Mediator</text>
+  <text x="440" y="130" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">a step on the path</text>
+  <rect x="318" y="228" width="104" height="44" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="370" y="254.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Explanatory</text>
+  <rect x="458" y="228" width="104" height="44" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="510" y="254.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Response</text>
+  <line x1="383.58" y1="224" x2="419.24" y2="155.75" stroke="#8a4a2b" stroke-width="2.2"/>
+  <polygon points="424.33,146 424.11,158.3 414.36,153.2" fill="#8a4a2b" stroke="none" stroke-width="1"/>
+  <line x1="455.67" y1="146" x2="491.32" y2="214.25" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="496.42,224 486.45,216.8 496.2,211.7" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <text x="440" y="318" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">Leave it alone to see the</text>
+  <text x="440" y="334" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">whole effect.</text>
+  <rect x="592" y="14" width="276" height="352" fill="none" stroke="#d8d6d0" stroke-width="1.2" rx="8"/>
+  <text x="730" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#1c1b19" font-weight="700">Arrows point into it</text>
+  <rect x="652" y="90" width="156" height="52" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="730" y="112" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Collider</text>
+  <text x="730" y="130" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">a common effect</text>
+  <rect x="608" y="228" width="104" height="44" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="660" y="254.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Explanatory</text>
+  <rect x="748" y="228" width="104" height="44" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="800" y="254.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Response</text>
+  <line x1="673.58" y1="224" x2="709.24" y2="155.75" stroke="#8a4a2b" stroke-width="2.2"/>
+  <polygon points="714.33,146 714.11,158.3 704.36,153.2" fill="#8a4a2b" stroke="none" stroke-width="1"/>
+  <line x1="786.42" y1="224" x2="750.76" y2="155.75" stroke="#35566b" stroke-width="2.2"/>
+  <polygon points="745.67,146 755.64,153.2 745.89,158.3" fill="#35566b" stroke="none" stroke-width="1"/>
+  <line x1="716" y1="250" x2="733" y2="250" stroke="#1c1b19" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <polygon points="744,250 733,255.5 733,244.5" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <text x="730" y="318" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">Leave it alone, and check how</text>
+  <text x="730" y="334" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">cases got into the data.</text>
+</svg>

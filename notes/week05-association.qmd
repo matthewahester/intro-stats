@@ -1,6 +1,6 @@
 ---
 title: "Week 5 — Association"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 5 (Sep 21–25, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 5 (Feb 15–19, 2027)"
 format:
   html:
     toc: true
@@ -8,7 +8,7 @@ format:
     number-sections: false
 ---
 
-Weeks 3 and 4 summarized one variable at a time and compared one variable across groups. This week asks a new question: when two variables are measured on the same cases, do they move together, and what can that pattern tell you?
+Units 3 and 4 summarized one variable at a time and compared one variable across groups. This unit asks a new question: when two variables are measured on the same cases, do they move together, and what can that pattern tell you?
 
 ## Warm-up: does more exercise go with a lower heart rate?
 
@@ -18,23 +18,23 @@ A hypothetical fitness app reports that among its users, people who log more wee
 2. If the claim holds, does every person who exercises more have a lower heart rate than every person who exercises less?
 3. Would the pattern show that exercising more lowers a person's heart rate?
 
-Keep your replies. This week sharpens each one: the first with a scatterplot, the second with the idea of strength, and the third with the difference between association and causation.
+Keep your replies. This unit sharpens each one: the first with a scatterplot, the second with the idea of strength, and the third by asking why two variables can be associated at all.
 
 ## Why association matters: claims that link two things
 
 Much of the evidence you meet in daily life says that two things go together. City planners say that neighborhoods with more tree cover stay cooler on hot afternoons. Public health reports say that counties with higher smoking rates have shorter life expectancy. Each is a claim about an **association**: knowing the value of one variable tells you something about the likely value of the other.
 
-Associations help you predict and point researchers toward possible causes. They are also easy to over-read. A pattern can come from a cause you care about, from a cause nobody measured, or from a single unusual case. Week 2 showed why study design matters for causal claims; this week shows how to describe an association honestly before anyone argues about why it exists.
+Associations help you predict and point researchers toward possible causes. They are also easy to over-read. A pattern can come from a cause you care about, from a common cause of both variables, from how the cases got into the data, or from a single unusual case. Unit 2 showed why study design matters for causal claims; this unit shows how to describe an association honestly before anyone argues about why it exists.
 
 ## What you will be able to do
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - choose the explanatory and response variables for two quantitative variables and read their scatterplot;
 - describe a scatterplot in context by its direction, form, strength and unusual observations;
 - explain what the correlation $r$ measures, state its properties, and compute it for a small data set;
 - recognize when $r$ misleads: a curved pattern or a single unusual observation;
-- explain why an association alone does not show that one variable causes the other, and name a plausible lurking variable;
+- give three reasons two variables can be associated (one causes the other, a common cause, or selection), draw the causal diagram for each, and explain why an association alone does not show which is at work;
 - decide whether two categorical variables are associated by comparing conditional proportions.
 
 ## Words to know this week
@@ -50,7 +50,8 @@ By the end of this week you can:
 | Strength | How closely the dots follow the form. |
 | Outlier in a scatterplot | An observation that falls well away from the overall pattern. |
 | Correlation $r$ | A number from $-1$ to $1$ measuring the direction and strength of a straight-line association between two quantitative variables. |
-| Lurking variable | A variable left out of the analysis that is related to both variables and can create or hide an association between them. |
+| Common cause | A variable with an arrow into both variables in a causal diagram, which can create an association between them. A common cause of the explanatory and response variables is a confounder; some books call one that was left out of the analysis a lurking variable. |
+| Selection | How cases come to be in the data. Choosing cases by something both variables affect can create an association between them. |
 | Conditional proportion | A proportion computed within one group only, such as the proportion of rural adults with a regular health care provider. |
 
 ## Scatterplots: two quantitative variables at once
@@ -66,7 +67,7 @@ When one variable might help explain or predict the other, it is the explanatory
 Describe a scatterplot as you would a single distribution: the overall pattern first, then departures from it.
 
 - **Direction.** In a positive association the dots rise from lower left to upper right: above-average values of one variable tend to go with above-average values of the other. In a negative association the dots fall from upper left to lower right.
-- **Form.** Is the trend roughly a straight line, a curve, or separate clusters? Form matters because the correlation in this week's notes, and the fitted lines of Week 8, are built for straight-line patterns.
+- **Form.** Is the trend roughly a straight line, a curve, or separate clusters? Form matters because the correlation in this unit, and the fitted lines of Unit 8, are built for straight-line patterns.
 - **Strength.** If knowing one variable narrows down the other a great deal, the association is strong. If the dots scatter widely around the trend, it is weak.
 - **Unusual observations.** Look for dots far from the pattern and ask what might explain them: a recording error, an unusual case, or a real feature worth reporting.
 
@@ -179,31 +180,47 @@ The reason is that $r$ measures only straight-line association. The pattern slop
 
 The left panel shows 11 hypothetical students who slept 6.5 to 8.5 hours before a reaction-time task. Their times run from 255 to 297 milliseconds (ms) with no visible pattern, and $r = 0.07$. The right panel adds a twelfth student who slept 3 hours and took 390 ms. With that student included, $r = -0.84$, which would usually be called a strong negative association.
 
-Nothing about the other 11 students changed; the correlation comes almost entirely from one observation far from the rest. An observation whose removal changes a summary this much is called **influential**, an idea that returns in Week 8. The slow time is not meaningless (very short sleep may well slow reactions), but with only one student below 6.5 hours of sleep, these data say almost nothing about that range. Report $r$ with and without such an observation. In Worked example 1, one unusual adult weakened a correlation from $-0.90$ to $-0.66$; here one unusual student creates a strong correlation where the other cases show none.
+Nothing about the other 11 students changed; the correlation comes almost entirely from one observation far from the rest. An observation whose removal changes a summary this much is called **influential**, an idea that returns in Unit 8. The slow time is not meaningless (very short sleep may well slow reactions), but with only one student below 6.5 hours of sleep, these data say almost nothing about that range. Report $r$ with and without such an observation. In Worked example 1, one unusual adult weakened a correlation from $-0.90$ to $-0.66$; here one unusual student creates a strong correlation where the other cases show none.
 
-## Association is not causation
+## Why two variables can be associated
 
-A strong association invites a causal story: exercise lowers heart rate, trees cool streets. The story may be right. But in observational data, where nobody assigned the explanatory variable, an association fits several explanations, and the data alone usually cannot tell them apart.
+A strong association invites a causal story: exercise lowers heart rate, trees cool streets. The story may be right. But in observational data, where nobody assigned the explanatory variable, the same pattern can arise in three ways, and a causal diagram ([Unit 2](week02-study-design.qmd)) shows each one.
 
-### Lurking variables: a preview of Week 6
+![Three reasons two variables can be associated: one causes the other, a common cause, or selection](../assets/figures/week-05/three-reasons-for-association.svg){fig-alt="Three small causal diagrams. One causes the other: weekly exercise to resting heart rate. A common cause: age points to foot length and reading score. Selection: audition and test score both point to admission."}
+
+### One causes the other
+
+The first diagram is the story in the headline: an arrow from one variable to the other. Check its direction before accepting it. People who feel unwell may exercise less, so poor health could lead to less exercise rather than the reverse. An association has no direction of its own: $r$ is the same whichever variable you call explanatory.
+
+### A common cause
 
 ![Foot length and reading score for 30 hypothetical children in grades 1, 3 and 5](../assets/figures/week-05/foot-length-reading-grades.svg){fig-alt="Scatterplot of reading score against foot length with three clusters by grade. Overall the dots rise from lower left to upper right, r = 0.91, but within each grade there is almost no pattern (r = 0.13, 0.08 and −0.09)."}
 
 The figure shows foot length and reading score for 30 hypothetical children, 10 each from grades 1, 3 and 5. Across all 30 children the association is strong and positive, $r = 0.91$: children with longer feet tend to read better.
 
-Nobody believes that growing feet improves reading. Grade, and with it age, is a **lurking variable**: older children have longer feet and have also had more years of reading instruction. Within one grade the pattern almost disappears; the within-grade correlations are $0.13$ for grade 1, $0.08$ for grade 3 and $-0.09$ for grade 5. Nearly the whole association comes from comparing children of different ages. In real studies the lurking variable is rarely this obvious: adults who exercise more may also smoke less or be younger, and leafier neighborhoods may have higher incomes. Week 6 develops this idea, called confounding.
+Nobody believes that growing feet improves reading. Age is a **common cause**: older children have longer feet and have also had more years of reading instruction. The data record each child's grade, which stands in for age. In the diagram, age has an arrow into foot length and an arrow into reading score, and no arrow joins those two. Within one grade the pattern almost disappears; the within-grade correlations are $0.13$ for grade 1, $0.08$ for grade 3 and $-0.09$ for grade 5. Nearly the whole association comes from comparing children of different ages. In real studies the common cause is rarely this obvious: adults who exercise more may also smoke less or be younger, and leafier neighborhoods may have higher incomes. A common cause of the explanatory and response variables is a confounder, the subject of [Unit 6](week06-confounding.qmd).
 
-### Other explanations to weigh before a causal claim
+### Selection: how the cases got into the data
 
-When an explanatory variable and a response are associated, consider each possibility:
+The third reason involves no cause between the two variables and no common cause. It comes from which cases are in the data. Suppose a hypothetical arts college admits any applicant who has a high test score or a strong audition. Among its 1,000 applicants the two are unrelated: half of those with a strong audition have high scores, and so do half of the others.
 
-1. **The explanatory variable affects the response.** Possible, and usually what the headline claims.
-2. **The response affects the explanatory variable.** People who feel unwell may exercise less, so poor health could lead to less exercise rather than the reverse.
-3. **A lurking variable drives both**, as grade does for foot length and reading score.
-4. **Chance.** In a small sample, a moderate correlation can appear even when the larger population has no association. Weeks 11 and 12 develop the reasoning for judging whether chance alone could explain a pattern; in StatKey, the **Randomization Hypothesis Tests** menu item **Test for Slope, Correlation** applies the same shuffling idea to $r$.
-5. **One unusual case**, as in the sleep example.
+| Applicants | High test score | Not high | Total |
+|---|---|---|---|
+| Strong audition | 250 | 250 | 500 |
+| Audition not strong | 250 | 250 | 500 |
 
-The most convincing way to rule out the second and third explanations is the design from Week 2: a randomized experiment, in which chance assigns the explanatory variable, so the groups are alike, on average, in everything else. When an experiment is not possible or not ethical, causal evidence must be built from many studies, comparisons that account for lurking variables, and a plausible mechanism.
+The college turns away only the 250 applicants with neither. Now look at admitted students alone. All 500 applicants with a strong audition were admitted, and 250 of them, or 50%, have high scores. Only 250 of the others were admitted, and all 250, or 100%, have high scores. Among admitted students, those with a strong audition are far less likely to have high scores, although auditions and scores are unrelated among applicants. A survey of this college's students would find a strong negative association that admission created.
+
+In the diagram, the audition and the test score each have an arrow into admission, and the data hold only admitted students. Whenever cases are chosen by something that both variables affect, an association can appear among the chosen cases that does not exist in the wider group. Unit 2 called the general problem selection: ask how the cases got into the data. [Unit 6](week06-confounding.qmd) gives this arrangement a name, a collider.
+
+### Two more checks before a causal claim
+
+Two things can produce a pattern in a small data set whatever the diagram says:
+
+1. **Chance.** In a small sample, a moderate correlation can appear even when the larger population has no association. Units 11 and 12 develop the reasoning for judging whether chance alone could explain a pattern.
+2. **One unusual case**, as in the sleep example.
+
+The most convincing way to rule out a common cause, or an arrow that runs the other way, is the design from Unit 2: a randomized experiment, in which chance assigns the explanatory variable, so nothing else has an arrow into it. Selection is a separate problem, about who is in the data at all, and needs its own check. When an experiment is not possible or not ethical, causal evidence must be built from many studies, comparisons that account for common causes, and a plausible mechanism.
 
 ## Association between two categorical variables
 
@@ -219,7 +236,7 @@ A hypothetical survey of 400 adults in one state recorded where each person live
 
 Within each group, the proportion with a regular provider is $\hat{p}_{\text{urban}} = 190/250 = 0.76$ and $\hat{p}_{\text{rural}} = 99/150 = 0.66$. These differ by $0.76 - 0.66 = 0.10$, or 10 percentage points, so in this sample, where people live is associated with having a regular provider. With no association, both conditional proportions would be close to the overall proportion, $289/400 \approx 0.72$.
 
-Two habits carry over from scatterplots. Compare proportions, not counts: more urban than rural adults have a provider (190 against 99) partly because more urban adults were surveyed. And the association is not causation: rural and urban adults may differ in age, insurance or distance to a clinic. Week 13 returns to two-way tables.
+Two habits carry over from scatterplots. Compare proportions, not counts: more urban than rural adults have a provider (190 against 99) partly because more urban adults were surveyed. And the association is not causation: rural and urban adults may differ in age, insurance or distance to a clinic. Unit 13 returns to two-way tables.
 
 ## Transfer: reading correlation output for county health data
 
@@ -239,11 +256,11 @@ Two habits carry over from scatterplots. Compare proportions, not counts: more u
 
 **Step 4: the causal sentence.** "Strongest driver" is a causal claim, and the table does not support it. Smoking and inactivity rise together, so each one's correlation with life expectancy partly reflects the other, and both may track county income, access to care or residents' ages. The gap between $-0.71$ and $-0.66$ is small and could reverse with a different set of counties. And a pattern among county averages need not hold in the same way for individual people.
 
-**Conclusion.** In these hypothetical counties, higher smoking and higher inactivity rates each go with lower life expectancy, and the two tend to occur together. The correlations describe association among counties; they do not rank causes. That smoking harms health is well established, but from decades of other evidence, not from a table like this. A careful report would say "is associated with" rather than "drives," show the scatterplots, and point to the adjusted comparisons of Week 6.
+**Conclusion.** In these hypothetical counties, higher smoking and higher inactivity rates each go with lower life expectancy, and the two tend to occur together. The correlations describe association among counties; they do not rank causes. That smoking harms health is well established, but from decades of other evidence, not from a table like this. A careful report would say "is associated with" rather than "drives," show the scatterplots, and point to the adjusted comparisons of Unit 6.
 
 ## A common misreading: treating r as a percentage or its sign as strength
 
-**"A correlation of 0.6 means the variables are 60 percent related."** Correlation is not a percentage of anything, and $r = 0.6$ is not "twice as related" as $r = 0.3$ in any simple sense. What you can say is that $r = 0.6$ describes a moderately strong positive straight-line association. In Week 8 you will meet $R^2$, the square of $r$ for a fitted line, which does have a percentage reading: the proportion of the variability in the response that the straight-line model accounts for. For $r = 0.6$, $R^2 = 0.6^2 = 0.36$, or 36 percent, not 60 percent.
+**"A correlation of 0.6 means the variables are 60 percent related."** Correlation is not a percentage of anything, and $r = 0.6$ is not "twice as related" as $r = 0.3$ in any simple sense. What you can say is that $r = 0.6$ describes a moderately strong positive straight-line association. In Unit 8 you will meet $R^2$, the square of $r$ for a fitted line, which does have a percentage reading: the proportion of the variability in the response that the straight-line model accounts for. For $r = 0.6$, $R^2 = 0.6^2 = 0.36$, or 36 percent, not 60 percent.
 
 **"A negative correlation means a weak or bad relationship."** The sign gives direction only. A correlation of $-0.9$ describes a stronger association than a correlation of $0.5$; it simply runs the other way. In Worked example 2, $r \approx -0.92$ is a strong association even though it is negative.
 
@@ -255,20 +272,21 @@ Read the sign for direction, the size for strength, and the scatterplot for ever
 2. Match each description to one of $r = -0.95$, $r = -0.40$, $r = 0.05$ and $r = 0.75$: (a) dots rise from lower left to upper right with moderate scatter; (b) dots fall almost exactly along a straight line; (c) a shapeless cloud; (d) a loose downward drift. *What to look for:* decide the sign first, then how tightly the dots hug a line.
 3. For a hypothetical sample of adults, a researcher finds $r = 0.68$ between height in inches and weight in pounds. A colleague converts to centimeters and kilograms and recomputes. What correlation will the colleague get, and why?
 4. For 25 hypothetical patients, the correlation between the dose of a medication (in milligrams) and a symptom-relief rating is $r = 0.02$. A student concludes that dose has no relationship with relief. What would you want to see before agreeing? *What to look for:* what kinds of pattern can hide behind a correlation near 0?
-5. Across 40 hypothetical cities, the number of coffee shops per 10,000 residents has a correlation of $0.55$ with median household income. Name one lurking variable that could help explain this association, and say how it might be related to both variables.
+5. Across 40 hypothetical cities, the number of coffee shops per 10,000 residents has a correlation of $0.55$ with median household income. Name one possible common cause of both variables, draw the causal diagram, and say what each arrow means.
 6. In a hypothetical survey, 45 of 60 students who live on campus and 54 of 90 students who commute use the campus library at least once a week. Compute the two conditional proportions. Is library use associated with where students live in this sample? *What to look for:* compare proportions within each group, not the counts 45 and 54.
+7. A hypothetical website lists only restaurants that have stayed open for at least ten years. Among them, restaurants in poor locations tend to have better food than restaurants in good locations. Explain how this could happen even if location and food quality were unrelated among all the restaurants that ever opened. *What to look for:* what do location and food quality each have an arrow into?
 
 ## Read further on association and correlation
 
-- *Introduction to Modern Statistics* (Çetinkaya-Rundel and Hardin, OpenIntro, free online), [Chapter 7: Linear regression with a single predictor](https://openintrostat.github.io/ims/model-slr.html). Read the opening material and the part on correlation, which covers this week's ideas with more examples; the rest of the chapter belongs with Week 8. The book shows R code in places; you can skip the code and read the output and explanation.
+- *Introduction to Modern Statistics* (Çetinkaya-Rundel and Hardin, OpenIntro, free online), [Chapter 7: Linear regression with a single predictor](https://openintrostat.github.io/ims/model-slr.html). Read the opening material and the part on correlation, which covers this unit's ideas with more examples; the rest of the chapter belongs with Unit 8. The book shows R code in places; you can skip the code and read the output and explanation.
 - For two categorical variables, [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) in the same book shows two-way tables and conditional proportions.
 - [StatKey](https://www.lock5stat.com/statkey/), a free browser tool: open **Descriptive Statistics and Graphs**, then **Two Quantitative Variables**. Choose a built-in data set, describe the scatterplot in words, and guess $r$ before you look at the correlation StatKey reports.
 
 ## Where this goes next
 
-This week described associations and showed why an association alone cannot establish a cause. [Week 6: Confounding and multivariable thinking](week06-confounding.qmd) takes the lurking-variable idea further: a third variable can create, hide or even reverse an association, and comparing like with like can change what the evidence supports. Later, [Week 8: Simple regression](week08-simple-regression.qmd) turns a straight-line pattern into a fitted line $\hat{y} = b_0 + b_1 x$ and connects it to $r$.
+This unit described associations and gave three reasons one can arise. [Unit 6: Confounders, mediators, and colliders](week06-confounding.qmd) takes the three diagrams further: a third variable can create, hide or even reverse an association, and whether comparing like with like helps or harms depends on where its arrows point. Later, [Unit 8: Simple regression](week08-simple-regression.qmd) turns a straight-line pattern into a fitted line $\hat{y} = b_0 + b_1 x$ and connects it to $r$.
 
-- Previous: [Week 4: Comparing groups](week04-comparing-groups.qmd)
-- Next: [Week 6: Confounding and multivariable thinking](week06-confounding.qmd)
-- All weekly notes: [notes overview](index.qmd)
+- Previous: [Unit 4: Comparing groups](week04-comparing-groups.qmd)
+- Next: [Unit 6: Confounders, mediators, and colliders](week06-confounding.qmd)
+- All unit notes: [notes overview](index.qmd)
 - Week-by-week plan: [course schedule](../schedule.qmd)

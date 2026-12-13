@@ -1,6 +1,6 @@
 ---
 title: "Week 8 — Simple regression"
-subtitle: "MATH 21003 · Introduction to Statistical Methods · Fall 2026 · Week 8 (Oct 12–16, 2026)"
+subtitle: "MATH 21003 · Introduction to Statistical Methods · Spring 2027 · Week 8 (Mar 8–12, 2027)"
 format:
   html:
     toc: true
@@ -12,15 +12,15 @@ format:
 
 Two adults live similar lives, except that one averages about 4,000 steps a day and the other about 10,000. How much lower would you guess the second person's resting heart rate is? Write down a number of beats per minute. Then ask two harder questions: what evidence would you want before trusting your guess, and if the more active person does have a lower heart rate, does that show that walking *caused* it?
 
-In [Week 5](week05-association.qmd) you described relationships like this with a scatterplot and a correlation $r$. The correlation gives the direction and strength of a straight-line pattern, but not *how much* the response changes when the explanatory variable changes. This week supplies that piece: a straight line fitted to the data, called a **regression line**.
+In [Unit 5](week05-association.qmd) you described relationships like this with a scatterplot and a correlation $r$. The correlation gives the direction and strength of a straight-line pattern, but not *how much* the response changes when the explanatory variable changes. This unit supplies that piece: a straight line fitted to the data, called a **regression line**.
 
 ## Why a fitted line matters for evidence
 
-Fitted lines sit behind many quantitative claims: that each extra hour of weekly exercise goes with lower average blood pressure, that counties with higher smoking rates have more hospital admissions for heart disease, that enrollment will grow next year. Reading such a claim carefully means asking four questions. What is the predicted change in the response for a one-unit change in the explanatory variable? How closely do the actual values follow the line? Is the prediction made inside the range of the data or far outside it? And was the study designed to support a causal claim, or only an association? This week gives you the tools for the first three. The fourth reaches back to study design in [Week 2](week02-study-design.qmd) and confounding in [Week 6](week06-confounding.qmd).
+Fitted lines sit behind many quantitative claims: that each extra hour of weekly exercise goes with lower average blood pressure, that counties with higher smoking rates have more hospital admissions for heart disease, that enrollment will grow next year. Reading such a claim carefully means asking four questions. What is the predicted change in the response for a one-unit change in the explanatory variable? How closely do the actual values follow the line? Is the prediction made inside the range of the data or far outside it? And was the study designed to support a causal claim, or only an association? This unit gives you the tools for the first three. The fourth reaches back to study design in [Unit 2](week02-study-design.qmd) and confounding in [Unit 6](week06-confounding.qmd).
 
-## What you will be able to do this week
+## What you will be able to do in this unit
 
-By the end of this week you can:
+By the end of this unit you can:
 
 - write the least-squares line $\hat{y} = b_0 + b_1 x$ from regression output or from $\bar{x}$, $s_x$, $\bar{y}$, $s_y$ and $r$;
 - interpret the slope in context, with units, using "predicted" and "on average";
@@ -137,9 +137,9 @@ Software reports a fitted line as a table of coefficients. For the running examp
 
 R-squared = 0.724, with $n = 10$ adults.
 
-The **Estimate** in the Intercept row is $b_0$, and the Estimate in the row named after the explanatory variable is the slope $b_1$, so the table says $\hat{y} = 84.00 - 1.50x$. Programs label things differently, and many add a test statistic and a p-value, which you will learn to read in [Week 12](week12-classical-hypothesis-testing.qmd).
+The **Estimate** in the Intercept row is $b_0$, and the Estimate in the row named after the explanatory variable is the slope $b_1$, so the table says $\hat{y} = 84.00 - 1.50x$. Programs label things differently, and many add a test statistic and a p-value, which you will learn to read in [Unit 12](week12-classical-hypothesis-testing.qmd).
 
-The **Std. error** column describes sampling variability. A different random sample of 10 adults would give a somewhat different line, and the slope's standard error, 0.33 bpm per thousand steps, measures how much the slope estimate would typically vary from sample to sample. Here the estimate is about $1.50 / 0.33 \approx 4.5$ standard errors from zero. A slope several standard errors from zero is hard to explain as sampling variation alone; later weeks make this precise.
+The **Std. error** column describes sampling variability. A different random sample of 10 adults would give a somewhat different line, and the slope's standard error, 0.33 bpm per thousand steps, measures how much the slope estimate would typically vary from sample to sample. Here the estimate is about $1.50 / 0.33 \approx 4.5$ standard errors from zero. A slope several standard errors from zero is hard to explain as sampling variation alone; later units make this precise.
 
 ## Residuals and R-squared: how well does the line fit?
 
@@ -153,7 +153,7 @@ Three patterns call for caution:
 
 - **A curve** (an arch or a U): the relationship is not straight, and the line misses systematically.
 - **A fan**, where residuals spread out as $x$ grows: predictions are less precise for some $x$ values than others.
-- **A residual far from the rest**: a possible recording error or a different kind of case. One extreme case can pull the whole line; such a case is called influential, as in the sleep and reaction-time example of [Week 5](week05-association.qmd).
+- **A residual far from the rest**: a possible recording error or a different kind of case. One extreme case can pull the whole line; such a case is called influential, as in the sleep and reaction-time example of [Unit 5](week05-association.qmd).
 
 The next figure shows a curve. Hypothetical test drives of one car at ten steady speeds from 35 to 80 miles per hour give a straight line $\hat{y} = 45.9 - 0.30x$ for fuel efficiency in miles per gallon (mpg), with $R^2 = 0.79$, which sounds respectable. But the residual is $-3.8$ mpg at 35 mph, rises to $+2.5$ mpg at 55 mph, and falls back to $-3.8$ mpg at 80 mph. The line predicts too high at both ends and too low in the middle. The summary "each extra mile per hour costs 0.30 mpg" hides the real shape: efficiency barely changes from 35 to 55 mph, then drops quickly.
 
@@ -244,32 +244,34 @@ This person's blood pressure is 10.8 mmHg above the line's prediction for age 50
 
 **Step 4: $R^2$ and $r$.** About 46% of the variability in systolic blood pressure is explained by the linear relationship with age. The correlation is the square root of $R^2$ with the sign of the slope: $r = +\sqrt{0.46} \approx 0.68$, a moderately strong positive association.
 
-**Step 5: the standard error.** The slope's standard error, 0.11 mmHg per year, describes how much the slope estimate would typically vary from one random sample of 40 adults to another. The estimate is about $0.62 / 0.11 \approx 5.6$ standard errors above zero, so sampling variation alone is an unlikely explanation for the positive slope; [Week 12](week12-classical-hypothesis-testing.qmd) makes this reasoning formal.
+**Step 5: the standard error.** The slope's standard error, 0.11 mmHg per year, describes how much the slope estimate would typically vary from one random sample of 40 adults to another. The estimate is about $0.62 / 0.11 \approx 5.6$ standard errors above zero, so sampling variation alone is an unlikely explanation for the positive slope; [Unit 12](week12-classical-hypothesis-testing.qmd) makes this reasoning formal.
 
 **Conclusion in context.** Among these 40 hypothetical adults, predicted systolic blood pressure rises by about 0.62 mmHg per year of age, about 6 mmHg per decade, on average. Age explains about 46% of the variability, so adults of the same age still differ a great deal, as the 50-year-old 10.8 mmHg above the line shows.
 
-## Transfer: the same reasoning for used-car prices
+## Transfer: the same reasoning for a standard curve in the lab
 
-The same moves work in a different setting. A hypothetical set of 30 online listings for one model of used car records each car's age (1 to 10 years) and listed price (in thousands of dollars):
+The same moves work in a biology lab. A common way to measure the protein in a sample uses a dye that changes color: the more protein in a tube, the more light the solution absorbs. To turn an absorbance reading into a concentration, a class first prepares six tubes of known protein concentration, called standards, at 0, 0.2, 0.4, 0.6, 0.8 and 1.0 milligrams per milliliter (mg/mL), measures the absorbance of each, and fits a line, called a standard curve. The hypothetical readings were 0.05, 0.21, 0.38, 0.52, 0.71 and 0.86.
 
 | Term | Estimate | Std. error |
 |---|---|---|
-| Intercept | 24.6 | 0.9 |
-| Age (years) | -1.85 | 0.15 |
+| Intercept | 0.049 | 0.008 |
+| Concentration (mg/mL) | 0.813 | 0.012 |
 
-R-squared = 0.84, with $n = 30$ listings.
+R-squared = 0.999, with $n = 6$ standards.
 
-**Line and slope.** $\hat{y} = 24.6 - 1.85x$. For each additional year of age, the predicted listed price is 1.85 thousand dollars (1,850 dollars) lower, on average.
+**Line and slope.** $\hat{y} = 0.049 + 0.813x$. For each additional 1 mg/mL of protein, the predicted absorbance is 0.813 higher, on average.
 
-**Intercept.** Age 0 (a new car) is possible and only one year below the youngest car in the data, so the intercept, 24.6 thousand dollars, is a mild extrapolation rather than nonsense. With no new cars in the data, treat it as the line's rough guess, not a new-car price.
+**Intercept.** Here $x = 0$ is in the data: the first standard is a tube with dye and no protein. So the intercept has a plain meaning, the predicted absorbance of the dye alone: 0.049, close to the 0.05 that tube actually read.
 
-**Residual.** A 6-year-old car is listed at 11.5 thousand dollars. Its predicted price is $24.6 - 1.85(6) = 24.6 - 11.1 = 13.5$, so its residual is $11.5 - 13.5 = -2.0$ thousand dollars: 2,000 dollars below the line's prediction for its age. The residual flags the listing as unusual but does not say why: the car might be a bargain, or it might have high mileage or damage.
+**Residual.** The 0.6 mg/mL standard read 0.52. Its predicted absorbance is $0.049 + 0.813(0.6) = 0.049 + 0.488 = 0.537$, so its residual is $0.52 - 0.537 = -0.017$. No other standard lies as far from the line.
 
-**$R^2$.** About 84% of the variability in listed prices is explained by the linear relationship with age; mileage, condition and features may account for much of the rest.
+**$R^2$.** About 99.9% of the variability in absorbance is explained by the line. Values this high are normal for a standard curve, because the class set the concentrations and little else differs between the tubes. Measurements on people, such as heart rate against daily steps, rarely come close.
 
-**Extrapolation.** For a 12-year-old car the line predicts $24.6 - 1.85(12) = 24.6 - 22.2 = 2.4$ thousand dollars, which looks plausible but is outside the data. For a 14-year-old car it predicts $24.6 - 1.85(14) = 24.6 - 25.9 = -1.3$ thousand dollars, an impossible negative price; the line reaches zero at $24.6 / 1.85 \approx 13.3$ years. The 12-year prediction is also an extrapolation. It looks sensible, but the data cannot confirm it, and the further you go past 10 years the less the line can be trusted, as the impossible 14-year value shows.
+**Using the line backwards.** A standard curve exists to be read from the response back to $x$. A sample of unknown concentration reads 0.45, so solve $0.45 = 0.049 + 0.813x$: $x = (0.45 - 0.049)/0.813 = 0.401/0.813 \approx 0.49$ mg/mL. The reading lies inside the range of the standards' readings, 0.05 to 0.86, so this is not an extrapolation.
 
-**Conclusion in context.** Among these 30 hypothetical listings, older cars were listed for less: the predicted listed price is about 1,850 dollars lower per year of age, on average, and age explains about 84% of the variability in listed price. The line should not be used for cars older than 10 years, the oldest in the data.
+**Extrapolation.** A second sample reads 1.30, well above the highest standard. The same algebra gives $(1.30 - 0.049)/0.813 \approx 1.54$ mg/mL, but no standard was that concentrated, and color-based measurements tend to level off at high concentrations, so the line can be badly wrong there. The lab's rule is to dilute the sample and measure it again, not to extrapolate.
+
+**Conclusion in context.** Across these six hypothetical standards, absorbance rose by about 0.81 for each additional mg/mL of protein, and the line fits almost exactly. It can turn a reading between 0.05 and 0.86 into a concentration; outside that range it should not be used. Because the class set the concentration in each tube, this is an experiment, and the slope describes what adding protein does to the reading. The misreading discussed next does not arise here.
 
 **What carried over.** Read the equation from the Estimate column, state the slope with units, check whether $x = 0$ makes sense, compute residuals as observed minus predicted, read $R^2$ as a share of variability explained, and check the range before predicting.
 
@@ -278,19 +280,21 @@ R-squared = 0.84, with $n = 30$ listings.
 A tempting sentence about the running example is: "The slope is $-1.50$, so if you walk 1,000 more steps a day, your resting heart rate will drop by 1.5 bpm." This reads the slope as the effect of *changing* one person's $x$, which these data cannot support:
 
 - **The slope compares different people.** Nobody in the data changed their walking, so the data say nothing direct about what happens when someone does.
-- **Confounding.** Adults who walk more may also be younger, smoke less or eat differently, and the slope bundles all of that together with walking ([Week 6](week06-confounding.qmd)).
+- **Confounding.** Adults who walk more may also be younger, smoke less or eat differently, and the slope bundles all of that together with walking ([Unit 6](week06-confounding.qmd)).
 - **Direction.** People whose hearts are already in good condition may find it easier to walk a lot; this is called reverse causation.
 
-A careful version is: "Among these adults, those who walked 1,000 more steps a day had resting heart rates 1.50 bpm lower, on average, according to the fitted line." A causal claim would need a randomized experiment that assigned walking programs ([Week 2](week02-study-design.qmd)).
+In the terms of [Unit 1](week01-data-evidence.qmd), the line answers a descriptive question (how these adults differ) and a predictive one (what to expect for another adult like them). The tempting sentence claims the answer to a causal question, and these data come from seeing, not doing ([Unit 2](week02-study-design.qmd)).
+
+A careful version is: "Among these adults, those who walked 1,000 more steps a day had resting heart rates 1.50 bpm lower, on average, according to the fitted line." A causal claim would need a randomized experiment that assigned walking programs ([Unit 2](week02-study-design.qmd)).
 
 A related slip is to read a large slope as a strong relationship. As the slope section showed, a slope's size depends on its units; strength is measured by $r$ and $R^2$.
 
-## Practice questions for this week (ungraded)
+## Practice questions for this unit (ungraded)
 
 1. In a hypothetical study of 50 adults, weekly hours of exercise ($x$) and resting heart rate in bpm ($y$) have $\bar{x} = 4$, $s_x = 2$, $\bar{y} = 72$, $s_y = 8$ and $r = -0.5$. Find the least-squares line and interpret its slope in one sentence. *What to look for:* find $b_1$ before $b_0$, and use units, "predicted" and "on average."
 2. Using $\hat{y} = 84.0 - 1.50x$, find the residual for Adult J (10.3 thousand steps, 66 bpm). Is Adult J above or below the line? Check your work against the residual plot.
 3. A hypothetical line predicts daily emergency-room visits for heat-related illness from the day's high temperature, fitted to days with highs from 80 °F to 105 °F: $\hat{y} = -40 + 0.5x$. Does the intercept have a useful meaning? What does the line predict for a 70 °F day, and why not trust it?
-4. In a hypothetical sample of children aged 6 to 12, a regression of reading level on shoe size has $R^2 = 0.64$. A parent concludes that bigger feet help children read. Explain what 0.64 means and what is wrong with the conclusion. *What to look for:* a variable related to both.
+4. In a hypothetical sample of children aged 6 to 12, a regression of reading level on shoe size has $R^2 = 0.64$. A parent concludes that bigger feet help children read. Explain what 0.64 means and what is wrong with the conclusion. *What to look for:* a common cause of both.
 5. A residual plot shows residuals tightly clustered near zero for small $x$ and spreading widely for large $x$, with no curve. What does this say about predictions from the line?
 6. Two students fit a line to the same distance and travel-time data, one with distance in miles and one in kilometers. Will their slopes match? Will their $R^2$ values match? Explain briefly.
 
@@ -304,7 +308,7 @@ A related slip is to read a large slope as a strong relationship. As the slope s
 
 The steps example raised age, smoking and diet as possible confounders, and a single slope cannot separate them. Next you will read regression output with several explanatory variables, where each slope is interpreted with the others held fixed (an adjusted comparison), and meet logistic regression for yes-or-no outcomes. The Estimate column, slopes with units, residuals and caution about extrapolation all carry forward.
 
-- Previous: [Week 7: First-half synthesis](week07-synthesis-midterm.qmd)
-- Next: [Week 9: Multiple and logistic regression interpretation](week09-multiple-logistic-regression.qmd)
+- Previous: [Unit 7: First-half synthesis](week07-synthesis-midterm.qmd)
+- Next: [Unit 9: Multiple and logistic regression interpretation](week09-multiple-logistic-regression.qmd)
 - [All lesson notes](index.qmd)
 - [Course schedule](../schedule.qmd)

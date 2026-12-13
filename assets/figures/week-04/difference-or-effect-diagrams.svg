@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">Causal diagrams for the two worked examples: seedlings assigned by a random draw, dressings chosen by surgeons</title>
+  <desc id="desc">Two causal diagrams. Seedlings: a random draw sets fertilizer or water, and nothing that set the groups affects height. Wound dressings: patient health and length of operation point into both the dressing and infection.</desc>
+  <rect x="0" y="0" width="800" height="380" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <rect x="14" y="14" width="380" height="352" fill="none" stroke="#d8d6d0" stroke-width="1.2" rx="8"/>
+  <text x="204" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#1c1b19" font-weight="700">Seedlings (Worked example 1)</text>
+  <text x="204" y="61" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935">a random draw decided the groups</text>
+  <rect x="25" y="102" width="150" height="52" fill="#f1f0ec" stroke="#3a3935" stroke-width="1.8" rx="6"/>
+  <text x="100" y="124" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Random draw</text>
+  <text x="100" y="142" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">decides the group</text>
+  <rect x="216" y="102" width="168" height="52" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="300" y="124" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">The seedling itself</text>
+  <text x="300" y="142" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">varies plant to plant</text>
+  <rect x="25" y="246" width="150" height="52" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="100" y="268" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Fertilizer or water</text>
+  <text x="100" y="286" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">explanatory variable</text>
+  <rect x="216" y="246" width="168" height="52" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="300" y="268" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Height at three weeks</text>
+  <text x="300" y="286" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">response variable</text>
+  <line x1="100" y1="158" x2="100" y2="231" stroke="#1c1b19" stroke-width="2.2"/>
+  <polygon points="100,242 94.5,231 105.5,231" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <line x1="300" y1="158" x2="300" y2="231" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="300,242 294.5,231 305.5,231" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="179" y1="272" x2="201" y2="272" stroke="#1c1b19" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <polygon points="212,272 201,277.5 201,266.5" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <text x="204" y="334" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">Nothing that decided the groups affects</text>
+  <text x="204" y="350" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">height, so the gap estimates the effect.</text>
+  <rect x="406" y="14" width="380" height="352" fill="none" stroke="#d8d6d0" stroke-width="1.2" rx="8"/>
+  <text x="596" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#1c1b19" font-weight="700">Wound dressings (Worked example 2)</text>
+  <text x="596" y="61" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935">the surgeons decided the groups</text>
+  <rect x="501" y="94" width="190" height="68" fill="#d3e0c8" stroke="#4d6b3c" stroke-width="1.8" rx="6"/>
+  <text x="596" y="115.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Patient health,</text>
+  <text x="596" y="132.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">length of operation</text>
+  <text x="596" y="150.5" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">known to the surgeon</text>
+  <rect x="418" y="238" width="160" height="68" fill="#e9cdbd" stroke="#8a4a2b" stroke-width="1.8" rx="6"/>
+  <text x="498" y="259.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">New or standard</text>
+  <text x="498" y="276.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">dressing</text>
+  <text x="498" y="294.5" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">explanatory variable</text>
+  <rect x="628" y="238" width="150" height="68" fill="#c9d8e1" stroke="#35566b" stroke-width="1.8" rx="6"/>
+  <text x="703" y="259.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">Infection</text>
+  <text x="703" y="276.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1c1b19" font-weight="600">within 30 days</text>
+  <text x="703" y="294.5" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#3a3935" font-style="italic">response variable</text>
+  <line x1="570.14" y1="166" x2="530.05" y2="224.91" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="523.86,234 525.5,221.81 534.6,228" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="624.24" y1="166" x2="668.2" y2="225.17" stroke="#4d6b3c" stroke-width="2.2"/>
+  <polygon points="674.76,234 663.79,228.45 672.62,221.89" fill="#4d6b3c" stroke="none" stroke-width="1"/>
+  <line x1="582" y1="272" x2="613" y2="272" stroke="#1c1b19" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <polygon points="624,272 613,277.5 613,266.5" fill="#1c1b19" stroke="none" stroke-width="1"/>
+  <text x="596" y="338" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">What the surgeon knows affects both, so the</text>
+  <text x="596" y="354" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1c1b19">gap mixes the dressing's effect with it.</text>
+</svg>
