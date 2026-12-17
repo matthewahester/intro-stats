@@ -8,7 +8,7 @@ toc: false
 page-layout: full
 ---
 
-![](assets/figures/intro-stats-hero-web-800.webp){srcset="assets/figures/intro-stats-hero-web-800.webp 800w, assets/figures/intro-stats-hero-web.webp 1400w" sizes="(min-width: 1200px) 560px, 92vw" fig-alt="Course identity plate for Intro to Statistics showing a stepped normal distribution with a three-node causal diagram beside regression, group comparison, and meta-analysis figures." .course-hero-img}
+![](assets/figures/intro-stats-hero-web-800.webp){srcset="assets/figures/intro-stats-hero-web-800.webp 800w, assets/figures/intro-stats-hero-web.webp 1400w" sizes="(min-width: 1200px) 560px, 92vw" fig-alt="Course identity plate for Intro to Statistics showing an inspection lens framing a three-node causal diagram beside regression, group comparison, and meta-analysis figures." .course-hero-img}
 
 # Intro to Statistics {.course-landing-title}
 
