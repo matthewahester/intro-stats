@@ -40,9 +40,9 @@ website:
     interpretation-focused examples curated by Matt Hester.
   open-graph: true
 
-  # The browser-tab icon: the same 128 px course mark the navbar shows.
-  # Until 2026-11-13 the site had no favicon.
-  favicon: assets/figures/intro-stats-icon-128.png
+  # The browser-tab icon: a dedicated 128 px copy of the D1 course mark so
+  # updating the artwork busts aggressive browser favicon URL caches.
+  favicon: assets/figures/intro-stats-favicon.png
 
   navbar:
     pinned: true

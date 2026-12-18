@@ -357,12 +357,12 @@ main td a:hover {
   text-decoration: none;
 }
 
-/* The course poster. At its full 1100px it filled the first screen:
-   in a 1280 by 720 window it was 939 by 705px and the course title
-   started 833px down. At 560px the title and "Where to start" show
-   without scrolling. Set against the left edge, like the text. */
+/* The course poster. At its full 1100px it filled the first screen; at 720px
+   (an exact 2x match for the 1440px lossless WebP hero) the typography and
+   right-rail figures stay crisp while the course title and opening paragraphs
+   still appear above the fold. Set against the left edge, like the text. */
 .course-hero-img {
-  max-width: 560px;
+  max-width: 720px;
   margin-left: 0;
   margin-right: 0;
   border-radius: 0;
